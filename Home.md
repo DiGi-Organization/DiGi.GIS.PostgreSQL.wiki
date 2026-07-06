@@ -1,5 +1,3 @@
-# DiGi.GIS.PostgreSQL Wiki
-
 PostgreSQL database drivers and Query Builders supporting PostGIS spatial functions for cloud-based geospatial storage and retrieval.
 
 * **Target Framework:** `net10.0`
