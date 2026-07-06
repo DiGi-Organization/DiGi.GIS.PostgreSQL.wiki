@@ -2,6 +2,8 @@
 
 PostgreSQL database drivers and Query Builders supporting PostGIS spatial functions for cloud-based geospatial storage and retrieval.
 
+* **Target Framework:** `net10.0`
+
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
 *   [DiGi.EPW](https://github.com/ZiolkowskiJakub/DiGi.EPW/wiki)
