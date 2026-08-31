@@ -68,6 +68,19 @@ public const string AdministrativeAreal2D = "administrative_areal_2d";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GIS.PostgreSQL.Constants.TableName.Building'></a>
+
+## TableName\.Building Field
+
+The name of the building table\.
+
+```csharp
+public const string Building = "building";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.PostgreSQL.Constants.TableName.Building2D'></a>
 
 ## TableName\.Building2D Field
@@ -89,6 +102,19 @@ The name of the building data table\.
 
 ```csharp
 public const string BuildingData = "building_data";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.Constants.TableName.BuildingModel'></a>
+
+## TableName\.BuildingModel Field
+
+The name of the building model table\.
+
+```csharp
+public const string BuildingModel = "building_model";
 ```
 
 #### Field Value
@@ -159,6 +185,32 @@ public const string OrtoDatas_Building2DReference_Update = "orto_datas_building_
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GIS.PostgreSQL.Constants.TableName.StatisticalDataCollection'></a>
+
+## TableName\.StatisticalDataCollection Field
+
+The name of the statistical data collection table\.
+
+```csharp
+public const string StatisticalDataCollection = "statistical_data_collection";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.Constants.TableName.TerrainPoint'></a>
+
+## TableName\.TerrainPoint Field
+
+The name of the terrain point table\. One row is a single terrain elevation point\.
+
+```csharp
+public const string TerrainPoint = "terrain_point";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.PostgreSQL.Constants.TableName.TypologyModel'></a>
 
 ## TableName\.TypologyModel Field
@@ -167,6 +219,19 @@ The name of the typology model table\.
 
 ```csharp
 public const string TypologyModel = "typology_model";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.Constants.TableName.Unit'></a>
+
+## TableName\.Unit Field
+
+The name of the territorial unit table\.
+
+```csharp
+public const string Unit = "unit";
 ```
 
 #### Field Value
