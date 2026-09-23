@@ -95,11 +95,11 @@ Radial ratios \(Radial Building Coverage Ratio, Radial Floor Area Ratio\) update
 
 Statistical demographic data update\.
 
-<a name='DiGi.GIS.PostgreSQL.Enums.BuildingDataUpdateType.PredictedYearBuilt'></a>
+<a name='DiGi.GIS.PostgreSQL.Enums.BuildingDataUpdateType.YearBuilt'></a>
 
-`PredictedYearBuilt` 5
+`YearBuilt` 5
 
-Predicted year built data update\.
+Year built data update: writes the predicted, user and calculated year\-built columns\.
 
 <a name='DiGi.GIS.PostgreSQL.Enums.UpdateRejectionReason'></a>
 
@@ -137,3 +137,9 @@ County resolution ran and named no part\. Not necessarily the caller's fault \- 
 `PartitionUnavailable` 3
 
 The county resolved, but its partition could not be created, so every row filed under it was dropped\. Server\-side\.
+
+<a name='DiGi.GIS.PostgreSQL.Enums.UpdateRejectionReason.MissingCounty'></a>
+
+`MissingCounty` 4
+
+The caller did not state a county identifier, and the row carries no geometry from which one could be inferred\. A defect in the posted payload\.
