@@ -2,6 +2,9 @@ PostgreSQL database drivers and Query Builders supporting PostGIS spatial functi
 
 * **Target Framework:** `net10.0`
 
+### Records
+* [Occupancy recalculation, October 2026](Occupancy-Recalculation-2026-10)
+
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/DiGi-Organization/DiGi.Core/wiki)
 *   [DiGi.EPW](https://github.com/DiGi-Organization/DiGi.EPW/wiki)
