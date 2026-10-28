@@ -3,6 +3,925 @@
 ## DiGi\.GIS\.PostgreSQL\.Classes Namespace
 ### Classes
 
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult'></a>
+
+## AddressPointCountResult Class
+
+The number of rows of `address_point`, by how each point was matched to a building footprint, for one county part or for the whole table\. See [GetCountResultAsync\(NpgsqlConnection, Nullable&lt;int&gt;, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.GetCountResultAsync\(Npgsql\.NpgsqlConnection, System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)')\.
+
+[Total](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Total 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult\.Total') counts every row, including any whose match type is none of [Inside](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Inside 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult\.Inside'), [Nearest](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Nearest 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult\.Nearest') and [Unmatched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Unmatched 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult\.Unmatched'), so it can exceed their sum. The figures describe the database the converter was built for, and nothing else.
+
+```csharp
+public class AddressPointCountResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → AddressPointCountResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult)'></a>
+
+## AddressPointCountResult\(AddressPointCountResult\) Constructor
+
+Initializes a new instance of the [AddressPointCountResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult') class by copying an existing one\.
+
+```csharp
+public AddressPointCountResult(DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult? addressPointCountResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult).addressPointCountResult'></a>
+
+`addressPointCountResult` [AddressPointCountResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult')
+
+The [AddressPointCountResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Nullable_int_,long,long,long,long)'></a>
+
+## AddressPointCountResult\(Nullable\<int\>, long, long, long, long\) Constructor
+
+Initializes a new instance of the [AddressPointCountResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult') class\.
+
+```csharp
+public AddressPointCountResult(System.Nullable<int> countyId, long inside, long nearest, long unmatched, long total);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Nullable_int_,long,long,long,long).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part id the rows were counted under, or null for the whole table\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Nullable_int_,long,long,long,long).inside'></a>
+
+`inside` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of points that lie inside a building footprint\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Nullable_int_,long,long,long,long).nearest'></a>
+
+`nearest` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of points assigned to the nearest building footprint within the maximum distance\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Nullable_int_,long,long,long,long).unmatched'></a>
+
+`unmatched` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of points assigned to a county part but to no building\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Nullable_int_,long,long,long,long).total'></a>
+
+`total` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of rows counted, whatever their match type\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## AddressPointCountResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [AddressPointCountResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public AddressPointCountResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.AddressPointCountResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.CountyId'></a>
+
+## AddressPointCountResult\.CountyId Property
+
+Gets the county part id the rows were counted under, or null for the whole table\.
+
+```csharp
+public System.Nullable<int> CountyId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Inside'></a>
+
+## AddressPointCountResult\.Inside Property
+
+Gets the number of points that lie inside a building footprint\.
+
+```csharp
+public long Inside { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Nearest'></a>
+
+## AddressPointCountResult\.Nearest Property
+
+Gets the number of points assigned to the nearest building footprint within the maximum distance\.
+
+```csharp
+public long Nearest { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Total'></a>
+
+## AddressPointCountResult\.Total Property
+
+Gets the number of rows counted, whatever their match type\.
+
+```csharp
+public long Total { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult.Unmatched'></a>
+
+## AddressPointCountResult\.Unmatched Property
+
+Gets the number of points assigned to a county part but to no building\.
+
+```csharp
+public long Unmatched { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter'></a>
+
+## AddressPointPostgreSQLConverter Class
+
+Stores and searches PRG address points in the [AddressPoint](DiGi.GIS.PostgreSQL.Constants.md#DiGi.GIS.PostgreSQL.Constants.TableName.AddressPoint 'DiGi\.GIS\.PostgreSQL\.Constants\.TableName\.AddressPoint') table: one row per PRG local identifier, filed under the county part the point lies in, holding the [DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch') that assigned it to a `building_2d` footprint\.
+
+The `object` column carries the whole [DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch'), so every read returns the address point together with its match type, building reference, guid and distance. The table lives on the Main database, beside `building_2d`.
+
+Search runs on `search_text`, normalised by [SearchText\(string\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Query.SearchText(string) 'DiGi\.GIS\.PostgreSQL\.Query\.SearchText\(string\)') on both sides and indexed with a GIN trigram index ([TableAsync\_AddressPoint\(this NpgsqlConnection, int, CancellationToken\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Create.TableAsync_AddressPoint(thisNpgsql.NpgsqlConnection,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Create\.TableAsync\_AddressPoint\(this Npgsql\.NpgsqlConnection, int, System\.Threading\.CancellationToken\)')).
+
+```csharp
+public class AddressPointPostgreSQLConverter : DiGi.PostgreSQL.Classes.PostgreSQLConverter<DiGi.GIS.Classes.AddressPointMatch>, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLConverter, DiGi.PostgreSQL.Interfaces.IPostgreSQLConverter, DiGi.PostgreSQL.Interfaces.IPostgreSQLObject, DiGi.Core.Interfaces.IObject, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.PostgreSQL\.Classes\.PostgreSQLConverter&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.postgresqlconverter-1 'DiGi\.PostgreSQL\.Classes\.PostgreSQLConverter\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.postgresqlconverter-1 'DiGi\.PostgreSQL\.Classes\.PostgreSQLConverter\`1') → AddressPointPostgreSQLConverter
+
+Implements [IGISPostgreSQLConverter](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLConverter 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLConverter'), [DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.interfaces.ipostgresqlconverter 'DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLConverter'), [DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLObject](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.interfaces.ipostgresqlobject 'DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [IGISPostgreSQLObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.AddressPointPostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData)'></a>
+
+## AddressPointPostgreSQLConverter\(ConnectionData\) Constructor
+
+Initializes a new instance of the [AddressPointPostgreSQLConverter](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter') class\.
+
+```csharp
+public AddressPointPostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData? connectionData);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.AddressPointPostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData).connectionData'></a>
+
+`connectionData` [DiGi\.PostgreSQL\.Classes\.ConnectionData](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.connectiondata 'DiGi\.PostgreSQL\.Classes\.ConnectionData')
+
+The [DiGi\.PostgreSQL\.Classes\.ConnectionData](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.connectiondata 'DiGi\.PostgreSQL\.Classes\.ConnectionData') containing the connection settings required to establish a connection to the PostgreSQL database\. This value can be null\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.TableName'></a>
+
+## AddressPointPostgreSQLConverter\.TableName Property
+
+Gets the name of the database table associated with address points\.
+
+```csharp
+public static string TableName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.DeleteByReferenceIdsAsync\(NpgsqlConnection, IEnumerable\<string\>, int, int, CancellationToken\) Method
+
+Asynchronously deletes the address points with the given PRG local identifiers, whatever county part they are filed under\.
+
+A table that does not exist yet deletes nothing.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<long>> DeleteByReferenceIdsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<string>? referenceIds, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).referenceIds'></a>
+
+`referenceIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The PRG local identifiers of the points to delete\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of identifiers sent per command\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the number of deleted rows, or null when the connection or the identifiers are null\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.DeleteByReferenceIdsAsync\(IEnumerable\<string\>, int, int, CancellationToken\) Method
+
+Asynchronously deletes the address points with the given PRG local identifiers, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<long>> DeleteByReferenceIdsAsync(System.Collections.Generic.IEnumerable<string>? referenceIds, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).referenceIds'></a>
+
+`referenceIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The PRG local identifiers of the points to delete\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of identifiers sent per command\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.DeleteByReferenceIdsAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the number of deleted rows, or null when nothing could be deleted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.GetAddressPointMatchesByAddressAsync\(NpgsqlConnection, string, string, Nullable\<int\>, int, int, CancellationToken\) Method
+
+Asynchronously searches address points by a free\-text street or locality name, tolerating typos, missing diacritics and partial names, optionally narrowed by house number and county part\.
+
+Both [text](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).text 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.GetAddressPointMatchesByAddressAsync\(Npgsql\.NpgsqlConnection, string, string, System\.Nullable\<int\>, int, int, System\.Threading\.CancellationToken\)\.text') and the stored `search_text` are reduced by [SearchText\(string\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Query.SearchText(string) 'DiGi\.GIS\.PostgreSQL\.Query\.SearchText\(string\)'). A row qualifies when its trigram similarity reaches the `pg_trgm.similarity_threshold` (the `%` operator, 0.3 by default, raised to 0.4 for this statement alone by `SET LOCAL` inside a short transaction on [npgsqlConnection](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).npgsqlConnection 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.GetAddressPointMatchesByAddressAsync\(Npgsql\.NpgsqlConnection, string, string, System\.Nullable\<int\>, int, int, System\.Threading\.CancellationToken\)\.npgsqlConnection') - nothing persists beyond it, so a pooled connection never inherits it; measured on production, the statement went from about 1.5 s to 0.76 s for a common street, at full typo and partial-name recall) or when it contains the normalised text (`LIKE '%text%'`); both are served by the GIN trigram index. The `LIKE` branch is what serves short queries, whose trigram similarity is inherently low. The normalised text holds only letters, digits and single spaces, so it needs no `LIKE` escaping. Reference: DiGi.GIS.PostgreSQL#112.
+
+With a [houseNumber](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).houseNumber 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.GetAddressPointMatchesByAddressAsync\(Npgsql\.NpgsqlConnection, string, string, System\.Nullable\<int\>, int, int, System\.Threading\.CancellationToken\)\.houseNumber'), only exact matches and prefix matches qualify, compared case-insensitively: `12` matches `12`, `12A` and `12/3`, but not `120` - the character after the prefix must not be a digit.
+
+Order: similarity descending, then an exact house number before a prefix match, then the house number. [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.GetAddressPointMatchesByAddressAsync\(Npgsql\.NpgsqlConnection, string, string, System\.Nullable\<int\>, int, int, System\.Threading\.CancellationToken\)\.countyId') filters on one county part; a county with several parts is searched without it, or once per part (`Coding - GIS Administrative Data.md`). A table that does not exist yet answers empty.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.Classes.AddressPointMatch>?> GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection? npgsqlConnection, string? text, string? houseNumber, System.Nullable<int> countyId, int limit=20, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The street or locality name to search for, as typed\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).houseNumber'></a>
+
+`houseNumber` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The house number to narrow the result to, or null for any\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part id to narrow the result to, or null for every county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of results, clamped to 1\-1000\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the matches in rank order, or null when the connection is null or [text](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(Npgsql.NpgsqlConnection,string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).text 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.GetAddressPointMatchesByAddressAsync\(Npgsql\.NpgsqlConnection, string, string, System\.Nullable\<int\>, int, int, System\.Threading\.CancellationToken\)\.text') normalises to nothing\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.GetAddressPointMatchesByAddressAsync\(string, string, Nullable\<int\>, int, int, CancellationToken\) Method
+
+Asynchronously searches address points by a free\-text street or locality name, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.Classes.AddressPointMatch>?> GetAddressPointMatchesByAddressAsync(string? text, string? houseNumber, System.Nullable<int> countyId, int limit=20, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The street or locality name to search for, as typed\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).houseNumber'></a>
+
+`houseNumber` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The house number to narrow the result to, or null for any\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part id to narrow the result to, or null for every county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of results, clamped to 1\-1000\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByAddressAsync(string,string,System.Nullable_int_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the matches in rank order, or null when nothing could be searched\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.GetAddressPointMatchesByReferencesAsync\(NpgsqlConnection, IEnumerable\<string\>, int, int, CancellationToken\) Method
+
+Asynchronously reads the address points matched to the given buildings: the reverse of the address search\.
+
+The `building_reference` column holds the `building_2d` reference the point was matched to. A building may hold any number of points; unmatched points are never returned. A table that does not exist yet answers empty.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.Classes.AddressPointMatch>?> GetAddressPointMatchesByReferencesAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<string>? references, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The `building_2d` references of the buildings\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of references sent per command\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the matches, or null when the connection or the references are null\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.GetAddressPointMatchesByReferencesAsync\(IEnumerable\<string\>, int, int, CancellationToken\) Method
+
+Asynchronously reads the address points matched to the given buildings, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.Classes.AddressPointMatch>?> GetAddressPointMatchesByReferencesAsync(System.Collections.Generic.IEnumerable<string>? references, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The `building_2d` references of the buildings\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of references sent per command\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetAddressPointMatchesByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the matches, or null when nothing could be read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.GetCountResultAsync\(NpgsqlConnection, Nullable\<int\>, int, CancellationToken\) Method
+
+Asynchronously counts the address points by how each was matched to a building footprint, for one county part or for the whole table\.
+
+One `GROUP BY match_type` pass, so the total and the unmatched share come from a single read. A whole-table count scans every row: raise [commandTimeout](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.GetCountResultAsync\(Npgsql\.NpgsqlConnection, System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)\.commandTimeout') for a large table. A table that does not exist yet counts zero everywhere.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult?> GetCountResultAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Nullable<int> countyId, int commandTimeout=120, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part id to count under, or null for the whole table\. A county with several parts is counted once per part \(`Coding - GIS Administrative Data.md`\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[AddressPointCountResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the counts, or null when the connection is null\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.GetCountResultAsync\(Nullable\<int\>, int, CancellationToken\) Method
+
+Asynchronously counts the address points by match type for one county part or for the whole table, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult?> GetCountResultAsync(System.Nullable<int> countyId, int commandTimeout=120, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part id to count under, or null for the whole table\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.GetCountResultAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[AddressPointCountResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointCountResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the counts, or null when nothing could be counted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.ReadAsync(Npgsql.NpgsqlCommand,System.Collections.Generic.List_DiGi.GIS.Classes.AddressPointMatch_,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.ReadAsync\(NpgsqlCommand, List\<AddressPointMatch\>, CancellationToken\) Method
+
+Reads the `object` column of every row of a command into address point matches\.
+
+```csharp
+private static System.Threading.Tasks.Task ReadAsync(Npgsql.NpgsqlCommand npgsqlCommand, System.Collections.Generic.List<DiGi.GIS.Classes.AddressPointMatch> addressPointMatches, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.ReadAsync(Npgsql.NpgsqlCommand,System.Collections.Generic.List_DiGi.GIS.Classes.AddressPointMatch_,System.Threading.CancellationToken).npgsqlCommand'></a>
+
+`npgsqlCommand` [Npgsql\.NpgsqlCommand](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlcommand 'Npgsql\.NpgsqlCommand')
+
+The command whose first column is the `object` JSON\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.ReadAsync(Npgsql.NpgsqlCommand,System.Collections.Generic.List_DiGi.GIS.Classes.AddressPointMatch_,System.Threading.CancellationToken).addressPointMatches'></a>
+
+`addressPointMatches` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The list the matches are appended to\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.ReadAsync(Npgsql.NpgsqlCommand,System.Collections.Generic.List_DiGi.GIS.Classes.AddressPointMatch_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
+A task that represents the asynchronous operation\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.UpdateAsync\(int, IEnumerable\<AddressPointMatch\>, int, int, CancellationToken\) Method
+
+Asynchronously stores address point matches under one county part, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<long>> UpdateAsync(int countyId, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.AddressPointMatch?>? addressPointMatches, int batchSize=1000, int commandTimeout=120, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The resolved county part the points lie in\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).addressPointMatches'></a>
+
+`addressPointMatches` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The matches to store\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows written per statement\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the number of rows inserted or replaced, or null when nothing could be stored\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointPostgreSQLConverter\.UpdateAsync\(NpgsqlConnection, int, IEnumerable\<AddressPointMatch\>, int, int, CancellationToken\) Method
+
+Asynchronously stores address point matches under one county part, replacing the row of each PRG local identifier unless the stored version is newer\.
+
+The conflict target is `reference_id` alone, so a point re-imported under a different county part moves there. A stored row is replaced when it has no version or the incoming version is the same or newer; an older incoming version is ignored, so re-running an old import cannot downgrade the table. Within one call the newest version of a duplicated identifier wins, because one statement cannot update the same row twice.
+
+Matches without an address point, a PRG local identifier, a location or any street or locality name are skipped. Rows are written [batchSize](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).batchSize 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.UpdateAsync\(Npgsql\.NpgsqlConnection, int, System\.Collections\.Generic\.IEnumerable\<DiGi\.GIS\.Classes\.AddressPointMatch\>, int, int, System\.Threading\.CancellationToken\)\.batchSize') at a time, one statement per batch carrying one array per column. The table is created when missing.
+
+[countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter\.UpdateAsync\(Npgsql\.NpgsqlConnection, int, System\.Collections\.Generic\.IEnumerable\<DiGi\.GIS\.Classes\.AddressPointMatch\>, int, int, System\.Threading\.CancellationToken\)\.countyId') is written as given. The caller resolves the county part each point lies in first: a county code maps to one row per polygon part (`Coding - GIS Administrative Data.md`).
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<long>> UpdateAsync(Npgsql.NpgsqlConnection? npgsqlConnection, int countyId, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.AddressPointMatch?>? addressPointMatches, int batchSize=1000, int commandTimeout=120, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The resolved county part the points lie in\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).addressPointMatches'></a>
+
+`addressPointMatches` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The matches to store\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows written per statement\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPointMatch_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the number of rows inserted or replaced, or null when the connection or the matches are null or the table could not be created\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult'></a>
+
+## AddressPointUpdateResult Class
+
+The outcome of importing the PRG address points of one county into `address_point`\. See `Modify.UpdateAddressPointsAsync`\.
+
+[Inside](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Inside 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Inside'), [Nearest](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Nearest 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Nearest') and [Unmatched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Unmatched 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Unmatched') count the points assigned to a county part, by how they were matched to a building. [Outside](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Outside 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Outside') counts the points that lie in none of the county's parts, nor, when the retry is on, in any other county part, and [Skipped](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Skipped 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Skipped') those without a PRG local identifier, a location or a name; neither is written. [Rescued](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Rescued 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Rescued') counts the points the retry filed under a part of a neighbouring county; they are also counted in the three match figures. [Written](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Written 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Written') is the number of rows inserted or replaced, which is lower than the matched points when the table already holds a newer version of some of them.
+
+```csharp
+public class AddressPointUpdateResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → AddressPointUpdateResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult)'></a>
+
+## AddressPointUpdateResult\(AddressPointUpdateResult\) Constructor
+
+Initializes a new instance of the [AddressPointUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult') class by copying an existing one\.
+
+```csharp
+public AddressPointUpdateResult(DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult? addressPointUpdateResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult).addressPointUpdateResult'></a>
+
+`addressPointUpdateResult` [AddressPointUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult')
+
+The [AddressPointUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long)'></a>
+
+## AddressPointUpdateResult\(IEnumerable\<int\>, int, int, int, int, int, int, long\) Constructor
+
+Initializes a new instance of the [AddressPointUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult') class\.
+
+```csharp
+public AddressPointUpdateResult(System.Collections.Generic.IEnumerable<int>? countyIds, int inside, int nearest, int unmatched, int outside, int rescued, int skipped, long written);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county part ids the points were assigned to\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).inside'></a>
+
+`inside` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of points that lie inside a building footprint\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).nearest'></a>
+
+`nearest` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of points assigned to the nearest building footprint within the maximum distance\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).unmatched'></a>
+
+`unmatched` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of points assigned to a county part but to no building\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).outside'></a>
+
+`outside` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of points that lie in none of the county parts, nor in any other county part when the retry is on, which were not written\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).rescued'></a>
+
+`rescued` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of points counted in [inside](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).inside 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.AddressPointUpdateResult\(System\.Collections\.Generic\.IEnumerable\<int\>, int, int, int, int, int, int, long\)\.inside'), [nearest](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).nearest 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.AddressPointUpdateResult\(System\.Collections\.Generic\.IEnumerable\<int\>, int, int, int, int, int, int, long\)\.nearest') or [unmatched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).unmatched 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.AddressPointUpdateResult\(System\.Collections\.Generic\.IEnumerable\<int\>, int, int, int, int, int, int, long\)\.unmatched') that lay in none of the given county parts and were filed under the part of another county that contains them\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).skipped'></a>
+
+`skipped` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of points without a PRG local identifier, a location or a street or locality name, which were not written\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Collections.Generic.IEnumerable_int_,int,int,int,int,int,int,long).written'></a>
+
+`written` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of rows inserted or replaced\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## AddressPointUpdateResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [AddressPointUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public AddressPointUpdateResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.AddressPointUpdateResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.CountyIds'></a>
+
+## AddressPointUpdateResult\.CountyIds Property
+
+Gets the county part ids the points were assigned to\.
+
+```csharp
+public System.Collections.Generic.List<int>? CountyIds { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Inside'></a>
+
+## AddressPointUpdateResult\.Inside Property
+
+Gets the number of points that lie inside a building footprint\.
+
+```csharp
+public int Inside { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Nearest'></a>
+
+## AddressPointUpdateResult\.Nearest Property
+
+Gets the number of points assigned to the nearest building footprint within the maximum distance\.
+
+```csharp
+public int Nearest { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Outside'></a>
+
+## AddressPointUpdateResult\.Outside Property
+
+Gets the number of points that lie in none of the county parts, which were not written\.
+
+```csharp
+public int Outside { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Rescued'></a>
+
+## AddressPointUpdateResult\.Rescued Property
+
+Gets the number of points that lay in none of the given county parts but in a part of another county, and were filed under that part\. They are also counted in [Inside](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Inside 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Inside'), [Nearest](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Nearest 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Nearest') or [Unmatched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Unmatched 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult\.Unmatched')\.
+
+```csharp
+public int Rescued { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Skipped'></a>
+
+## AddressPointUpdateResult\.Skipped Property
+
+Gets the number of points without a PRG local identifier, a location or a street or locality name, which were not written\.
+
+```csharp
+public int Skipped { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Unmatched'></a>
+
+## AddressPointUpdateResult\.Unmatched Property
+
+Gets the number of points assigned to a county part but to no building\.
+
+```csharp
+public int Unmatched { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.AddressPointUpdateResult.Written'></a>
+
+## AddressPointUpdateResult\.Written Property
+
+Gets the number of rows inserted or replaced\.
+
+```csharp
+public long Written { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
 <a name='DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2D'></a>
 
 ## AdministrativeAreal2D Class
@@ -2533,7 +3452,7 @@ Asynchronously retrieves the identifiers of every county polygon part whose subd
 
 Decided on the stored bounding boxes: a subdivision counts as nested when its box lies within the strictly larger box of a sibling, expanded by [tolerance](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter.GetCountyIdsWithNestedSubdivisionsAsync(Npgsql.NpgsqlConnection,double,int,System.Threading.CancellationToken).tolerance 'DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter\.GetCountyIdsWithNestedSubdivisionsAsync\(Npgsql\.NpgsqlConnection, double, int, System\.Threading\.CancellationToken\)\.tolerance'). A box inside a box does not prove a polygon inside a polygon, so this over-approximates - which is what a <b>scope</b> wants: every county that might hold a nesting is named, at the cost of the odd county that only looks like one from its boxes. It is not a membership test; [ContainerIds\(this IReadOnlyDictionary&lt;int,PolygonalFace2D&gt;, double\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Query.ContainerIds(thisSystem.Collections.Generic.IReadOnlyDictionary_int,DiGi.Geometry.Planar.Classes.PolygonalFace2D_,double) 'DiGi\.GIS\.PostgreSQL\.Query\.ContainerIds\(this System\.Collections\.Generic\.IReadOnlyDictionary\<int,DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2D\>, double\)') decides nesting on the polygons themselves.
 
-Widened to every part sharing a code with a part named, the [GetCountyIdsByBoundingBox2DAsync\(NpgsqlConnection, BoundingBox2D, double, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter.GetCountyIdsByBoundingBox2DAsync(Npgsql.NpgsqlConnection,DiGi.Geometry.Planar.Classes.BoundingBox2D,double,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter\.GetCountyIdsByBoundingBox2DAsync\(Npgsql\.NpgsqlConnection, DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, double, int, System\.Threading\.CancellationToken\)') rule: a subdivision's `county_id` names one part, and the buildings it holds may be filed under a sibling. See [DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/77').
+Widened to every part sharing a code with a part named, the [GetCountyIdsByBoundingBox2DAsync\(NpgsqlConnection, BoundingBox2D, double, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter.GetCountyIdsByBoundingBox2DAsync(Npgsql.NpgsqlConnection,DiGi.Geometry.Planar.Classes.BoundingBox2D,double,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter\.GetCountyIdsByBoundingBox2DAsync\(Npgsql\.NpgsqlConnection, DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, double, int, System\.Threading\.CancellationToken\)') rule: a subdivision's `county_id` names one part, and the buildings it holds may be filed under a sibling. See [DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/77').
 
 ```csharp
 public static System.Threading.Tasks.Task<System.Collections.Generic.HashSet<int>?> GetCountyIdsWithNestedSubdivisionsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, double tolerance=0.001, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -4877,6 +5796,490 @@ public override string TableName { get; }
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## Building2DOccupancyDataPostgreSQLConverter\.GetOccupancySnapshotsAsync\(NpgsqlConnection, Nullable\<int\>, int, CancellationToken\) Method
+
+Asynchronously takes a read\-only snapshot of the occupancy rows, one entry per county part \(`county_id`\), to compare the stored occupancies before and after a re\-run\.
+
+Each entry carries the row count, the sum of the stored `Occupancy` values, a SHA-256 checksum and the number of figured subdivisions. The checksum hashes `reference` and the raw JSON text of `Occupancy`, joined by line feeds and ordered by `reference` in byte order (`COLLATE "C"`), so it does not depend on storage order or on any culture.
+
+A figured subdivision is a `building_2d.subdivision_id` reached by at least two of the county part's occupancy rows through `(county_id, reference)`; rows whose building has no subdivision are not counted. Rows are grouped by `county_id`, never by county code, because a code names one row per polygon part.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult>?> GetOccupancySnapshotsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Nullable<int> countyId=null, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to execute the queries\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The optional identifier of the county part to restrict the snapshot to\. When null every county part is measured\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to each command executed\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Building2DOccupancySnapshotResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task whose result holds one entry per county part ordered by identifier \- an empty list when no row is stored \- or null when the connection is null or the timeout is negative\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## Building2DOccupancyDataPostgreSQLConverter\.GetOccupancySnapshotsAsync\(Nullable\<int\>, int, CancellationToken\) Method
+
+Asynchronously takes a read\-only snapshot of the occupancy rows, one entry per county part\. See [GetOccupancySnapshotsAsync\(NpgsqlConnection, Nullable&lt;int&gt;, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancyDataPostgreSQLConverter\.GetOccupancySnapshotsAsync\(Npgsql\.NpgsqlConnection, System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)')\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult>?> GetOccupancySnapshotsAsync(System.Nullable<int> countyId=null, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The optional identifier of the county part to restrict the snapshot to\. When null every county part is measured\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to each command executed\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySnapshotsAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Building2DOccupancySnapshotResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task whose result holds one entry per county part, or null when the connection could not be built or the timeout is negative\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(int,int,System.Threading.CancellationToken)'></a>
+
+## Building2DOccupancyDataPostgreSQLConverter\.GetOccupancySubdivisionSnapshotsAsync\(int, int, CancellationToken\) Method
+
+Asynchronously reads the subdivision conservation figures of one county part\. See [GetOccupancySubdivisionSnapshotsAsync\(NpgsqlConnection, int, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancyDataPostgreSQLConverter\.GetOccupancySubdivisionSnapshotsAsync\(Npgsql\.NpgsqlConnection, int, int, System\.Threading\.CancellationToken\)')\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult>?> GetOccupancySubdivisionSnapshotsAsync(int countyId, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county part the buildings are filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the command executed\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Building2DOccupancySubdivisionResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task whose result holds one entry per subdivision, or null when the connection could not be built or the timeout is negative\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken)'></a>
+
+## Building2DOccupancyDataPostgreSQLConverter\.GetOccupancySubdivisionSnapshotsAsync\(NpgsqlConnection, int, int, CancellationToken\) Method
+
+Asynchronously reads, for one county part, every subdivision its buildings are filed under next to the occupancy figure the subdivision carries and the sum of the occupancy rows stored for those buildings\.
+
+A subdivision holding no other one must have its figure stored in full, whatever the draw did: the check that the distribution conserves a total. A subdivision that holds others hands part of its figure to the buildings of the nested ones, so its stored sum is below the figure by design - [ContainedSubdivisionCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.ContainedSubdivisionCount 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult\.ContainedSubdivisionCount') tells the two apart, deciding nesting on the bounding boxes of the subdivisions of the same municipality and county part, which over-approximates it.
+
+Buildings are attributed by `building_2d.subdivision_id`, so buildings of an unfigured subdivision that borrow a container's figure are counted under their own subdivision, not the container.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult>?> GetOccupancySubdivisionSnapshotsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, int countyId, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to execute the query\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county part the buildings are filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the command executed\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancyDataPostgreSQLConverter.GetOccupancySubdivisionSnapshotsAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Building2DOccupancySubdivisionResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task whose result holds one entry per subdivision ordered by identifier \- an empty list when the county part holds none \- or null when the connection is null or the timeout is negative\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult'></a>
+
+## Building2DOccupancySnapshotResult Class
+
+Represents a read\-only snapshot of the occupancy rows stored under one county part, taken to compare the stored occupancies before and after a re\-run\.
+
+```csharp
+public class Building2DOccupancySnapshotResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → Building2DOccupancySnapshotResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult)'></a>
+
+## Building2DOccupancySnapshotResult\(Building2DOccupancySnapshotResult\) Constructor
+
+Initializes a new instance of the [Building2DOccupancySnapshotResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult') class by copying an existing one\.
+
+```csharp
+public Building2DOccupancySnapshotResult(DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult? building2DOccupancySnapshotResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult).building2DOccupancySnapshotResult'></a>
+
+`building2DOccupancySnapshotResult` [Building2DOccupancySnapshotResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult')
+
+The [Building2DOccupancySnapshotResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult') instance to copy\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(int,long,double,string,long)'></a>
+
+## Building2DOccupancySnapshotResult\(int, long, double, string, long\) Constructor
+
+Initializes a new instance of the [Building2DOccupancySnapshotResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult') class\.
+
+```csharp
+public Building2DOccupancySnapshotResult(int countyId, long count, double occupancySum, string? checksum, long figuredSubdivisionCount);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(int,long,double,string,long).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county part the rows are filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(int,long,double,string,long).count'></a>
+
+`count` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of occupancy rows\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(int,long,double,string,long).occupancySum'></a>
+
+`occupancySum` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The sum of the stored occupancies\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(int,long,double,string,long).checksum'></a>
+
+`checksum` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The lowercase hexadecimal SHA\-256 of the `(reference, occupancy)` pairs ordered by reference\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(int,long,double,string,long).figuredSubdivisionCount'></a>
+
+`figuredSubdivisionCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of subdivisions holding at least two buildings with an occupancy row\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## Building2DOccupancySnapshotResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [Building2DOccupancySnapshotResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public Building2DOccupancySnapshotResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Building2DOccupancySnapshotResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Checksum'></a>
+
+## Building2DOccupancySnapshotResult\.Checksum Property
+
+Gets the lowercase hexadecimal SHA\-256 of the `(reference, occupancy)` pairs ordered by reference\. Identical data gives an identical value, whatever the storage order\.
+
+```csharp
+public string? Checksum { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.Count'></a>
+
+## Building2DOccupancySnapshotResult\.Count Property
+
+Gets the number of occupancy rows\.
+
+```csharp
+public long Count { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.CountyId'></a>
+
+## Building2DOccupancySnapshotResult\.CountyId Property
+
+Gets the identifier of the county part the rows are filed under\.
+
+```csharp
+public int CountyId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.FiguredSubdivisionCount'></a>
+
+## Building2DOccupancySnapshotResult\.FiguredSubdivisionCount Property
+
+Gets the number of subdivisions holding at least two buildings with an occupancy row \- the ones in which the remainder draw can move occupancy between buildings\.
+
+```csharp
+public long FiguredSubdivisionCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySnapshotResult.OccupancySum'></a>
+
+## Building2DOccupancySnapshotResult\.OccupancySum Property
+
+Gets the sum of the stored occupancies\.
+
+```csharp
+public double OccupancySum { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult'></a>
+
+## Building2DOccupancySubdivisionResult Class
+
+Represents, for one subdivision, the occupancy figure it carries next to the sum of the occupancy rows stored for the buildings filed under it, so that conservation of the distributed figure can be checked\.
+
+```csharp
+public class Building2DOccupancySubdivisionResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → Building2DOccupancySubdivisionResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult)'></a>
+
+## Building2DOccupancySubdivisionResult\(Building2DOccupancySubdivisionResult\) Constructor
+
+Initializes a new instance of the [Building2DOccupancySubdivisionResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult') class by copying an existing one\.
+
+```csharp
+public Building2DOccupancySubdivisionResult(DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult? building2DOccupancySubdivisionResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult).building2DOccupancySubdivisionResult'></a>
+
+`building2DOccupancySubdivisionResult` [Building2DOccupancySubdivisionResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult')
+
+The [Building2DOccupancySubdivisionResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult') instance to copy\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(int,System.Nullable_int_,System.Nullable_double_,double,long,long)'></a>
+
+## Building2DOccupancySubdivisionResult\(int, Nullable\<int\>, Nullable\<double\>, double, long, long\) Constructor
+
+Initializes a new instance of the [Building2DOccupancySubdivisionResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult') class\.
+
+```csharp
+public Building2DOccupancySubdivisionResult(int subdivisionId, System.Nullable<int> countyId, System.Nullable<double> figure, double storedSum, long storedCount, long containedSubdivisionCount);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(int,System.Nullable_int_,System.Nullable_double_,double,long,long).subdivisionId'></a>
+
+`subdivisionId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the subdivision the buildings are filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(int,System.Nullable_int_,System.Nullable_double_,double,long,long).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part identifier carried by the subdivision row, or null when the row is missing\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(int,System.Nullable_int_,System.Nullable_double_,double,long,long).figure'></a>
+
+`figure` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The occupancy figure of the subdivision, or null when it carries none\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(int,System.Nullable_int_,System.Nullable_double_,double,long,long).storedSum'></a>
+
+`storedSum` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The sum of the stored occupancies of the buildings filed under the subdivision\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(int,System.Nullable_int_,System.Nullable_double_,double,long,long).storedCount'></a>
+
+`storedCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of those buildings holding an occupancy row\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(int,System.Nullable_int_,System.Nullable_double_,double,long,long).containedSubdivisionCount'></a>
+
+`containedSubdivisionCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of other subdivisions of the same municipality whose bounding box lies within this one's \- zero means the subdivision holds no other, so its figure should be stored in full\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## Building2DOccupancySubdivisionResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [Building2DOccupancySubdivisionResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public Building2DOccupancySubdivisionResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Building2DOccupancySubdivisionResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.ContainedSubdivisionCount'></a>
+
+## Building2DOccupancySubdivisionResult\.ContainedSubdivisionCount Property
+
+Gets the number of other subdivisions of the same municipality whose bounding box lies within this one's\. Zero means the subdivision holds no other, so its figure should be stored in full; a larger count is an over\-approximation of nesting, as a box inside a box does not prove a polygon inside a polygon\.
+
+```csharp
+public long ContainedSubdivisionCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.CountyId'></a>
+
+## Building2DOccupancySubdivisionResult\.CountyId Property
+
+Gets the county part identifier carried by the subdivision row, or null when the row is missing\.
+
+```csharp
+public System.Nullable<int> CountyId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.Figure'></a>
+
+## Building2DOccupancySubdivisionResult\.Figure Property
+
+Gets the occupancy figure of the subdivision, or null when it carries none\.
+
+```csharp
+public System.Nullable<double> Figure { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.StoredCount'></a>
+
+## Building2DOccupancySubdivisionResult\.StoredCount Property
+
+Gets the number of those buildings holding an occupancy row\.
+
+```csharp
+public long StoredCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.StoredSum'></a>
+
+## Building2DOccupancySubdivisionResult\.StoredSum Property
+
+Gets the sum of the stored occupancies of the buildings filed under the subdivision\.
+
+```csharp
+public double StoredSum { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DOccupancySubdivisionResult.SubdivisionId'></a>
+
+## Building2DOccupancySubdivisionResult\.SubdivisionId Property
+
+Gets the identifier of the subdivision the buildings are filed under\.
+
+```csharp
+public int SubdivisionId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter'></a>
 
@@ -7107,9 +8510,9 @@ True when the centre lies strictly inside the polygon; otherwise, false\.
 
 Asynchronously refreshes the 2D building data in the PostgreSQL database \- today, the `subdivision_id` of each building, derived from its outline \(the smallest subdivision containing it\)\.
 
-The pick is made in memory by a [SubdivisionIdSolver](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver') built once per county over the subdivisions whose boxes meet the county's; a building the layer cannot place - outside it, or covered only by an [DiGi\.GIS\.Classes\.AdministrativeDivision](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.administrativedivision 'DiGi\.GIS\.Classes\.AdministrativeDivision') row - goes through `GetSubdivisionIdAsync` against the database, the path every building took before (26 buildings a second in Warsaw, where each one re-read the 412 KB city outline; [DiGi\.GIS\.PostgreSQL\#79](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/79 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/79')). The layers loaded and the buildings that fell back are logged.
+The pick is made in memory by a [SubdivisionIdSolver](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver') built once per county over the subdivisions whose boxes meet the county's; a building the layer cannot place - outside it, or covered only by an [DiGi\.GIS\.Classes\.AdministrativeDivision](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.administrativedivision 'DiGi\.GIS\.Classes\.AdministrativeDivision') row - goes through `GetSubdivisionIdAsync` against the database, the path every building took before (26 buildings a second in Warsaw, where each one re-read the 412 KB city outline; [DiGi\.GIS\.PostgreSQL\#79](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/79 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/79')). The layers loaded and the buildings that fell back are logged.
 
-Walks the table one county polygon part at a time, each part in identifier order in batches, each batch under `FOR UPDATE SKIP LOCKED`. A part is one partition, so a batch is bounded by that partition's own index no matter how many parts are in scope, and the part's subdivision layer is loaded once for the whole part rather than being dropped and rebuilt as its buildings interleave with the others'. By default only buildings with no `subdivision_id` are visited; [OverrideExistingSubdivisionIds](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.OverrideExistingSubdivisionIds 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.OverrideExistingSubdivisionIds') re-derives every one. The walk can be limited to county polygon parts with [CountyIds](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.CountyIds 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.CountyIds'), or to the parts whose subdivision layer nests with [NestedSubdivisionsOnly](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.NestedSubdivisionsOnly 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.NestedSubdivisionsOnly') - the counties where the previous lowest-identifier tie-break produced an arbitrary value ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/77')), which is nearly all of them: a village and its named parts nest as a city and its districts do. The parts visited and the rows written per part are logged.
+Walks the table one county polygon part at a time, each part in identifier order in batches, each batch under `FOR UPDATE SKIP LOCKED`. A part is one partition, so a batch is bounded by that partition's own index no matter how many parts are in scope, and the part's subdivision layer is loaded once for the whole part rather than being dropped and rebuilt as its buildings interleave with the others'. By default only buildings with no `subdivision_id` are visited; [OverrideExistingSubdivisionIds](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.OverrideExistingSubdivisionIds 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.OverrideExistingSubdivisionIds') re-derives every one. The walk can be limited to county polygon parts with [CountyIds](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.CountyIds 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.CountyIds'), or to the parts whose subdivision layer nests with [NestedSubdivisionsOnly](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.NestedSubdivisionsOnly 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.NestedSubdivisionsOnly') - the counties where the previous lowest-identifier tie-break produced an arbitrary value ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/77')), which is nearly all of them: a village and its named parts nest as a city and its districts do. The parts visited and the rows written per part are logged.
 
 ```csharp
 public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshResult?> RefreshAsync(DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions? postgreSQLBuilding2DRefreshOptions=null, System.IProgress<long>? progress=null, int commandTimeout=60, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -8596,6 +9999,116 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[TBuilding2DReferencedObject](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.TBuilding2DReferencedObject 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.TBuilding2DReferencedObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the matching \<seeref name="TBuilding2DReferencedObject" /\> if found; otherwise, null\.
 
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(int,long,long,int,int,System.Threading.CancellationToken)'></a>
+
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByIdRangeAsync\(int, long, long, int, int, CancellationToken\) Method
+
+Asynchronously retrieves the stored objects of a county partition within an identifier range, ordered by identifier, on a connection opened for the call\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<TBuilding2DReferencedObject>?> GetItemsByIdRangeAsync(int countyId, long idAfter, long idMax, int limit=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(int,long,long,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county partition to read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(int,long,long,int,int,System.Threading.CancellationToken).idAfter'></a>
+
+`idAfter` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The exclusive lower bound of the range; zero for the first page\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(int,long,long,int,int,System.Threading.CancellationToken).idMax'></a>
+
+`idMax` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The inclusive upper bound of the range \- the partition's largest identifier when the part started\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(int,long,long,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of rows to return\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(int,long,long,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(int,long,long,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TBuilding2DReferencedObject](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.TBuilding2DReferencedObject 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.TBuilding2DReferencedObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the page of stored objects in identifier order, or null when the connection could not be created\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken)'></a>
+
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByIdRangeAsync\(NpgsqlConnection, int, long, long, int, int, CancellationToken\) Method
+
+Asynchronously retrieves the stored objects of a county partition within an identifier range, ordered by identifier\.
+
+The key is `id` rather than `ctid` because the caller updates the rows it walks: an update writes a new tuple version elsewhere in the heap, which a `ctid` walk would read twice or miss, while the identifier never changes on update. The partition's primary key leads with `id`, so the range reads the index. The upper bound is read once by the caller when the part starts, so rows a concurrent regeneration inserts afterwards are not chased - they are stamped by the creation path that wrote them.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<TBuilding2DReferencedObject>?> GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection? npgsqlConnection, int countyId, long idAfter, long idMax, int limit=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The PostgreSQL connection instance used to execute the command\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county partition to read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken).idAfter'></a>
+
+`idAfter` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The exclusive lower bound of the range; zero for the first page\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken).idMax'></a>
+
+`idMax` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The inclusive upper bound of the range \- the partition's largest identifier when the part started\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The maximum number of rows to return\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TBuilding2DReferencedObject](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.TBuilding2DReferencedObject 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.TBuilding2DReferencedObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the page of stored objects in identifier order, or null when the connection is null\.
+
 <a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_long_,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
 
 ## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByIdsAsync\(NpgsqlConnection, IEnumerable\<long\>, Nullable\<int\>, int, CancellationToken\) Method
@@ -8731,54 +10244,60 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TBuilding2DReferencedObject](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.TBuilding2DReferencedObject 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.TBuilding2DReferencedObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains a list of [TBuilding2DReferencedObject](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.TBuilding2DReferencedObject 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.TBuilding2DReferencedObject') objects if matching items are found; otherwise, null\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken)'></a>
 
-## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(NpgsqlConnection, IEnumerable\<string\>, Nullable\<int\>, Nullable\<long\>, bool, int, CancellationToken\) Method
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(NpgsqlConnection, IEnumerable\<string\>, Nullable\<int\>, Nullable\<long\>, bool, IEnumerable\<int\>, int, CancellationToken\) Method
 
 Asynchronously retrieves a list of items that implement [TBuilding2DReferencedObject](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.TBuilding2DReferencedObject 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.TBuilding2DReferencedObject') based on the provided references and optional filters\.
 
 ```csharp
-public System.Threading.Tasks.Task<System.Collections.Generic.List<TBuilding2DReferencedObject>?> GetItemsByReferencesAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<string>? references, System.Nullable<int> countyId, System.Nullable<long> limit=null, bool fallbackByReference=false, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<System.Collections.Generic.List<TBuilding2DReferencedObject>?> GetItemsByReferencesAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<string>? references, System.Nullable<int> countyId, System.Nullable<long> limit=null, bool fallbackByReference=false, System.Collections.Generic.IEnumerable<int>? fallbackCountyIds=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
 
 `npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
 
 The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the PostgreSQL database\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).references'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).references'></a>
 
 `references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 A collection of [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String') representing the references of the items to be retrieved\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).countyId'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyId'></a>
 
 `countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The optional integer identifier of the county used to filter the results\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).limit'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).limit'></a>
 
 `limit` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The optional maximum number of items to retrieve as a [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).fallbackByReference'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).fallbackByReference'></a>
 
 `fallbackByReference` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
-A boolean value indicating whether to perform a fallback search by reference alone for any references not found in the initial search\.
+A boolean value indicating whether to perform a fallback search for any references not found in the initial search\. Only applies when [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<string\>, System\.Nullable\<int\>, System\.Nullable\<long\>, bool, System\.Collections\.Generic\.IEnumerable\<int\>, int, System\.Threading\.CancellationToken\)\.countyId') is given\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).fallbackCountyIds'></a>
+
+`fallbackCountyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts the fallback searches \- normally every polygon part of [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<string\>, System\.Nullable\<int\>, System\.Nullable\<long\>, bool, System\.Collections\.Generic\.IEnumerable\<int\>, int, System\.Threading\.CancellationToken\)\.countyId')'s county, which is where a row filed under a sibling part sits\. The search is then pruned to those partitions; [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<string\>, System\.Nullable\<int\>, System\.Nullable\<long\>, bool, System\.Collections\.Generic\.IEnumerable\<int\>, int, System\.Threading\.CancellationToken\)\.countyId') itself is skipped, and a county with no other part needs no fallback at all\. When null the fallback matches the reference alone across every partition of the table, which for thousands of references not stored anywhere \- a county's first prediction run \- read 10 095 references in 29 s and timed out under load\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -8788,48 +10307,54 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TBuilding2DReferencedObject](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.TBuilding2DReferencedObject 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.TBuilding2DReferencedObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains a [System\.Collections\.Generic\.List&lt;&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1') of matching items, or null if the connection or references are null\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken)'></a>
 
-## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(IEnumerable\<string\>, Nullable\<int\>, Nullable\<long\>, bool, int, CancellationToken\) Method
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(IEnumerable\<string\>, Nullable\<int\>, Nullable\<long\>, bool, IEnumerable\<int\>, int, CancellationToken\) Method
 
 Asynchronously retrieves a list of items based on the provided references and county identifier\.
 
 ```csharp
-public System.Threading.Tasks.Task<System.Collections.Generic.List<TBuilding2DReferencedObject>?> GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable<string>? references, System.Nullable<int> countyId, System.Nullable<long> limit=null, bool fallbackByReference=false, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<System.Collections.Generic.List<TBuilding2DReferencedObject>?> GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable<string>? references, System.Nullable<int> countyId, System.Nullable<long> limit=null, bool fallbackByReference=false, System.Collections.Generic.IEnumerable<int>? fallbackCountyIds=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).references'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).references'></a>
 
 `references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 An optional collection of strings representing the unique references of the items to be retrieved\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).countyId'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyId'></a>
 
 `countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 An optional integer specifying the county identifier to filter the results\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).limit'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).limit'></a>
 
 `limit` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 An optional long value that specifies the maximum number of items to return\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).fallbackByReference'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).fallbackByReference'></a>
 
 `fallbackByReference` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
-A boolean value indicating whether to perform a fallback search by reference alone for any references not found in the initial search\.
+A boolean value indicating whether to perform a fallback search for any references not found in the initial search\. Only applies when [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, System\.Nullable\<int\>, System\.Nullable\<long\>, bool, System\.Collections\.Generic\.IEnumerable\<int\>, int, System\.Threading\.CancellationToken\)\.countyId') is given\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).fallbackCountyIds'></a>
+
+`fallbackCountyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts the fallback searches, normally every polygon part of [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByReferencesAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, System\.Nullable\<int\>, System\.Nullable\<long\>, bool, System\.Collections\.Generic\.IEnumerable\<int\>, int, System\.Threading\.CancellationToken\)\.countyId')'s county; pruned to those partitions\. When null the fallback matches the reference alone across the whole table\. See the connection overload\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,System.Nullable_long_,bool,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -8912,6 +10437,80 @@ The cancellation token used to propagate notification that the operation should 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.DateTimeOffset](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset 'System\.DateTimeOffset')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result is the latest creation stamp in UTC, or null when no connection could be made, the table or partition does not exist, or it holds no rows\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(int,int,System.Threading.CancellationToken)'></a>
+
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetMaxIdAsync\(int, int, CancellationToken\) Method
+
+Asynchronously retrieves the largest `id` held in the county partition of the table, on a connection opened for the call\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<long>> GetMaxIdAsync(int countyId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county partition to read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the largest identifier of the partition, or null when the connection could not be created or the partition holds no rows\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken)'></a>
+
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetMaxIdAsync\(NpgsqlConnection, int, int, CancellationToken\) Method
+
+Asynchronously retrieves the largest `id` held in the county partition of the table\.
+
+The upper bound for [GetItemsByIdRangeAsync\(NpgsqlConnection, int, long, long, int, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetItemsByIdRangeAsync(Npgsql.NpgsqlConnection,int,long,long,int,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.GetItemsByIdRangeAsync\(Npgsql\.NpgsqlConnection, int, long, long, int, int, System\.Threading\.CancellationToken\)') keyset paging: the caller reads it once when the part starts, so rows a concurrent regeneration inserts afterwards are not chased by the walk - they are stamped by the creation path that wrote them.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<long>> GetMaxIdAsync(Npgsql.NpgsqlConnection? npgsqlConnection, int countyId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The PostgreSQL connection instance used to execute the command\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county partition to read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetMaxIdAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the largest identifier of the partition, or null when the connection is null or the partition holds no rows\.
 
 <a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.GetReferencesAsync(Npgsql.NpgsqlConnection,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
 
@@ -9715,6 +11314,112 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[PostgreSQLUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the identifiers written and the rows dropped before the database, or null when the update could not be attempted at all \- no connection, or the table could not be created\.
 
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken)'></a>
+
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.UpdateObjectPropertiesAsync\(int, string, IEnumerable\<KeyValuePair\<long,JsonNode\>\>, int, CancellationToken\) Method
+
+Asynchronously replaces one JSONB property of the stored objects of a county partition, addressed by identifier, on a connection opened for the call\.
+
+Each batch commits on its own: the connection the call opens carries no transaction, so a failure between two batches leaves the earlier batches written. For a page that must stand or fall together, use the overload that joins the caller's transaction.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.HashSet<long>?> UpdateObjectPropertiesAsync(int countyId, string propertyName, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<long,System.Text.Json.Nodes.JsonNode?>>? values, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county partition to update\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).propertyName'></a>
+
+`propertyName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the JSONB property to replace, as stored in the object JSON\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).values'></a>
+
+`values` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Collections\.Generic\.KeyValuePair&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The identifier to new property value pairs to update, or `null`\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the statement\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the identifiers the statement updated, or null when the collection is null or the connection could not be created\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken)'></a>
+
+## Building2DReferencedObjectPostgreSQLConverter\<TBuilding2DReferencedObject,TUniqueObject\>\.UpdateObjectPropertiesAsync\(NpgsqlConnection, NpgsqlTransaction, int, string, IEnumerable\<KeyValuePair\<long,JsonNode\>\>, int, CancellationToken\) Method
+
+Asynchronously replaces one JSONB property of the stored objects of a county partition, addressed by identifier\.
+
+The property is one key of the `object` JSONB, set with `jsonb_set` with the missing-key flag, so exactly that key changes and the rest of the stored object - including members older code wrote that the current class no longer declares - is untouched. The property name travels as a value parameter, not an identifier, so no whitelist applies. The statement never inserts and never touches `county_id`, so a row a concurrent run removed between the read and the write answers with no identifier rather than coming back as a fresh row, and the identifiers the statement actually updated are returned so the caller sees which of the ones it asked for are gone. Pairs whose value is null are skipped, so a SQL NULL can never reach `jsonb_set` and delete the key it names. The caller ensures the table exists - the statement runs no DDL - and joins the caller's transaction when one is given.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.HashSet<long>?> UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection? npgsqlConnection, Npgsql.NpgsqlTransaction? npgsqlTransaction, int countyId, string propertyName, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<long,System.Text.Json.Nodes.JsonNode?>>? values, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open PostgreSQL connection the statement executes on\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).npgsqlTransaction'></a>
+
+`npgsqlTransaction` [Npgsql\.NpgsqlTransaction](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqltransaction 'Npgsql\.NpgsqlTransaction')
+
+The transaction the statement joins, or null for autocommit\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The identifier of the county partition to update\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).propertyName'></a>
+
+`propertyName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the JSONB property to replace, as stored in the object JSON\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).values'></a>
+
+`values` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Collections\.Generic\.KeyValuePair&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.keyvaluepair-2 'System\.Collections\.Generic\.KeyValuePair\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The identifier to new property value pairs to update, or `null`\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds applied to the statement\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectPostgreSQLConverter_TBuilding2DReferencedObject,TUniqueObject_.UpdateObjectPropertiesAsync(Npgsql.NpgsqlConnection,Npgsql.NpgsqlTransaction,int,string,System.Collections.Generic.IEnumerable_System.Collections.Generic.KeyValuePair_long,System.Text.Json.Nodes.JsonNode__,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the identifiers the statement updated, or null when the connection or the collection is null\.
+
 <a name='DiGi.GIS.PostgreSQL.Classes.Building2DReferencedObjectStrayResult'></a>
 
 ## Building2DReferencedObjectStrayResult Class
@@ -10362,54 +12067,107 @@ public override string TableName { get; }
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 ### Methods
 
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken)'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummariesAsync(System.Collections.Generic.IReadOnlyList_DiGi.PostgreSQL.Table.Classes.AggregateMeasure_,System.Nullable_int_,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken)'></a>
 
-## BuildingDataPostgreSQLConverter\.GetAggregateSummaryAsync\(string, MultivalueAggregateFunction, Nullable\<int\>, string, FilterGroup, int, CancellationToken\) Method
+## BuildingDataPostgreSQLConverter\.GetAggregateSummariesAsync\(IReadOnlyList\<AggregateMeasure\>, Nullable\<int\>, FilterGroup, int, CancellationToken\) Method
 
-Asynchronously computes multi\-value aggregate statistics on a specific building data column inside a county partition or across all partitions, applying optional dynamic filters\.
+Asynchronously computes several single\-value aggregate measures \- different columns, different functions \- over the same scope \(one optional partition, one optional filter\) in a single database command and a single connection\.
+
+The measures arrive as one [System\.Text\.Json\.Nodes\.JsonArray](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonarray 'System\.Text\.Json\.Nodes\.JsonArray') in request order; an aggregate that yields SQL `NULL` (for example `Avg` over zero rows) is preserved as JSON `null`. A measure naming a column the table does not hold fails the whole call - never a partial result (DiGi-Organization/DiGi.GIS.WebAPI#56).
 
 ```csharp
-public System.Threading.Tasks.Task<System.Text.Json.Nodes.JsonNode?> GetAggregateSummaryAsync(string columnUniqueId, DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction multivalueAggregateFunction, System.Nullable<int> countyId=null, string? separator=null, DiGi.PostgreSQL.Table.Classes.FilterGroup? filterGroup=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<System.Text.Json.Nodes.JsonNode?> GetAggregateSummariesAsync(System.Collections.Generic.IReadOnlyList<DiGi.PostgreSQL.Table.Classes.AggregateMeasure> measures, System.Nullable<int> countyId=null, DiGi.PostgreSQL.Table.Classes.FilterGroup? filterGroup=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).columnUniqueId'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummariesAsync(System.Collections.Generic.IReadOnlyList_DiGi.PostgreSQL.Table.Classes.AggregateMeasure_,System.Nullable_int_,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).measures'></a>
 
-`columnUniqueId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+`measures` [System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.PostgreSQL\.Table\.Classes\.AggregateMeasure](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.aggregatemeasure 'DiGi\.PostgreSQL\.Table\.Classes\.AggregateMeasure')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
 
-The unique identifier of the column to aggregate\.
+The single\-value aggregate measures to compute, each pairing a column unique identifier with its function\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).multivalueAggregateFunction'></a>
-
-`multivalueAggregateFunction` [DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.multivalueaggregatefunction 'DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction')
-
-The multi\-value aggregate calculation function\.
-
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).countyId'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummariesAsync(System.Collections.Generic.IReadOnlyList_DiGi.PostgreSQL.Table.Classes.AggregateMeasure_,System.Nullable_int_,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).countyId'></a>
 
 `countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
 The optional partition county identifier\. If null, aggregation is performed across all partitions\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).separator'></a>
-
-`separator` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
-
-The optional custom string delimiter; if null, it is automatically detected\.
-
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).filterGroup'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummariesAsync(System.Collections.Generic.IReadOnlyList_DiGi.PostgreSQL.Table.Classes.AggregateMeasure_,System.Nullable_int_,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).filterGroup'></a>
 
 `filterGroup` [DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.filtergroup 'DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup')
 
-The optional dynamic hierarchical filters to apply prior to aggregation\.
+The optional dynamic hierarchical filters applied to every measure\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).commandTimeout'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummariesAsync(System.Collections.Generic.IReadOnlyList_DiGi.PostgreSQL.Table.Classes.AggregateMeasure_,System.Nullable_int_,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).cancellationToken'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummariesAsync(System.Collections.Generic.IReadOnlyList_DiGi.PostgreSQL.Table.Classes.AggregateMeasure_,System.Nullable_int_,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task representing the async operation, returning the measures as a [System\.Text\.Json\.Nodes\.JsonArray](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonarray 'System\.Text\.Json\.Nodes\.JsonArray') in request order, or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') when the column metadata read failed\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken)'></a>
+
+## BuildingDataPostgreSQLConverter\.GetAggregateSummaryAsync\(string, MultivalueAggregateFunction, Nullable\<int\>, string, FilterGroup, int, int, CancellationToken\) Method
+
+Asynchronously computes multi\-value aggregate statistics on a specific building data column inside a county partition or across all partitions, applying optional dynamic filters\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Text.Json.Nodes.JsonNode?> GetAggregateSummaryAsync(string columnUniqueId, DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction multivalueAggregateFunction, System.Nullable<int> countyId=null, string? separator=null, DiGi.PostgreSQL.Table.Classes.FilterGroup? filterGroup=null, int maxGroups=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).columnUniqueId'></a>
+
+`columnUniqueId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The unique identifier of the column to aggregate\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).multivalueAggregateFunction'></a>
+
+`multivalueAggregateFunction` [DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.multivalueaggregatefunction 'DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction')
+
+The multi\-value aggregate calculation function\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The optional partition county identifier\. If null, aggregation is performed across all partitions\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).separator'></a>
+
+`separator` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The optional custom string delimiter; if null, it is automatically detected\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).filterGroup'></a>
+
+`filterGroup` [DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.filtergroup 'DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup')
+
+The optional dynamic hierarchical filters to apply prior to aggregation\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).maxGroups'></a>
+
+`maxGroups` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+For [DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitValueDistribution](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.multivalueaggregatefunction.splitvaluedistribution 'DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitValueDistribution') only, the maximum number of distinct\-value groups to return; the `(maxGroups + 1)`\-th row is returned as a truncation marker, so a result longer than `maxGroups` means the distribution was cut and the caller drops the last element\. Ignored by [DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitDistinctCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.multivalueaggregatefunction.splitdistinctcount 'DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitDistinctCount')\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetAggregateSummaryAsync(string,DiGi.PostgreSQL.Table.Enums.MultivalueAggregateFunction,System.Nullable_int_,string,DiGi.PostgreSQL.Table.Classes.FilterGroup,int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
 `cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
 
@@ -10504,6 +12262,47 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the row count, or \-1 when there is no such partition or no connection could be built\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetCountByFilterGroupAsync(DiGi.PostgreSQL.Table.Classes.FilterGroup,System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## BuildingDataPostgreSQLConverter\.GetCountByFilterGroupAsync\(FilterGroup, Nullable\<int\>, int, CancellationToken\) Method
+
+Asynchronously counts the building data rows of a county partition, or of the whole table, matching an optional dynamic hierarchical filter group\.
+
+This is the filtered `COUNT(*)`: the answer is the row count of the scope and does not depend on any column being non-null, so a sparse column is not mistaken for the scope's row count. A `null` or empty [filterGroup](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetCountByFilterGroupAsync(DiGi.PostgreSQL.Table.Classes.FilterGroup,System.Nullable_int_,int,System.Threading.CancellationToken).filterGroup 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataPostgreSQLConverter\.GetCountByFilterGroupAsync\(DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup, System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)\.filterGroup') counts the whole partition scope; a filter that matches nothing answers `0`.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<long>> GetCountByFilterGroupAsync(DiGi.PostgreSQL.Table.Classes.FilterGroup? filterGroup, System.Nullable<int> countyId=null, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetCountByFilterGroupAsync(DiGi.PostgreSQL.Table.Classes.FilterGroup,System.Nullable_int_,int,System.Threading.CancellationToken).filterGroup'></a>
+
+`filterGroup` [DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.filtergroup 'DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup')
+
+The optional dynamic hierarchical filters to apply prior to counting; `null` \(or an empty group\) counts the whole partition scope\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetCountByFilterGroupAsync(DiGi.PostgreSQL.Table.Classes.FilterGroup,System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The optional identifier of the county partition to count\. If null, the count is across all partitions\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetCountByFilterGroupAsync(DiGi.PostgreSQL.Table.Classes.FilterGroup,System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetCountByFilterGroupAsync(DiGi.PostgreSQL.Table.Classes.FilterGroup,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the row count, `0` when nothing matches, or null when no connection could be built or a filter column's stored type cannot be resolved\.
 
 <a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter.GetCountyIdsByReferenceAsync(string,int,System.Threading.CancellationToken)'></a>
 
@@ -11528,6 +13327,126 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the references that had at least one row moved, or null when no references were given or the connection could not be created\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult'></a>
+
+## BuildingDataYearBuiltUpdateResult Class
+
+The outcome of recomputing the three derived year built columns of `building_data` \- predicted, user and calculated \- from the stored year built history\. See `Modify.UpdateBuildingDataYearBuiltAsync`\.
+
+[Updated](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.Updated 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult\.Updated') and [Cleared](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.Cleared 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult\.Cleared') are the buildings written; the rest of [Matched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.Matched 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult\.Matched') were not written at all, because they hold no `building_data` row and their history holds no value, so writing them would only add empty rows.
+
+```csharp
+public class BuildingDataYearBuiltUpdateResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → BuildingDataYearBuiltUpdateResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult)'></a>
+
+## BuildingDataYearBuiltUpdateResult\(BuildingDataYearBuiltUpdateResult\) Constructor
+
+Initializes a new instance of the [BuildingDataYearBuiltUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult') class by copying an existing one\.
+
+```csharp
+public BuildingDataYearBuiltUpdateResult(DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult? buildingDataYearBuiltUpdateResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult).buildingDataYearBuiltUpdateResult'></a>
+
+`buildingDataYearBuiltUpdateResult` [BuildingDataYearBuiltUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult')
+
+The [BuildingDataYearBuiltUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(int,int,int)'></a>
+
+## BuildingDataYearBuiltUpdateResult\(int, int, int\) Constructor
+
+Initializes a new instance of the [BuildingDataYearBuiltUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult') class\.
+
+```csharp
+public BuildingDataYearBuiltUpdateResult(int matched, int updated, int cleared);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(int,int,int).matched'></a>
+
+`matched` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of buildings considered\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(int,int,int).updated'></a>
+
+`updated` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of buildings written with at least one of the three values\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(int,int,int).cleared'></a>
+
+`cleared` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of buildings written with none, so all three columns were set to NULL\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## BuildingDataYearBuiltUpdateResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [BuildingDataYearBuiltUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public BuildingDataYearBuiltUpdateResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.BuildingDataYearBuiltUpdateResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.Cleared'></a>
+
+## BuildingDataYearBuiltUpdateResult\.Cleared Property
+
+Gets the number of buildings written with none of the three values, so their three columns were set to NULL\.
+
+```csharp
+public int Cleared { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.Matched'></a>
+
+## BuildingDataYearBuiltUpdateResult\.Matched Property
+
+Gets the number of buildings considered\.
+
+```csharp
+public int Matched { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingDataYearBuiltUpdateResult.Updated'></a>
+
+## BuildingDataYearBuiltUpdateResult\.Updated Property
+
+Gets the number of buildings written with at least one of the three values\.
+
+```csharp
+public int Updated { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.GIS.PostgreSQL.Classes.BuildingModel'></a>
 
@@ -12632,6 +14551,439 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[PostgreSQLUpdateResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLUpdateResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task representing the asynchronous operation\. The task result contains the identifiers written and the rows dropped before the database, or null when the update could not be attempted at all \- no connection, or the table could not be created\.
 
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter Class
+
+Stores and reads [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult') objects in the [BuildingSolarRadiation](DiGi.GIS.PostgreSQL.Constants.md#DiGi.GIS.PostgreSQL.Constants.TableName.BuildingSolarRadiation 'DiGi\.GIS\.PostgreSQL\.Constants\.TableName\.BuildingSolarRadiation') table: one row per building model, neighbour radius and solver version, partitioned by county part\.
+
+The `object` column holds the result without shading factors; the factors of every surface are packed into the lz4-compressed `shading_factors` column ([ToSystem\_Bytes\(this IEnumerable&lt;byte\[\]&gt;\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Convert.ToSystem_Bytes(thisSystem.Collections.Generic.IEnumerable_byte[]_) 'DiGi\.GIS\.PostgreSQL\.Convert\.ToSystem\_Bytes\(this System\.Collections\.Generic\.IEnumerable\<byte\[\]\>\)')). The table lives on the Storage database, beside `building_model`.
+
+```csharp
+public class BuildingSolarRadiationPostgreSQLConverter : DiGi.PostgreSQL.Classes.PostgreSQLConverter<DiGi.GIS.Classes.BuildingSolarRadiationResult>, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLConverter, DiGi.PostgreSQL.Interfaces.IPostgreSQLConverter, DiGi.PostgreSQL.Interfaces.IPostgreSQLObject, DiGi.Core.Interfaces.IObject, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.PostgreSQL\.Classes\.PostgreSQLConverter&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.postgresqlconverter-1 'DiGi\.PostgreSQL\.Classes\.PostgreSQLConverter\`1')[DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.postgresqlconverter-1 'DiGi\.PostgreSQL\.Classes\.PostgreSQLConverter\`1') → BuildingSolarRadiationPostgreSQLConverter
+
+Implements [IGISPostgreSQLConverter](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLConverter 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLConverter'), [DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.interfaces.ipostgresqlconverter 'DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLConverter'), [DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLObject](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.interfaces.ipostgresqlobject 'DiGi\.PostgreSQL\.Interfaces\.IPostgreSQLObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [IGISPostgreSQLObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.BuildingSolarRadiationPostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\(ConnectionData\) Constructor
+
+Initializes a new instance of the [BuildingSolarRadiationPostgreSQLConverter](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter') class\.
+
+```csharp
+public BuildingSolarRadiationPostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData? connectionData);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.BuildingSolarRadiationPostgreSQLConverter(DiGi.PostgreSQL.Classes.ConnectionData).connectionData'></a>
+
+`connectionData` [DiGi\.PostgreSQL\.Classes\.ConnectionData](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.connectiondata 'DiGi\.PostgreSQL\.Classes\.ConnectionData')
+
+The [DiGi\.PostgreSQL\.Classes\.ConnectionData](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.classes.connectiondata 'DiGi\.PostgreSQL\.Classes\.ConnectionData') containing the connection settings required to establish a connection to the PostgreSQL database\. This value can be null\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.TableName'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.TableName Property
+
+Gets the name of the database table associated with stored building solar radiation\.
+
+```csharp
+public static string TableName { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.GetAsync\(int, long, double, int, bool, bool, int, CancellationToken\) Method
+
+Asynchronously reads the stored solar radiation of a building model, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.Classes.BuildingSolarRadiationResult?> GetAsync(int countyId, long buildingModelId, double radius, int solverVersion, bool includeShadingFactors=false, bool fallbackByReference=true, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part the building is filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).buildingModelId'></a>
+
+`buildingModelId` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The id of the building model\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).radius'></a>
+
+`radius` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The neighbour radius, in m, exactly as stored \(the producer rounds it to 0\.1 m\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).solverVersion'></a>
+
+`solverVersion` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The solver version\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).includeShadingFactors'></a>
+
+`includeShadingFactors` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to read and unpack the shading factors; false to leave every surface's factors null\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).fallbackByReference'></a>
+
+`fallbackByReference` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to look under every county part when nothing is filed under [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter\.GetAsync\(int, long, double, int, bool, bool, int, System\.Threading\.CancellationToken\)\.countyId')\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(int,long,double,int,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the stored result, or null when nothing is stored for the key\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.GetAsync\(NpgsqlConnection, int, long, double, int, bool, bool, int, CancellationToken\) Method
+
+Asynchronously reads the stored solar radiation of a building model\.
+
+The row is looked for under [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter\.GetAsync\(Npgsql\.NpgsqlConnection, int, long, double, int, bool, bool, int, System\.Threading\.CancellationToken\)\.countyId') first. When nothing is filed there and [fallbackByReference](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).fallbackByReference 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter\.GetAsync\(Npgsql\.NpgsqlConnection, int, long, double, int, bool, bool, int, System\.Threading\.CancellationToken\)\.fallbackByReference') is true, it is looked for under every county part, because a building model id is unique across them and a building of a multi-part county may be filed under a sibling part (`Coding - GIS Administrative Data.md`). The weather source is not part of the key: the caller compares [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.WeatherSourceType](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult.weathersourcetype 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.WeatherSourceType') and [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.WeatherSourceId](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult.weathersourceid 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.WeatherSourceId') with its own.
+
+A table that does not exist yet answers null, the same as a missing row. So does a row whose packed factors do not unpack to one entry per surface: the next solve then overwrites it.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.Classes.BuildingSolarRadiationResult?> GetAsync(Npgsql.NpgsqlConnection? npgsqlConnection, int countyId, long buildingModelId, double radius, int solverVersion, bool includeShadingFactors=false, bool fallbackByReference=true, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part the building is filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).buildingModelId'></a>
+
+`buildingModelId` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The id of the building model\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).radius'></a>
+
+`radius` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The neighbour radius, in m, exactly as stored \(the producer rounds it to 0\.1 m\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).solverVersion'></a>
+
+`solverVersion` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The solver version\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).includeShadingFactors'></a>
+
+`includeShadingFactors` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to read and unpack the shading factors; false to leave every surface's factors null, which skips reading the `bytea` column\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).fallbackByReference'></a>
+
+`fallbackByReference` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+True to look under every county part when nothing is filed under [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter\.GetAsync\(Npgsql\.NpgsqlConnection, int, long, double, int, bool, bool, int, System\.Threading\.CancellationToken\)\.countyId')\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetAsync(Npgsql.NpgsqlConnection,int,long,double,int,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the stored result, or null when nothing is stored for the key\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.GetItemsByReferencesAsync\(NpgsqlConnection, IEnumerable\<string\>, int, int, CancellationToken\) Method
+
+Asynchronously reads the latest stored solar radiation of each of the given references in the given county part\.
+
+For a reference with several stored results (several solver versions), the one with the highest solver version wins, a tie broken by the newest creation time. The read is scoped to [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter\.GetItemsByReferencesAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<string\>, int, int, System\.Threading\.CancellationToken\)\.countyId'): a reference the county does not hold is simply absent from the result, not answered out of some other county. The shading factors are not read - the summary never needs them.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.Classes.BuildingSolarRadiationResult>?> GetItemsByReferencesAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<string>? references, int countyId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references to read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part to scope the read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result holds the latest result of each reference, one entry per reference, or null when the connection is null or the table is missing\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.GetItemsByReferencesAsync\(IEnumerable\<string\>, int, int, CancellationToken\) Method
+
+Asynchronously reads the latest stored solar radiation of each of the given references in the given county part, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.Classes.BuildingSolarRadiationResult>?> GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable<string>? references, int countyId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references to read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part to scope the read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result holds the latest result of each reference, one entry per reference, or null when the connection is null or the table is missing\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(int,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.GetReferencesAsync\(int, int, CancellationToken\) Method
+
+Asynchronously reads the references that carry a stored solar radiation in the given county part, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.HashSet<string>?> GetReferencesAsync(int countyId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part to scope the read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the references, empty when the county holds none or the table is missing, or null when the connection is null\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.GetReferencesAsync\(NpgsqlConnection, int, int, CancellationToken\) Method
+
+Asynchronously reads the references that carry a stored solar radiation in the given county part\.
+
+The reference is the building's `building_2d` reference, the same key `building_data` is held under. A table that does not exist yet answers empty, the same as a county with no stored result.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.HashSet<string>?> GetReferencesAsync(Npgsql.NpgsqlConnection? npgsqlConnection, int countyId, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part to scope the read\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.GetReferencesAsync(Npgsql.NpgsqlConnection,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the references, empty when the county holds none or the table is missing, or null when the connection is null\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.UpdateAsync\(int, BuildingSolarRadiationResult, int, CancellationToken\) Method
+
+Asynchronously stores the solar radiation of a building, replacing the row stored for the same key, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<long>> UpdateAsync(int countyId, DiGi.GIS.Classes.BuildingSolarRadiationResult? buildingSolarRadiationResult, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The resolved county part the building is filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).buildingSolarRadiationResult'></a>
+
+`buildingSolarRadiationResult` [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')
+
+The result to store\. Every surface must carry shading factors of one common length\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the id of the stored row, or null when nothing was stored\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationPostgreSQLConverter\.UpdateAsync\(NpgsqlConnection, int, BuildingSolarRadiationResult, int, CancellationToken\) Method
+
+Asynchronously stores the solar radiation of a building, replacing the row stored for the same key\.
+
+The key is `(county_id, building_model_id, radius, solver_version)`. A write for an existing key replaces the summary, the weather members, the user email, the shading factors and `created_at`; no history is kept. The table and the partition of [countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter\.UpdateAsync\(Npgsql\.NpgsqlConnection, int, DiGi\.GIS\.Classes\.BuildingSolarRadiationResult, int, System\.Threading\.CancellationToken\)\.countyId') are created when missing.
+
+[countyId](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter\.UpdateAsync\(Npgsql\.NpgsqlConnection, int, DiGi\.GIS\.Classes\.BuildingSolarRadiationResult, int, System\.Threading\.CancellationToken\)\.countyId') is written as given, and the stored object is filed under it whatever its own [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.CountyId](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult.countyid 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.CountyId') says. The caller resolves the county part of the building first (`Query.CountyIdsByReferencesWithSiblingFallbackAsync`), as every other write endpoint does: a county code maps to one row per polygon part (`Coding - GIS Administrative Data.md`).
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<long>> UpdateAsync(Npgsql.NpgsqlConnection? npgsqlConnection, int countyId, DiGi.GIS.Classes.BuildingSolarRadiationResult? buildingSolarRadiationResult, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The resolved county part the building is filed under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).buildingSolarRadiationResult'></a>
+
+`buildingSolarRadiationResult` [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult')
+
+The result to store\. Every surface must carry shading factors of one common length\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter.UpdateAsync(Npgsql.NpgsqlConnection,int,DiGi.GIS.Classes.BuildingSolarRadiationResult,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the id of the stored row, or null when the result has no reference, a non\-finite radius, no surfaces, or factors that cannot be packed, or when the table or partition could not be created\.
+
 <a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter'></a>
 
 ## EPWFilePostgreSQLConverter Class
@@ -12895,6 +15247,92 @@ The cancellation token to monitor for cancellation requests\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[DiGi\.EPW\.Classes\.EPWFile](https://learn.microsoft.com/en-us/dotnet/api/digi.epw.classes.epwfile 'DiGi\.EPW\.Classes\.EPWFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the closest [DiGi\.EPW\.Classes\.EPWFile](https://learn.microsoft.com/en-us/dotnet/api/digi.epw.classes.epwfile 'DiGi\.EPW\.Classes\.EPWFile'), or null if not found\.
 
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(double,double,int,System.Threading.CancellationToken)'></a>
+
+## EPWFilePostgreSQLConverter\.GetEPWFileWithIdAsync\(double, double, int, CancellationToken\) Method
+
+Asynchronously retrieves the closest EPWFile to the given coordinate \(x, y\) together with the id of its `epw_file` row, automatically managing the connection\.
+
+```csharp
+public System.Threading.Tasks.Task<System.Nullable<(int Id,DiGi.EPW.Classes.EPWFile EPWFile)>> GetEPWFileWithIdAsync(double x, double y, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(double,double,int,System.Threading.CancellationToken).x'></a>
+
+`x` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The X coordinate \(EPSG:2180 easting, in metres\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(double,double,int,System.Threading.CancellationToken).y'></a>
+
+`y` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The Y coordinate \(EPSG:2180 northing, in metres\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(double,double,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(double,double,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.EPW\.Classes\.EPWFile](https://learn.microsoft.com/en-us/dotnet/api/digi.epw.classes.epwfile 'DiGi\.EPW\.Classes\.EPWFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the id of the closest row and its [DiGi\.EPW\.Classes\.EPWFile](https://learn.microsoft.com/en-us/dotnet/api/digi.epw.classes.epwfile 'DiGi\.EPW\.Classes\.EPWFile'), or null if not found\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(Npgsql.NpgsqlConnection,double,double,int,System.Threading.CancellationToken)'></a>
+
+## EPWFilePostgreSQLConverter\.GetEPWFileWithIdAsync\(NpgsqlConnection, double, double, int, CancellationToken\) Method
+
+Asynchronously retrieves the closest EPWFile to the given coordinate \(x, y\) together with the id of its `epw_file` row\.
+
+The same nearest-neighbour lookup as [GetEPWFileAsync\(NpgsqlConnection, double, double, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileAsync(Npgsql.NpgsqlConnection,double,double,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.EPWFilePostgreSQLConverter\.GetEPWFileAsync\(Npgsql\.NpgsqlConnection, double, double, int, System\.Threading\.CancellationToken\)'), which returns the file only, so a caller cannot tell which row it received. The id identifies the weather source of a stored solar radiation summary.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Nullable<(int Id,DiGi.EPW.Classes.EPWFile EPWFile)>> GetEPWFileWithIdAsync(Npgsql.NpgsqlConnection? npgsqlConnection, double x, double y, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(Npgsql.NpgsqlConnection,double,double,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') used to connect to the database\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(Npgsql.NpgsqlConnection,double,double,int,System.Threading.CancellationToken).x'></a>
+
+`x` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The X coordinate \(EPSG:2180 easting, in metres\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(Npgsql.NpgsqlConnection,double,double,int,System.Threading.CancellationToken).y'></a>
+
+`y` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The Y coordinate \(EPSG:2180 northing, in metres\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(Npgsql.NpgsqlConnection,double,double,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.GetEPWFileWithIdAsync(Npgsql.NpgsqlConnection,double,double,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[DiGi\.EPW\.Classes\.EPWFile](https://learn.microsoft.com/en-us/dotnet/api/digi.epw.classes.epwfile 'DiGi\.EPW\.Classes\.EPWFile')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.valuetuple 'System\.ValueTuple')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the id of the closest row and its [DiGi\.EPW\.Classes\.EPWFile](https://learn.microsoft.com/en-us/dotnet/api/digi.epw.classes.epwfile 'DiGi\.EPW\.Classes\.EPWFile'), or null if not found\.
+
 <a name='DiGi.GIS.PostgreSQL.Classes.EPWFilePostgreSQLConverter.InsertAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_DiGi.EPW.Classes.EPWFile_,int,System.Threading.CancellationToken)'></a>
 
 ## EPWFilePostgreSQLConverter\.InsertAsync\(NpgsqlConnection, IEnumerable\<EPWFile\>, int, CancellationToken\) Method
@@ -12971,11 +15409,15 @@ A task that represents the asynchronous operation\. The task result contains a l
 
 ## ExternalComponentsAreaResult Class
 
-The outcome of an external components area classification: what it classified, what it stepped over, and how much of it rests on an open envelope\.
+The outcome of an external components area classification: what it classified, what it stepped over, how much of it rests on an open envelope, and which models it could not classify\.
 
 [SkippedComponentCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.SkippedComponentCount 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult\.SkippedComponentCount') counts components that bound two spaces (internal partitions) or whose target bucket is undefined - the same count this method has returned as a bare number since the classification was introduced.
 
 [OpenEnvelopeCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.OpenEnvelopeCount 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult\.OpenEnvelopeCount') counts models whose external envelope exists but does not close on the tolerance ladder. The orientation of an envelope face is decided by ray parity, which is sound only for a closed face set, so the sector and tilt values of those models may rest on an arbitrary face side; the count is the share of a run's rows a reader should treat with that caution, and each such row carries a null closing tolerance in the table.
+
+[DegenerateReferences](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.DegenerateReferences 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult\.DegenerateReferences') names the models that carry components but no external envelope at all - fewer than the four external faces a closed solid needs, typically a sliver footprint with walls and no roof or floor. No row is written for them and they are not a failure.
+
+[FailedReferences](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.FailedReferences 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult\.FailedReferences') names the models the classification refused as a defect in their space structure, each with the reason; no row is written for them, and the other models of the same call are classified regardless.
 
 ```csharp
 public class ExternalComponentsAreaResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
@@ -13003,28 +15445,40 @@ public ExternalComponentsAreaResult(DiGi.GIS.PostgreSQL.Classes.ExternalComponen
 
 The [ExternalComponentsAreaResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult') to copy from\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long)'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_)'></a>
 
-## ExternalComponentsAreaResult\(long, long\) Constructor
+## ExternalComponentsAreaResult\(long, long, IEnumerable\<string\>, IEnumerable\<string\>\) Constructor
 
 Initializes a new instance of the [ExternalComponentsAreaResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult') class\.
 
 ```csharp
-public ExternalComponentsAreaResult(long skippedComponentCount, long openEnvelopeCount);
+public ExternalComponentsAreaResult(long skippedComponentCount, long openEnvelopeCount, System.Collections.Generic.IEnumerable<string>? degenerateReferences=null, System.Collections.Generic.IEnumerable<string>? failedReferences=null);
 ```
 #### Parameters
 
-<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long).skippedComponentCount'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).skippedComponentCount'></a>
 
 `skippedComponentCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The number of components skipped because they bound two spaces or their target bucket is undefined\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long).openEnvelopeCount'></a>
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).openEnvelopeCount'></a>
 
 `openEnvelopeCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 The number of models whose external envelope does not close on the tolerance ladder\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).degenerateReferences'></a>
+
+`degenerateReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the models that carry components but no external envelope; null or empty when there were none\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(long,long,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).failedReferences'></a>
+
+`failedReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The models the classification refused, each as `"reference: reason"`; null or empty when there were none\.
 
 <a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.ExternalComponentsAreaResult(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -13043,6 +15497,60 @@ public ExternalComponentsAreaResult(System.Text.Json.Nodes.JsonObject? jsonObjec
 
 The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
 ### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.DegenerateModelCount'></a>
+
+## ExternalComponentsAreaResult\.DegenerateModelCount Property
+
+Gets the number of models that carry components but no external envelope \- the count of [DegenerateReferences](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.DegenerateReferences 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult\.DegenerateReferences')\.
+
+```csharp
+public long DegenerateModelCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.DegenerateReferences'></a>
+
+## ExternalComponentsAreaResult\.DegenerateReferences Property
+
+Gets a copy of the references of the models that carry components but no external envelope, so no row was written for them\.
+
+[DiGi\.Analytical\.Building\.Classes\.BuildingModel\.GetExternalShell\(System\.Nullable\{DiGi\.Geometry\.Core\.Enums\.Side\},System\.Nullable\{DiGi\.Geometry\.Core\.Enums\.Orientation\},System\.Nullable\{DiGi\.Geometry\.Core\.Enums\.Orientation\},System\.Double\)](https://learn.microsoft.com/en-us/dotnet/api/digi.analytical.building.classes.buildingmodel.getexternalshell#digi-analytical-building-classes-buildingmodel-getexternalshell(system-nullable{digi-geometry-core-enums-side}-system-nullable{digi-geometry-core-enums-orientation}-system-nullable{digi-geometry-core-enums-orientation}-system-double) 'DiGi\.Analytical\.Building\.Classes\.BuildingModel\.GetExternalShell\(System\.Nullable\{DiGi\.Geometry\.Core\.Enums\.Side\},System\.Nullable\{DiGi\.Geometry\.Core\.Enums\.Orientation\},System\.Nullable\{DiGi\.Geometry\.Core\.Enums\.Orientation\},System\.Double\)') answers null for such a model - fewer than four external faces - so no component has an outward normal to classify by. It is a property of the stored data, not a defect of the run.
+
+```csharp
+public System.Collections.Generic.List<string>? DegenerateReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.FailedModelCount'></a>
+
+## ExternalComponentsAreaResult\.FailedModelCount Property
+
+Gets the number of models the classification refused \- the count of [FailedReferences](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.FailedReferences 'DiGi\.GIS\.PostgreSQL\.Classes\.ExternalComponentsAreaResult\.FailedReferences')\.
+
+```csharp
+public long FailedModelCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.FailedReferences'></a>
+
+## ExternalComponentsAreaResult\.FailedReferences Property
+
+Gets a copy of the models the classification refused as a defect in their space structure, each as `"reference: reason"`; no row was written for them\.
+
+```csharp
+public System.Collections.Generic.List<string>? FailedReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
 <a name='DiGi.GIS.PostgreSQL.Classes.ExternalComponentsAreaResult.OpenEnvelopeCount'></a>
 
@@ -13372,7 +15880,7 @@ How much of one area's buildings the orthophoto store holds, measured over the b
 
 The figure the estimated county-level counts cannot give. `orto_datas` and `building_2d` are partitioned by `county_id`, so a partition estimate describes a whole county and says nothing about any area inside it; this is counted, not estimated.
 
-Counted from the building side alone, by geometry. A building belongs to an area when its centre lies inside the area's polygon - not when its stored `subdivision_id` names it, which files a building under one subdivision only and so cannot say which buildings a district holds where the subdivision layer nests ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/77')). `orto_datas` carries a `subdivision_id` column of its own, but it has never been written - not one of the 8 384 055 rows stored across 225 counties carries a value - so grouping the orthophoto side by it answers zero for every subdivision in the country.
+Counted from the building side alone, by geometry. A building belongs to an area when its centre lies inside the area's polygon - not when its stored `subdivision_id` names it, which files a building under one subdivision only and so cannot say which buildings a district holds where the subdivision layer nests ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/77')). `orto_datas` carries a `subdivision_id` column of its own, but it has never been written - not one of the 8 384 055 rows stored across 225 counties carries a value - so grouping the orthophoto side by it answers zero for every subdivision in the country.
 
 ```csharp
 public class OrtoDatasCoverageResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
@@ -17259,7 +19767,7 @@ public System.Collections.Generic.HashSet<int>? CountyIds { get; set; }
 
 Gets or sets a value indicating whether the refresh is limited to the counties whose subdivision layer nests \- where one subdivision lies inside another of the same municipality, as a city holds its districts and their neighbourhoods\.
 
-Those are the counties where the stored `subdivision_id` depended on the tie-break rather than on the geometry ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/77')). Expect it to exclude very little: a village and its named parts nest the same way a city and its districts do, and on the development database 404 of 406 county parts qualified. It is a way of naming the affected counties in the log rather than a saving; the re-derivation with [OverrideExistingSubdivisionIds](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.OverrideExistingSubdivisionIds 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.OverrideExistingSubdivisionIds') is, in practice, national. The scope is resolved when the refresh starts and logged.
+Those are the counties where the stored `subdivision_id` depended on the tie-break rather than on the geometry ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/77')). Expect it to exclude very little: a village and its named parts nest the same way a city and its districts do, and on the development database 404 of 406 county parts qualified. It is a way of naming the affected counties in the log rather than a saving; the re-derivation with [OverrideExistingSubdivisionIds](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuilding2DRefreshOptions.OverrideExistingSubdivisionIds 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuilding2DRefreshOptions\.OverrideExistingSubdivisionIds') is, in practice, national. The scope is resolved when the refresh starts and logged.
 
 ```csharp
 public bool NestedSubdivisionsOnly { get; set; }
@@ -17734,7 +20242,9 @@ Represents a background task that fills the external components area columns of 
 
 The run is driven by counties: for each one it reads the stored building models, classifies the components of every model into the wall, roof and floor buckets, and upserts one building data row per building keyed on county and reference.
 
-A county whose buildings carry no stored model is processed, not failed: there is simply nothing to classify there, and the buildings keep their current values. A county whose stored models cannot be classified - a component without a planar face, a model without a floor - is failed and logged with the exception, and the run keeps going over the other counties. [FailedCountyCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.FailedCountyCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataExternalComponentsUpdateTask\.FailedCountyCount') is what tells the two apart, and a run with a failed county reports itself as not succeeded.
+A county whose buildings carry no stored model is processed, not failed: there is simply nothing to classify there, and the buildings keep their current values. A county whose stored models cannot be read or whose rows cannot be written is failed and logged with the exception, and the run keeps going over the other counties. [FailedCountyCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.FailedCountyCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataExternalComponentsUpdateTask\.FailedCountyCount') is what tells the two apart, and a run with a failed county reports itself as not succeeded.
+
+A model the classification refuses as a defect in its space structure costs that model alone: it gets no row, is logged as an error with its reference and reason, and counted in [FailedModelCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.FailedModelCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataExternalComponentsUpdateTask\.FailedModelCount'); the rest of its batch and county is still written, and the run reports itself as not succeeded. A degenerate model - components but no external envelope, typically a sliver footprint with walls and no roof or floor - gets no row either, but is logged as a warning and counted in [DegenerateModelCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.DegenerateModelCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataExternalComponentsUpdateTask\.DegenerateModelCount') without failing the run.
 
 A component that is valid but has no definable bucket - a wall whose normal is vertical - is skipped and counted in [SkippedComponentCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.SkippedComponentCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataExternalComponentsUpdateTask\.SkippedComponentCount') rather than failing the county.
 
@@ -17783,6 +20293,21 @@ protected readonly GISPostgreSQLConverterManager gISPostgreSQLConverterManager;
 [GISPostgreSQLConverterManager](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager')
 ### Properties
 
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.DegenerateModelCount'></a>
+
+## PostgreSQLBuildingDataExternalComponentsUpdateTask\.DegenerateModelCount Property
+
+Gets the number of models that carry components but no external envelope, so no row was written for them, during the last run\.
+
+Each one is logged as a warning with its reference. It is a property of the stored data rather than a defect of the run, so it does not fail the run.
+
+```csharp
+public long DegenerateModelCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
 <a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.FailedCountyCount'></a>
 
 ## PostgreSQLBuildingDataExternalComponentsUpdateTask\.FailedCountyCount Property
@@ -17793,6 +20318,21 @@ Each one is logged with the exception that caused it, so this figure is a count 
 
 ```csharp
 public long FailedCountyCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.FailedModelCount'></a>
+
+## PostgreSQLBuildingDataExternalComponentsUpdateTask\.FailedModelCount Property
+
+Gets the number of models the classification refused as a defect in their space structure during the last run\.
+
+Each one is logged as an error with its reference and reason and gets no row; the other models of its batch and county are still written. A non-zero count makes the run report itself as not succeeded.
+
+```csharp
+public long FailedModelCount { get; private set; }
 ```
 
 #### Property Value
@@ -17845,7 +20385,7 @@ public long ProcessedCountyCount { get; private set; }
 
 ## PostgreSQLBuildingDataExternalComponentsUpdateTask\.ProcessedModelCount Property
 
-Gets the number of building models read and classified during the last run\.
+Gets the number of building models read for classification during the last run, degenerate and refused models included\.
 
 Models rather than records: a reference with several stored versions is read as the latest one only, and that one is what is counted.
 
@@ -17862,7 +20402,7 @@ public long ProcessedModelCount { get; private set; }
 
 Gets the number of components skipped because their target bucket is undefined during the last run\.
 
-A wall whose normal is vertical, so its azimuth is undefined, or whose orientation against the building interior is degenerate. A component that cannot be classified at all does not count here - that is a data defect and fails the county.
+A wall whose normal is vertical, so its azimuth is undefined, or whose orientation against the building interior is degenerate. A component that cannot be classified at all does not count here - that is a data defect and fails its model ([FailedModelCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataExternalComponentsUpdateTask.FailedModelCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataExternalComponentsUpdateTask\.FailedModelCount')).
 
 ```csharp
 public long SkippedComponentCount { get; private set; }
@@ -17927,7 +20467,339 @@ A cancellation token that can be used to cancel the operation\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task representing the asynchronous operation\. Returns true when every county in scope was processed without error; otherwise, false \- including when a county’s stored models cannot be classified\.
+A task representing the asynchronous operation\. Returns true when every county in scope was processed without error and no model was refused by the classification; otherwise, false\. Degenerate models do not make it false\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions Class
+
+Provides options for updating the yearly solar radiation summary columns of the building data table from the stored solar radiation\.
+
+```csharp
+public class PostgreSQLBuildingDataSolarRadiationUpdateOptions : DiGi.Core.Classes.SerializableOptions
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableoptions 'DiGi\.Core\.Classes\.SerializableOptions') → PostgreSQLBuildingDataSolarRadiationUpdateOptions
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.PostgreSQLBuildingDataSolarRadiationUpdateOptions()'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions\(\) Constructor
+
+Initializes a new instance of the [PostgreSQLBuildingDataSolarRadiationUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateOptions') class\.
+
+```csharp
+public PostgreSQLBuildingDataSolarRadiationUpdateOptions();
+```
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.PostgreSQLBuildingDataSolarRadiationUpdateOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions)'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions\(PostgreSQLBuildingDataSolarRadiationUpdateOptions\) Constructor
+
+Initializes a new instance of the [PostgreSQLBuildingDataSolarRadiationUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateOptions') class by copying an existing options instance\.
+
+```csharp
+public PostgreSQLBuildingDataSolarRadiationUpdateOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions postgreSQLBuildingDataSolarRadiationUpdateOptions);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.PostgreSQLBuildingDataSolarRadiationUpdateOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions).postgreSQLBuildingDataSolarRadiationUpdateOptions'></a>
+
+`postgreSQLBuildingDataSolarRadiationUpdateOptions` [PostgreSQLBuildingDataSolarRadiationUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateOptions')
+
+The source options instance to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.PostgreSQLBuildingDataSolarRadiationUpdateOptions(System.Text.Json.Nodes.JsonObject)'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions\(JsonObject\) Constructor
+
+Initializes a new instance of the [PostgreSQLBuildingDataSolarRadiationUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateOptions') class using a JSON object\.
+
+```csharp
+public PostgreSQLBuildingDataSolarRadiationUpdateOptions(System.Text.Json.Nodes.JsonObject jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.PostgreSQLBuildingDataSolarRadiationUpdateOptions(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the configuration settings\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.BatchSize'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions\.BatchSize Property
+
+Gets or sets the number of references read, aggregated and written together\. Values below 1 are treated as 1\.
+
+This bounds the memory of the run: only one batch of stored solar radiation results is held at a time, so a county of any size costs the same. Lower it when a batch of large results still weighs too much.
+
+```csharp
+public int BatchSize { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.CommandTimeout'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions\.CommandTimeout Property
+
+Gets or sets the timeout in seconds applied to every statement the update issues\. A value of 0 disables the timeout\.
+
+Well above the 30 second default, because these are bulk reads and writes over a partitioned table: a county can carry tens of thousands of stored solar radiation results, and the push writes the summary columns of each of them.
+
+```csharp
+public int CommandTimeout { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.CountyIds'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions\.CountyIds Property
+
+Gets or sets the set of county identifiers the run is limited to\. Null updates every county\.
+
+Identifiers rather than codes: a county whose territory is in several pieces is held as one row per piece, each with its own identifier, so a code names several of them.
+
+```csharp
+public System.Collections.Generic.HashSet<int>? CountyIds { get; set; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.SkipCompleted'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateOptions\.SkipCompleted Property
+
+Gets or sets a value indicating whether references whose building data row already carries a yearly solar radiation total are stepped over\.
+
+This resumes an interrupted run without recomputing what it finished. It is sound only while a non-null total means "written by this kind of run", that is, when the columns were empty before the first run. After the stored solar radiation changes, clear it to rewrite every row.
+
+```csharp
+public bool SkipCompleted { get; set; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask Class
+
+Represents a background task that fills the yearly solar radiation summary columns of the building data table from the stored solar radiation\.
+
+The run is driven by counties: for each one it reads the stored solar radiation of its buildings, aggregates every usable surface into the building totals and the eight direction sectors, and upserts one building data row per building keyed on county and reference.
+
+A county whose buildings carry no stored solar radiation is processed, not failed: there is simply nothing to aggregate there, and the buildings keep their current values. A county whose stored solar radiation cannot be read or whose rows cannot be written is failed and logged with the exception, and the run keeps going over the other counties. [FailedCountyCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.FailedCountyCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateTask\.FailedCountyCount') is what tells the two apart, and a run with a failed county reports itself as not succeeded.
+
+The run is idempotent: the read is deterministic (the highest solver version of a reference wins), the aggregation is pure, and the push upserts on county and reference, so a re-run writes the same values.
+
+```csharp
+public class PostgreSQLBuildingDataSolarRadiationUpdateTask : DiGi.Core.Classes.ReportableBackgroundTask<long>, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → [DiGi\.Core\.Classes\.ReportableBackgroundTask&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1') → PostgreSQLBuildingDataSolarRadiationUpdateTask
+
+Implements [IGISPostgreSQLObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.PostgreSQLBuildingDataSolarRadiationUpdateTask(DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager)'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\(GISPostgreSQLConverterManager\) Constructor
+
+Initializes a new instance of the [PostgreSQLBuildingDataSolarRadiationUpdateTask](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateTask') class\.
+
+```csharp
+public PostgreSQLBuildingDataSolarRadiationUpdateTask(DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager gISPostgreSQLConverterManager);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.PostgreSQLBuildingDataSolarRadiationUpdateTask(DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager).gISPostgreSQLConverterManager'></a>
+
+`gISPostgreSQLConverterManager` [GISPostgreSQLConverterManager](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager')
+
+The GIS PostgreSQL converter manager used to retrieve converters and execute operations\.
+### Fields
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.gISPostgreSQLConverterManager'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.gISPostgreSQLConverterManager Field
+
+The GIS PostgreSQL converter manager used to retrieve converters and execute operations\.
+
+```csharp
+protected readonly GISPostgreSQLConverterManager gISPostgreSQLConverterManager;
+```
+
+#### Field Value
+[GISPostgreSQLConverterManager](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager')
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.FailedCountyCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.FailedCountyCount Property
+
+Gets the number of counties that failed outright and were stepped over during the last run\.
+
+Each one is logged with the exception that caused it, so this figure is a count of entries to go and read rather than the whole of what is known.
+
+```csharp
+public long FailedCountyCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.PostgreSQLBuildingDataSolarRadiationUpdateOptions'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.PostgreSQLBuildingDataSolarRadiationUpdateOptions Property
+
+Gets or sets the options used to configure the run\.
+
+```csharp
+public DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions PostgreSQLBuildingDataSolarRadiationUpdateOptions { get; set; }
+```
+
+#### Property Value
+[PostgreSQLBuildingDataSolarRadiationUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateOptions')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.ProcessedCountyCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.ProcessedCountyCount Property
+
+Gets the number of counties that were processed during the last run\.
+
+A county whose buildings carry no stored solar radiation is processed, not failed: there is simply nothing to aggregate there.
+
+```csharp
+public long ProcessedCountyCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.ProcessedReferenceCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.ProcessedReferenceCount Property
+
+Gets the number of buildings that got a row written during the last run\.
+
+Buildings rather than stored results: a reference with several stored solver versions is aggregated from the latest one only.
+
+```csharp
+public long ProcessedReferenceCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.SkippedReferenceCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.SkippedReferenceCount Property
+
+Gets the number of references stepped over during the last run because their building data row already carried a yearly solar radiation total\.
+
+Always 0 unless [SkipCompleted](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateOptions.SkipCompleted 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataSolarRadiationUpdateOptions\.SkipCompleted') is set.
+
+```csharp
+public long SkippedReferenceCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.SkippedSurfaceCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.SkippedSurfaceCount Property
+
+Gets the number of surfaces skipped because they carry no usable area during the last run\.
+
+They contribute nothing to the totals or the sectors; the count is the share of a run's surfaces a reader should treat as missing data.
+
+```csharp
+public long SkippedSurfaceCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.SurfaceCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.SurfaceCount Property
+
+Gets the number of usable surfaces aggregated during the last run\.
+
+Usable is a finite area greater than zero; the building totals rest on exactly this many surfaces.
+
+```csharp
+public long SurfaceCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.SurfaceWithoutSectorCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.SurfaceWithoutSectorCount Property
+
+Gets the number of usable surfaces with no classifiable facing direction during the last run\.
+
+A missing or vertical outward normal, typically a flat roof: the surface counts toward the building totals but toward no direction sector.
+
+```csharp
+public long SurfaceWithoutSectorCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.UpdatedRowCount'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.UpdatedRowCount Property
+
+Gets the number of building data rows written during the last run\.
+
+Rows rather than buildings: the same building is counted again on a later run.
+
+```csharp
+public long UpdatedRowCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken)'></a>
+
+## PostgreSQLBuildingDataSolarRadiationUpdateTask\.ExecuteAsync\(IProgress\<long\>, CancellationToken\) Method
+
+Executes the background task that fills the yearly solar radiation summary columns of the building data table from the stored solar radiation\.
+
+```csharp
+protected override System.Threading.Tasks.Task<bool> ExecuteAsync(System.IProgress<long> progress, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken).progress'></a>
+
+`progress` [System\.IProgress&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')
+
+A progress reporter for reporting the number of rows written\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataSolarRadiationUpdateTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A cancellation token that can be used to cancel the operation\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task representing the asynchronous operation\. Returns true when every county in scope was processed without error; otherwise, false\.
 
 <a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateOptions'></a>
 
@@ -18068,7 +20940,7 @@ Represents a background task that fills the building data table from Building2D 
 
 The run is driven by subdivisions: for each one it reads that subdivision's buildings and, according to [BuildingDataUpdateTypes](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateOptions.BuildingDataUpdateTypes 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataUpdateOptions\.BuildingDataUpdateTypes'), derives the shape and administrative columns, the occupancy, the database identifier and the radial ratios, then upserts a row per building keyed on county and reference.
 
-A building belongs to exactly one subdivision here: the one its `subdivision_id` names, which is the <b>smallest</b> subdivision containing it. Where the layer nests - a city, its districts and their neighbourhoods are all subdivisions of the one municipality - that is the neighbourhood, so the administrative columns (`Subdivision name`, `Subdivision occupancy`, `Settlement type`) name the most specific unit, and a district or city row reaches only the buildings inside none of its children. The rows of nested subdivisions are therefore not disjoint by geometry but are disjoint by attribution, which is what a per-building table needs; anything wanting "the buildings of district X" reads X's polygon instead ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/77')).
+A building belongs to exactly one subdivision here: the one its `subdivision_id` names, which is the <b>smallest</b> subdivision containing it. Where the layer nests - a city, its districts and their neighbourhoods are all subdivisions of the one municipality - that is the neighbourhood, so the administrative columns (`Subdivision name`, `Subdivision occupancy`, `Settlement type`) name the most specific unit, and a district or city row reaches only the buildings inside none of its children. The rows of nested subdivisions are therefore not disjoint by geometry but are disjoint by attribution, which is what a per-building table needs; anything wanting "the buildings of district X" reads X's polygon instead ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/77')).
 
 Buildings the subdivision loop cannot reach - those without a `subdivision_id`, and those whose subdivision belongs to a neighbouring county - are updated in a final per-county pass, deriving their shape, occupancy, database identifier, radial ratios and predicted year built. The population columns are written per subdivision group by resolving the group's own subdivision through `administrative_areal_2d`; buildings with no subdivision, or whose subdivision matches no statistical unit or carries no population series, have their population columns left unwritten and are logged rather than filled with zeros.
 
@@ -18076,7 +20948,7 @@ A subdivision that fails is logged and stepped over rather than ending the run, 
 
 The radial ratios are the one update type measured against data outside the buildings being written - the surroundings within the largest radius - so they can fail on their own while every other column of the same row is written normally. [RadialRatiosUnmeasuredSubdivisionCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateTask.RadialRatiosUnmeasuredSubdivisionCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataUpdateTask\.RadialRatiosUnmeasuredSubdivisionCount') counts the subdivisions that happened to, and stops the run being reported as succeeded; [RadialRatiosUnmeasuredUnassignedCountyCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateTask.RadialRatiosUnmeasuredUnassignedCountyCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataUpdateTask\.RadialRatiosUnmeasuredUnassignedCountyCount') counts the same miss on a county's unassigned buildings and is reported without failing the run, because at one or two buildings the miss cannot be told apart from a stored box that does not match its own geometry.
 
-The year built update is the one update type that can legitimately write nothing: only the counties a prediction or user run has scored hold a `year_built_data` row to read. [YearBuiltWrittenCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateTask.YearBuiltWrittenCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataUpdateTask\.YearBuiltWrittenCount') and [YearBuiltMissingBuildingCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateTask.YearBuiltMissingBuildingCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataUpdateTask\.YearBuiltMissingBuildingCount') say how many buildings received a year and how many had no stored year built entry, and every county in scope logs its own tally, so a run that omitted the update type and a run that found nothing to write no longer leave the same trace ([DiGi\.GIS\.PostgreSQL\#81](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/81 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/81')). Neither counter affects the result.
+The year built update is the one update type that can legitimately write nothing: only the counties a prediction or user run has scored hold a `year_built_data` row to read. [YearBuiltWrittenCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateTask.YearBuiltWrittenCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataUpdateTask\.YearBuiltWrittenCount') and [YearBuiltMissingBuildingCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLBuildingDataUpdateTask.YearBuiltMissingBuildingCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLBuildingDataUpdateTask\.YearBuiltMissingBuildingCount') say how many buildings received a year and how many had no stored year built entry, and every county in scope logs its own tally, so a run that omitted the update type and a run that found nothing to write no longer leave the same trace ([DiGi\.GIS\.PostgreSQL\#81](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/81 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/81')). Neither counter affects the result.
 
 ```csharp
 public class PostgreSQLBuildingDataUpdateTask : DiGi.Core.Classes.ReportableBackgroundTask<long>, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject, DiGi.Core.Interfaces.IObject
@@ -19120,449 +21992,6 @@ A cancellation token that can be used to cancel the operation\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task representing the asynchronous operation\. Returns true if the population was successful; otherwise, false\.
 
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions Class
-
-Provides options for filling the terrain point table by sampling elevations on a regular grid\.
-
-```csharp
-public class PostgreSQLTerrainPointCreateTableOptions : DiGi.Core.Classes.SerializableOptions
-```
-
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableoptions 'DiGi\.Core\.Classes\.SerializableOptions') → PostgreSQLTerrainPointCreateTableOptions
-### Constructors
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.PostgreSQLTerrainPointCreateTableOptions()'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\(\) Constructor
-
-Initializes a new instance of the [PostgreSQLTerrainPointCreateTableOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions') class\.
-
-```csharp
-public PostgreSQLTerrainPointCreateTableOptions();
-```
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.PostgreSQLTerrainPointCreateTableOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions)'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\(PostgreSQLTerrainPointCreateTableOptions\) Constructor
-
-Initializes a new instance of the [PostgreSQLTerrainPointCreateTableOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions') class by copying an existing options instance\.
-
-```csharp
-public PostgreSQLTerrainPointCreateTableOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions postgreSQLTerrainPointCreateTableOptions);
-```
-#### Parameters
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.PostgreSQLTerrainPointCreateTableOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions).postgreSQLTerrainPointCreateTableOptions'></a>
-
-`postgreSQLTerrainPointCreateTableOptions` [PostgreSQLTerrainPointCreateTableOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions')
-
-The source options instance to copy from\.
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.PostgreSQLTerrainPointCreateTableOptions(System.Text.Json.Nodes.JsonObject)'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\(JsonObject\) Constructor
-
-Initializes a new instance of the [PostgreSQLTerrainPointCreateTableOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions') class using a JSON object\.
-
-```csharp
-public PostgreSQLTerrainPointCreateTableOptions(System.Text.Json.Nodes.JsonObject jsonObject);
-```
-#### Parameters
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.PostgreSQLTerrainPointCreateTableOptions(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
-
-`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
-
-The JSON object containing the configuration settings\.
-### Properties
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.CountyIds'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.CountyIds Property
-
-Gets or sets the counties to sample, by identifier\. Null samples every county\.
-
-Identifiers rather than codes: a county whose territory is in several pieces is held as one row per piece, each with its own identifier and its own subdivisions, so a code names several of them.
-
-Each identifier names one polygon part, and the part is widened to every part sharing its code before the run starts - the county is sampled once as a whole, and each point is filed under the part containing it.
-
-Naming a few counties is the ordinary way to use this task at a fine grid size - see [GridSize](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.GridSize 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.GridSize').
-
-```csharp
-public System.Collections.Generic.HashSet<int>? CountyIds { get; set; }
-```
-
-#### Property Value
-[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.GridSize'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.GridSize Property
-
-Gets or sets the spacing of the sampling grid, in model units\.
-
-Cost rises with the square of how fine this is, and every point is one request to the elevation service. Over a whole country 100 gives about 31 million points, 50 about 125 million, and 10 about 3.1 billion - the last is a setting for a named county, not for a country.
-
-Keep it a whole multiple of the finest value ever intended, and leave [OriginX](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OriginX 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.OriginX') and [OriginY](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OriginY 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.OriginY') alone, so that a county sampled coarsely can later be sampled finely without re-visiting the points it already holds. 100, 50 and 10 nest that way; 30 and 100 do not.
-
-```csharp
-public double GridSize { get; set; }
-```
-
-#### Property Value
-[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.MaxConcurrentRequests'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.MaxConcurrentRequests Property
-
-Gets or sets how many elevation requests may be in flight at once\.
-
-This is the whole of the throughput of the task, and it is asked of a public service - raising it shortens a run in proportion until the service starts refusing, at which point [RetryCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.RetryCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.RetryCount') turns the refusals into a longer run rather than into missing points.
-
-```csharp
-public int MaxConcurrentRequests { get; set; }
-```
-
-#### Property Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OriginX'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.OriginX Property
-
-Gets or sets the X coordinate the sampling grid is anchored at\.
-
-Leave at zero. Every tile of every county is cut from the one grid this anchors, which is what lets counties meet without a seam, lets a run be repeated without shifting, and lets a coarse sampling be reused by a finer one. Moving the anchor - to sample cell centres, say - gives up the last of those.
-
-```csharp
-public double OriginX { get; set; }
-```
-
-#### Property Value
-[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OriginY'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.OriginY Property
-
-Gets or sets the Y coordinate the sampling grid is anchored at\.
-
-Leave at zero, for the reasons given on [OriginX](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OriginX 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.OriginX').
-
-```csharp
-public double OriginY { get; set; }
-```
-
-#### Property Value
-[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OverrideExisting'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.OverrideExisting Property
-
-Gets or sets a value indicating whether points already stored are sampled again\.
-
-Left false the task reads back what a tile already holds and asks the elevation service only for the rest, so a run that was stopped picks up where it left off and a county sampled coarsely can be densified cheaply. Set true to pay for every point again.
-
-```csharp
-public bool OverrideExisting { get; set; }
-```
-
-#### Property Value
-[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.RetryCount'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.RetryCount Property
-
-Gets or sets how many times a request the elevation service refused for a transient reason is sent again\.
-
-Zero sends each request once, which over a long run turns a burst of refusals into a band of points that have no elevation and that nothing goes back for.
-
-```csharp
-public int RetryCount { get; set; }
-```
-
-#### Property Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.RetryDelayMilliseconds'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.RetryDelayMilliseconds Property
-
-Gets or sets the delay before the first retry, in milliseconds, doubling for each attempt after that\.
-
-```csharp
-public double RetryDelayMilliseconds { get; set; }
-```
-
-#### Property Value
-[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.TileSize'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.TileSize Property
-
-Gets or sets the edge of one work tile, counted in grid steps\.
-
-One tile is one read of what is already stored, one batch of elevation requests and one write, so this governs how much is held at once and how often progress is reported. The default of 128 is 16 384 points per tile.
-
-```csharp
-public int TileSize { get; set; }
-```
-
-#### Property Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.Tolerance'></a>
-
-## PostgreSQLTerrainPointCreateTableOptions\.Tolerance Property
-
-Gets or sets the distance tolerance\.
-
-Used both when deciding whether a sampled point falls within an area and when reading back the points a tile already holds. It is capped at half of [GridSize](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.GridSize 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.GridSize') while the task runs, so that a point can never be taken for a point of the neighbouring tile.
-
-```csharp
-public double Tolerance { get; set; }
-```
-
-#### Property Value
-[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask'></a>
-
-## PostgreSQLTerrainPointCreateTableTask Class
-
-Represents a background task that fills the terrain point table by sampling elevations on a regular grid\.
-
-The work is driven per county code rather than by one grid over the whole area. A county held in several pieces is one row per piece sharing one code, so its pieces are walked as one group: the county's subdivisions are read once, the pieces' own outlines are read once, and each point is then decided in memory against both - against the subdivisions for whether it is on land at all, and against the pieces for which piece contains it, which is the partition it is filed under. A point costs no database round trip at all, where deciding it through the database costs six of them plus the deserializing of an outline of thousands of vertices.
-
-Every county is sampled on tiles cut from one grid shared by all of them, anchored by [OriginX](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OriginX 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.OriginX') and [OriginY](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.OriginY 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.OriginY'). Neighbouring counties therefore produce the same coordinates for a shared point instead of two grids that do not line up, and a tile that was already sampled is recognised and skipped - so a run that was stopped resumes, and a county sampled coarsely can later be sampled finely without paying for the points it already holds.
-
-What remains is one request to the elevation service per point, which is the whole of the running time. [MaxConcurrentRequests](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions.MaxConcurrentRequests 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions\.MaxConcurrentRequests') governs it.
-
-A run reports success unless it was cancelled. A county or a tile that cannot be sampled is counted in [FailedBatchCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.FailedBatchCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableTask\.FailedBatchCount'), logged with the exception that caused it, and stepped over - so a run of many hours is not reduced to a single word by one batch out of hundreds of thousands, and what did go wrong is named in the log rather than inferred from a count nothing reads.
-
-```csharp
-public class PostgreSQLTerrainPointCreateTableTask : DiGi.Core.Classes.ReportableBackgroundTask<long>, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject, DiGi.Core.Interfaces.IObject
-```
-
-Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → [DiGi\.Core\.Classes\.ReportableBackgroundTask&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1') → PostgreSQLTerrainPointCreateTableTask
-
-Implements [IGISPostgreSQLObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
-### Constructors
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.PostgreSQLTerrainPointCreateTableTask(System.Net.Http.HttpClient,DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager)'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\(HttpClient, GISPostgreSQLConverterManager\) Constructor
-
-Constructor with Dependency Injection\.
-
-```csharp
-public PostgreSQLTerrainPointCreateTableTask(System.Net.Http.HttpClient? httpClient, DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager? gISPostgreSQLConverterManager);
-```
-#### Parameters
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.PostgreSQLTerrainPointCreateTableTask(System.Net.Http.HttpClient,DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager).httpClient'></a>
-
-`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
-
-The HTTP client used to reach the elevation service\.
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.PostgreSQLTerrainPointCreateTableTask(System.Net.Http.HttpClient,DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager).gISPostgreSQLConverterManager'></a>
-
-`gISPostgreSQLConverterManager` [GISPostgreSQLConverterManager](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager')
-
-The GIS PostgreSQL converter manager used to read the areas and write the points\.
-### Fields
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.commandTimeout'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.commandTimeout Field
-
-Bulk reads over a whole county exceed the 30 second default; allow up to 10 minutes per statement\.
-
-```csharp
-private const int commandTimeout = 600;
-```
-
-#### Field Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.count_Point2Ds_Unresolved_Logged'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.count\_Point2Ds\_Unresolved\_Logged Field
-
-The most unresolved coordinates named in a single log entry, so one bad tile cannot fill the log\.
-
-```csharp
-private const int count_Point2Ds_Unresolved_Logged = 20;
-```
-
-#### Field Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.count_Point2Ds_Unresolved_Maximum'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.count\_Point2Ds\_Unresolved\_Maximum Field
-
-The most unresolved coordinates kept in memory for the caller\. The count is never capped, only the list\.
-
-```csharp
-private const int count_Point2Ds_Unresolved_Maximum = 1000;
-```
-
-#### Field Value
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-### Properties
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.FailedBatchCount'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.FailedBatchCount Property
-
-Gets the number of counties and tiles that failed outright and were stepped over\.
-
-Each one is logged with its county, its tile and the exception that caused it, so this figure is a count of entries to go and read rather than the whole of what is known.
-
-```csharp
-public long FailedBatchCount { get; private set; }
-```
-
-#### Property Value
-[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.Point2Ds_Unresolved'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.Point2Ds\_Unresolved Property
-
-Gets the coordinates of the points the elevation service returned nothing for, up to the first thousand of them\.
-
-Counting them says a run lost something without saying what, and a point that was never answered for is indistinguishable afterwards from one that was never asked about - telling the two apart otherwise costs a full sweep of the county against the lattice. These are the coordinates to go back for.
-
-Capped, so a run that loses a great many does not hold them all. [UnresolvedPointCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.UnresolvedPointCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableTask\.UnresolvedPointCount') is the true figure, and the log names them tile by tile.
-
-```csharp
-public System.Collections.Generic.IReadOnlyList<DiGi.Geometry.Planar.Classes.Point2D> Point2Ds_Unresolved { get; }
-```
-
-#### Property Value
-[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.Geometry\.Planar\.Classes\.Point2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.point2d 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.PointCount'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.PointCount Property
-
-Gets the number of points the database accepted\.
-
-Points already stored are not counted - the write leaves them as they are - so a run over a county that is already complete reports zero.
-
-```csharp
-public long PointCount { get; private set; }
-```
-
-#### Property Value
-[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.PostgreSQLTerrainPointCreateTableOptions'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.PostgreSQLTerrainPointCreateTableOptions Property
-
-Gets the configuration for the PostgreSQL operation\.
-These options will be used when the task is started\.
-
-```csharp
-public DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions PostgreSQLTerrainPointCreateTableOptions { get; set; }
-```
-
-#### Property Value
-[PostgreSQLTerrainPointCreateTableOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointCreateTableOptions')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.RejectionCount'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.RejectionCount Property
-
-Gets the number of points the database declined to store\.
-
-```csharp
-public long RejectionCount { get; private set; }
-```
-
-#### Property Value
-[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.UnresolvedPointCount'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.UnresolvedPointCount Property
-
-Gets the number of points that lie inside a subdivision but for which the elevation service returned nothing, even after the retries allowed\.
-
-These are gaps in the terrain rather than points outside the sampled area. They are reported rather than gated on: a run of tens of millions of requests to a public service will meet a few, and treating that as a failed run says nothing about which points were missed. The log names the tile each one belongs to.
-
-```csharp
-public long UnresolvedPointCount { get; private set; }
-```
-
-#### Property Value
-[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
-### Methods
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken)'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.ExecuteAsync\(IProgress\<long\>, CancellationToken\) Method
-
-Executes the background task, sampling elevations county by county and writing them to the terrain point table\.
-
-```csharp
-protected override System.Threading.Tasks.Task<bool> ExecuteAsync(System.IProgress<long> progress, System.Threading.CancellationToken cancellationToken);
-```
-#### Parameters
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken).progress'></a>
-
-`progress` [System\.IProgress&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')
-
-A progress reporter carrying the running total of points stored\.
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken).cancellationToken'></a>
-
-`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
-
-A cancellation token that can be used to cancel the operation\.
-
-#### Returns
-[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task representing the asynchronous operation\. Returns true unless the run was cancelled\.
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.FloorDivide(int,int)'></a>
-
-## PostgreSQLTerrainPointCreateTableTask\.FloorDivide\(int, int\) Method
-
-Divides rounding towards negative infinity, so that indexes below the origin fall into blocks the same way indexes above it do\.
-
-```csharp
-private static int FloorDivide(int value, int divisor);
-```
-#### Parameters
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.FloorDivide(int,int).value'></a>
-
-`value` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-The value to divide\.
-
-<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointCreateTableTask.FloorDivide(int,int).divisor'></a>
-
-`divisor` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-The divisor, which has to be greater than zero\.
-
-#### Returns
-[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
-The quotient rounded towards negative infinity\.
-
 <a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointFillGapsOptions'></a>
 
 ## PostgreSQLTerrainPointFillGapsOptions Class
@@ -19981,6 +22410,449 @@ A cancellation token that can be used to cancel the operation\.
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task representing the asynchronous operation\. Returns true unless the run was cancelled\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions'></a>
+
+## PostgreSQLTerrainPointUpdateOptions Class
+
+Provides options for filling the terrain point table by sampling elevations on a regular grid\.
+
+```csharp
+public class PostgreSQLTerrainPointUpdateOptions : DiGi.Core.Classes.SerializableOptions
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableoptions 'DiGi\.Core\.Classes\.SerializableOptions') → PostgreSQLTerrainPointUpdateOptions
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.PostgreSQLTerrainPointUpdateOptions()'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\(\) Constructor
+
+Initializes a new instance of the [PostgreSQLTerrainPointUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions') class\.
+
+```csharp
+public PostgreSQLTerrainPointUpdateOptions();
+```
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.PostgreSQLTerrainPointUpdateOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions)'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\(PostgreSQLTerrainPointUpdateOptions\) Constructor
+
+Initializes a new instance of the [PostgreSQLTerrainPointUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions') class by copying an existing options instance\.
+
+```csharp
+public PostgreSQLTerrainPointUpdateOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions postgreSQLTerrainPointUpdateOptions);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.PostgreSQLTerrainPointUpdateOptions(DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions).postgreSQLTerrainPointUpdateOptions'></a>
+
+`postgreSQLTerrainPointUpdateOptions` [PostgreSQLTerrainPointUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions')
+
+The source options instance to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.PostgreSQLTerrainPointUpdateOptions(System.Text.Json.Nodes.JsonObject)'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\(JsonObject\) Constructor
+
+Initializes a new instance of the [PostgreSQLTerrainPointUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions') class using a JSON object\.
+
+```csharp
+public PostgreSQLTerrainPointUpdateOptions(System.Text.Json.Nodes.JsonObject jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.PostgreSQLTerrainPointUpdateOptions(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the configuration settings\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.CountyIds'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.CountyIds Property
+
+Gets or sets the counties to sample, by identifier\. Null samples every county\.
+
+Identifiers rather than codes: a county whose territory is in several pieces is held as one row per piece, each with its own identifier and its own subdivisions, so a code names several of them.
+
+Each identifier names one polygon part, and the part is widened to every part sharing its code before the run starts - the county is sampled once as a whole, and each point is filed under the part containing it.
+
+Naming a few counties is the ordinary way to use this task at a fine grid size - see [GridSize](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.GridSize 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.GridSize').
+
+```csharp
+public System.Collections.Generic.HashSet<int>? CountyIds { get; set; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.GridSize'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.GridSize Property
+
+Gets or sets the spacing of the sampling grid, in model units\.
+
+Cost rises with the square of how fine this is, and every point is one request to the elevation service. Over a whole country 100 gives about 31 million points, 50 about 125 million, and 10 about 3.1 billion - the last is a setting for a named county, not for a country.
+
+Keep it a whole multiple of the finest value ever intended, and leave [OriginX](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OriginX 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.OriginX') and [OriginY](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OriginY 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.OriginY') alone, so that a county sampled coarsely can later be sampled finely without re-visiting the points it already holds. 100, 50 and 10 nest that way; 30 and 100 do not.
+
+```csharp
+public double GridSize { get; set; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.MaxConcurrentRequests'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.MaxConcurrentRequests Property
+
+Gets or sets how many elevation requests may be in flight at once\.
+
+This is the whole of the throughput of the task, and it is asked of a public service - raising it shortens a run in proportion until the service starts refusing, at which point [RetryCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.RetryCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.RetryCount') turns the refusals into a longer run rather than into missing points.
+
+```csharp
+public int MaxConcurrentRequests { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OriginX'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.OriginX Property
+
+Gets or sets the X coordinate the sampling grid is anchored at\.
+
+Leave at zero. Every tile of every county is cut from the one grid this anchors, which is what lets counties meet without a seam, lets a run be repeated without shifting, and lets a coarse sampling be reused by a finer one. Moving the anchor - to sample cell centres, say - gives up the last of those.
+
+```csharp
+public double OriginX { get; set; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OriginY'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.OriginY Property
+
+Gets or sets the Y coordinate the sampling grid is anchored at\.
+
+Leave at zero, for the reasons given on [OriginX](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OriginX 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.OriginX').
+
+```csharp
+public double OriginY { get; set; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OverrideExisting'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.OverrideExisting Property
+
+Gets or sets a value indicating whether points already stored are sampled again\.
+
+Left false the task reads back what a tile already holds and asks the elevation service only for the rest, so a run that was stopped picks up where it left off and a county sampled coarsely can be densified cheaply. Set true to pay for every point again.
+
+```csharp
+public bool OverrideExisting { get; set; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.RetryCount'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.RetryCount Property
+
+Gets or sets how many times a request the elevation service refused for a transient reason is sent again\.
+
+Zero sends each request once, which over a long run turns a burst of refusals into a band of points that have no elevation and that nothing goes back for.
+
+```csharp
+public int RetryCount { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.RetryDelayMilliseconds'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.RetryDelayMilliseconds Property
+
+Gets or sets the delay before the first retry, in milliseconds, doubling for each attempt after that\.
+
+```csharp
+public double RetryDelayMilliseconds { get; set; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.TileSize'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.TileSize Property
+
+Gets or sets the edge of one work tile, counted in grid steps\.
+
+One tile is one read of what is already stored, one batch of elevation requests and one write, so this governs how much is held at once and how often progress is reported. The default of 128 is 16 384 points per tile.
+
+```csharp
+public int TileSize { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.Tolerance'></a>
+
+## PostgreSQLTerrainPointUpdateOptions\.Tolerance Property
+
+Gets or sets the distance tolerance\.
+
+Used both when deciding whether a sampled point falls within an area and when reading back the points a tile already holds. It is capped at half of [GridSize](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.GridSize 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.GridSize') while the task runs, so that a point can never be taken for a point of the neighbouring tile.
+
+```csharp
+public double Tolerance { get; set; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask'></a>
+
+## PostgreSQLTerrainPointUpdateTask Class
+
+Represents a background task that fills the terrain point table by sampling elevations on a regular grid\.
+
+The work is driven per county code rather than by one grid over the whole area. A county held in several pieces is one row per piece sharing one code, so its pieces are walked as one group: the county's subdivisions are read once, the pieces' own outlines are read once, and each point is then decided in memory against both - against the subdivisions for whether it is on land at all, and against the pieces for which piece contains it, which is the partition it is filed under. A point costs no database round trip at all, where deciding it through the database costs six of them plus the deserializing of an outline of thousands of vertices.
+
+Every county is sampled on tiles cut from one grid shared by all of them, anchored by [OriginX](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OriginX 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.OriginX') and [OriginY](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.OriginY 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.OriginY'). Neighbouring counties therefore produce the same coordinates for a shared point instead of two grids that do not line up, and a tile that was already sampled is recognised and skipped - so a run that was stopped resumes, and a county sampled coarsely can later be sampled finely without paying for the points it already holds.
+
+What remains is one request to the elevation service per point, which is the whole of the running time. [MaxConcurrentRequests](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions.MaxConcurrentRequests 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions\.MaxConcurrentRequests') governs it.
+
+A run reports success unless it was cancelled. A county or a tile that cannot be sampled is counted in [FailedBatchCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.FailedBatchCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateTask\.FailedBatchCount'), logged with the exception that caused it, and stepped over - so a run of many hours is not reduced to a single word by one batch out of hundreds of thousands, and what did go wrong is named in the log rather than inferred from a count nothing reads.
+
+```csharp
+public class PostgreSQLTerrainPointUpdateTask : DiGi.Core.Classes.ReportableBackgroundTask<long>, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → [DiGi\.Core\.Classes\.ReportableBackgroundTask&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1') → PostgreSQLTerrainPointUpdateTask
+
+Implements [IGISPostgreSQLObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.PostgreSQLTerrainPointUpdateTask(System.Net.Http.HttpClient,DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager)'></a>
+
+## PostgreSQLTerrainPointUpdateTask\(HttpClient, GISPostgreSQLConverterManager\) Constructor
+
+Constructor with Dependency Injection\.
+
+```csharp
+public PostgreSQLTerrainPointUpdateTask(System.Net.Http.HttpClient? httpClient, DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager? gISPostgreSQLConverterManager);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.PostgreSQLTerrainPointUpdateTask(System.Net.Http.HttpClient,DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The HTTP client used to reach the elevation service\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.PostgreSQLTerrainPointUpdateTask(System.Net.Http.HttpClient,DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager).gISPostgreSQLConverterManager'></a>
+
+`gISPostgreSQLConverterManager` [GISPostgreSQLConverterManager](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager')
+
+The GIS PostgreSQL converter manager used to read the areas and write the points\.
+### Fields
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.commandTimeout'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.commandTimeout Field
+
+Bulk reads over a whole county exceed the 30 second default; allow up to 10 minutes per statement\.
+
+```csharp
+private const int commandTimeout = 600;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.count_Point2Ds_Unresolved_Logged'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.count\_Point2Ds\_Unresolved\_Logged Field
+
+The most unresolved coordinates named in a single log entry, so one bad tile cannot fill the log\.
+
+```csharp
+private const int count_Point2Ds_Unresolved_Logged = 20;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.count_Point2Ds_Unresolved_Maximum'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.count\_Point2Ds\_Unresolved\_Maximum Field
+
+The most unresolved coordinates kept in memory for the caller\. The count is never capped, only the list\.
+
+```csharp
+private const int count_Point2Ds_Unresolved_Maximum = 1000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.FailedBatchCount'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.FailedBatchCount Property
+
+Gets the number of counties and tiles that failed outright and were stepped over\.
+
+Each one is logged with its county, its tile and the exception that caused it, so this figure is a count of entries to go and read rather than the whole of what is known.
+
+```csharp
+public long FailedBatchCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.Point2Ds_Unresolved'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.Point2Ds\_Unresolved Property
+
+Gets the coordinates of the points the elevation service returned nothing for, up to the first thousand of them\.
+
+Counting them says a run lost something without saying what, and a point that was never answered for is indistinguishable afterwards from one that was never asked about - telling the two apart otherwise costs a full sweep of the county against the lattice. These are the coordinates to go back for.
+
+Capped, so a run that loses a great many does not hold them all. [UnresolvedPointCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.UnresolvedPointCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateTask\.UnresolvedPointCount') is the true figure, and the log names them tile by tile.
+
+```csharp
+public System.Collections.Generic.IReadOnlyList<DiGi.Geometry.Planar.Classes.Point2D> Point2Ds_Unresolved { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IReadOnlyList&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')[DiGi\.Geometry\.Planar\.Classes\.Point2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.point2d 'DiGi\.Geometry\.Planar\.Classes\.Point2D')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ireadonlylist-1 'System\.Collections\.Generic\.IReadOnlyList\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.PointCount'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.PointCount Property
+
+Gets the number of points the database accepted\.
+
+Points already stored are not counted - the write leaves them as they are - so a run over a county that is already complete reports zero.
+
+```csharp
+public long PointCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.PostgreSQLTerrainPointUpdateOptions'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.PostgreSQLTerrainPointUpdateOptions Property
+
+Gets the configuration for the PostgreSQL operation\.
+These options will be used when the task is started\.
+
+```csharp
+public DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions PostgreSQLTerrainPointUpdateOptions { get; set; }
+```
+
+#### Property Value
+[PostgreSQLTerrainPointUpdateOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLTerrainPointUpdateOptions')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.RejectionCount'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.RejectionCount Property
+
+Gets the number of points the database declined to store\.
+
+```csharp
+public long RejectionCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.UnresolvedPointCount'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.UnresolvedPointCount Property
+
+Gets the number of points that lie inside a subdivision but for which the elevation service returned nothing, even after the retries allowed\.
+
+These are gaps in the terrain rather than points outside the sampled area. They are reported rather than gated on: a run of tens of millions of requests to a public service will meet a few, and treating that as a failed run says nothing about which points were missed. The log names the tile each one belongs to.
+
+```csharp
+public long UnresolvedPointCount { get; private set; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+### Methods
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken)'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.ExecuteAsync\(IProgress\<long\>, CancellationToken\) Method
+
+Executes the background task, sampling elevations county by county and writing them to the terrain point table\.
+
+```csharp
+protected override System.Threading.Tasks.Task<bool> ExecuteAsync(System.IProgress<long> progress, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken).progress'></a>
+
+`progress` [System\.IProgress&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')
+
+A progress reporter carrying the running total of points stored\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.ExecuteAsync(System.IProgress_long_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A cancellation token that can be used to cancel the operation\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task representing the asynchronous operation\. Returns true unless the run was cancelled\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.FloorDivide(int,int)'></a>
+
+## PostgreSQLTerrainPointUpdateTask\.FloorDivide\(int, int\) Method
+
+Divides rounding towards negative infinity, so that indexes below the origin fall into blocks the same way indexes above it do\.
+
+```csharp
+private static int FloorDivide(int value, int divisor);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.FloorDivide(int,int).value'></a>
+
+`value` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The value to divide\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLTerrainPointUpdateTask.FloorDivide(int,int).divisor'></a>
+
+`divisor` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The divisor, which has to be greater than zero\.
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The quotient rounded towards negative infinity\.
 
 <a name='DiGi.GIS.PostgreSQL.Classes.PostgreSQLUnitCreateTableTask'></a>
 
@@ -20553,7 +23425,7 @@ Represents a background task responsible for updating occupancy data within a Po
 
 This class leverages the [GISPostgreSQLConverterManager](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.GISPostgreSQLConverterManager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager') to execute the update process based on the provided [PostgreSQLUpdateOccupancyOptions](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLUpdateOccupancyTask.PostgreSQLUpdateOccupancyOptions 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateOccupancyTask\.PostgreSQLUpdateOccupancyOptions').
 
-<b>Administrative side.</b> Every subdivision keeps its own stored figure - [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') when the source carries none, never a zero standing in for it. The levels above are sums: a municipality over its subdivisions, a county over its municipalities, and so on. Where the subdivision layer nests - a city, its districts and their neighbourhoods are all subdivisions of the one municipality - only the <b>top-level</b> subdivisions are summed ([ContainerIds\(this IReadOnlyDictionary&lt;int,PolygonalFace2D&gt;, double\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Query.ContainerIds(thisSystem.Collections.Generic.IReadOnlyDictionary_int,DiGi.Geometry.Planar.Classes.PolygonalFace2D_,double) 'DiGi\.GIS\.PostgreSQL\.Query\.ContainerIds\(this System\.Collections\.Generic\.IReadOnlyDictionary\<int,DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2D\>, double\)')), so a city counts once rather than once per level; summing every row wrote Warsaw's municipality as 4.6 million against a city of 1 622 594 ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/77')).
+<b>Administrative side.</b> Every subdivision keeps its own stored figure - [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') when the source carries none, never a zero standing in for it. The levels above are sums: a municipality over its subdivisions, a county over its municipalities, and so on. Where the subdivision layer nests - a city, its districts and their neighbourhoods are all subdivisions of the one municipality - only the <b>top-level</b> subdivisions are summed ([ContainerIds\(this IReadOnlyDictionary&lt;int,PolygonalFace2D&gt;, double\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Query.ContainerIds(thisSystem.Collections.Generic.IReadOnlyDictionary_int,DiGi.Geometry.Planar.Classes.PolygonalFace2D_,double) 'DiGi\.GIS\.PostgreSQL\.Query\.ContainerIds\(this System\.Collections\.Generic\.IReadOnlyDictionary\<int,DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2D\>, double\)')), so a city counts once rather than once per level; summing every row wrote Warsaw's municipality as 4.6 million against a city of 1 622 594 ([DiGi\.GIS\.PostgreSQL\#77](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/77 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/77')).
 
 <b>Building side.</b> Each building is attributed to exactly one subdivision - the one its `subdivision_id` names, which is the smallest subdivision containing it - and takes its share from the figure of the <b>smallest figured subdivision containing it</b> ([OccupancySubdivisionId\(int, IReadOnlyDictionary&lt;int,List&lt;int&gt;&gt;, IReadOnlyDictionary&lt;int,Nullable&lt;uint&gt;&gt;\)](DiGi.GIS.PostgreSQL.md#DiGi.GIS.PostgreSQL.Query.OccupancySubdivisionId(int,System.Collections.Generic.IReadOnlyDictionary_int,System.Collections.Generic.List_int__,System.Collections.Generic.IReadOnlyDictionary_int,System.Nullable_uint__) 'DiGi\.GIS\.PostgreSQL\.Query\.OccupancySubdivisionId\(int, System\.Collections\.Generic\.IReadOnlyDictionary\<int,System\.Collections\.Generic\.List\<int\>\>, System\.Collections\.Generic\.IReadOnlyDictionary\<int,System\.Nullable\<uint\>\>\)')): its own when the row carries one, otherwise the nearest container's. A figured subdivision's figure is spread by floor area over <b>every</b> building inside it - its own and its descendants' alike - and each building keeps the share of the smallest figured subdivision it sits in; so a district's figure gives a district density to the buildings outside its figured neighbourhoods, rather than the whole district figure landing on the few buildings filed directly under it (Białołęka's 123 668 over 76 buildings) and rather than nothing at all for a neighbourhood without a figure (Jelonki's 2 237 buildings). Figures are read off the `administrative_areal_2d` rows, never off the occupancy table this task writes. A subdivision with no figure anywhere up its chain writes nothing for its buildings and is counted in [MissingOccupancySubdivisionCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLUpdateOccupancyTask.MissingOccupancySubdivisionCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateOccupancyTask\.MissingOccupancySubdivisionCount'); one that borrowed a container's figure is counted in [BorrowedOccupancySubdivisionCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLUpdateOccupancyTask.BorrowedOccupancySubdivisionCount 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateOccupancyTask\.BorrowedOccupancySubdivisionCount'). An explicit zero is a figure and is distributed as one. The building side can be limited to county polygon parts with [CountyIds](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PostgreSQLUpdateOccupancyOptions.CountyIds 'DiGi\.GIS\.PostgreSQL\.Classes\.PostgreSQLUpdateOccupancyOptions\.CountyIds').
 
@@ -20769,6 +23641,341 @@ public System.Collections.Generic.List<DiGi.GIS.PostgreSQL.Classes.Rejection> Re
 
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Rejection](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Rejection 'DiGi\.GIS\.PostgreSQL\.Classes\.Rejection')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult'></a>
+
+## PredictedYearBuiltRemoveResult Class
+
+The outcome of removing one prediction run \- the predicted year built entries carrying one stamp \- from the stored year built data objects of explicit county parts\. See `YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync`\.
+
+An object holds at most one entry per stamp, because entries are keyed by source and a prediction's source is its stamp, so [Matched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Matched 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.Matched') counts objects and entries alike. An object the removal leaves without any entry is kept, and listed in [EmptiedReferences](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.EmptiedReferences 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.EmptiedReferences') so the caller can delete it explicitly.
+
+```csharp
+public class PredictedYearBuiltRemoveResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → PredictedYearBuiltRemoveResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## PredictedYearBuiltRemoveResult\(bool, int, long, int, int, IEnumerable\<string\>, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [PredictedYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult') class\.
+
+```csharp
+public PredictedYearBuiltRemoveResult(bool dryRun, int limit, long ticks, int matched, int removed, System.Collections.Generic.IEnumerable<string>? references, System.Collections.Generic.IEnumerable<string>? emptiedReferences);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the call only counted, leaving every object as it was\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of objects the call was allowed to rewrite\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).ticks'></a>
+
+`ticks` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The stamp of the removed run, as [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks')\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).matched'></a>
+
+`matched` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of objects carrying an entry with the stamp\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).removed'></a>
+
+`removed` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of entries removed\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the matched objects, or null for none\. Left empty when [matched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).matched 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.PredictedYearBuiltRemoveResult\(bool, int, long, int, int, System\.Collections\.Generic\.IEnumerable\<string\>, System\.Collections\.Generic\.IEnumerable\<string\>\)\.matched') exceeds [limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).limit 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.PredictedYearBuiltRemoveResult\(bool, int, long, int, int, System\.Collections\.Generic\.IEnumerable\<string\>, System\.Collections\.Generic\.IEnumerable\<string\>\)\.limit')\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(bool,int,long,int,int,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).emptiedReferences'></a>
+
+`emptiedReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the matched objects the removal leaves without any entry, or null for none\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult)'></a>
+
+## PredictedYearBuiltRemoveResult\(PredictedYearBuiltRemoveResult\) Constructor
+
+Initializes a new instance of the [PredictedYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult') class by copying an existing one\.
+
+```csharp
+public PredictedYearBuiltRemoveResult(DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult? predictedYearBuiltRemoveResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult).predictedYearBuiltRemoveResult'></a>
+
+`predictedYearBuiltRemoveResult` [PredictedYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult')
+
+The [PredictedYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## PredictedYearBuiltRemoveResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [PredictedYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public PredictedYearBuiltRemoveResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.PredictedYearBuiltRemoveResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.DryRun'></a>
+
+## PredictedYearBuiltRemoveResult\.DryRun Property
+
+Gets a value indicating whether the call only counted, leaving every object as it was\.
+
+```csharp
+public bool DryRun { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.EmptiedReferences'></a>
+
+## PredictedYearBuiltRemoveResult\.EmptiedReferences Property
+
+Gets the references of the matched objects the removal leaves without any entry\. Those objects are kept; deleting them is a separate, explicit call\.
+
+```csharp
+public System.Collections.Generic.HashSet<string> EmptiedReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Limit'></a>
+
+## PredictedYearBuiltRemoveResult\.Limit Property
+
+Gets the largest number of objects the call was allowed to rewrite\.
+
+```csharp
+public int Limit { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Matched'></a>
+
+## PredictedYearBuiltRemoveResult\.Matched Property
+
+Gets the number of objects carrying an entry with the stamp\.
+
+```csharp
+public int Matched { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.References'></a>
+
+## PredictedYearBuiltRemoveResult\.References Property
+
+Gets the references of the matched objects \- the buildings whose derived year built columns a removal makes stale\. Empty when [Matched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Matched 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.Matched') exceeds [Limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Limit 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.Limit')\.
+
+```csharp
+public System.Collections.Generic.HashSet<string> References { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Removed'></a>
+
+## PredictedYearBuiltRemoveResult\.Removed Property
+
+Gets the number of entries removed\. Zero on a dry run and when [Matched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Matched 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.Matched') exceeds [Limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Limit 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.Limit')\.
+
+```csharp
+public int Removed { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult.Ticks'></a>
+
+## PredictedYearBuiltRemoveResult\.Ticks Property
+
+Gets the stamp of the removed run, as [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks')\.
+
+```csharp
+public long Ticks { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult'></a>
+
+## PredictedYearBuiltRunResult Class
+
+One prediction run as stored under one county part: the stamp, the model that produced it when recorded, and how many stored year built data objects carry an entry with it\.
+
+The stamp is carried as [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks') - the same value the entry is keyed by - rather than as text, because a formatted date follows the culture and the kind of the value and is not an identity.
+
+```csharp
+public class PredictedYearBuiltRunResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → PredictedYearBuiltRunResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult)'></a>
+
+## PredictedYearBuiltRunResult\(PredictedYearBuiltRunResult\) Constructor
+
+Initializes a new instance of the [PredictedYearBuiltRunResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult') class by copying an existing one\.
+
+```csharp
+public PredictedYearBuiltRunResult(DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult? predictedYearBuiltRunResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult).predictedYearBuiltRunResult'></a>
+
+`predictedYearBuiltRunResult` [PredictedYearBuiltRunResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult')
+
+The [PredictedYearBuiltRunResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(int,long,string,int)'></a>
+
+## PredictedYearBuiltRunResult\(int, long, string, int\) Constructor
+
+Initializes a new instance of the [PredictedYearBuiltRunResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult') class\.
+
+```csharp
+public PredictedYearBuiltRunResult(int countyId, long ticks, string? modelId, int count);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(int,long,string,int).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part the objects are stored under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(int,long,string,int).ticks'></a>
+
+`ticks` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The stamp of the run, as [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks')\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(int,long,string,int).modelId'></a>
+
+`modelId` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The identifier of the model that produced the entries, or null when it was not recorded\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(int,long,string,int).count'></a>
+
+`count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of stored objects carrying an entry with the stamp and model\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## PredictedYearBuiltRunResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [PredictedYearBuiltRunResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public PredictedYearBuiltRunResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.PredictedYearBuiltRunResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.Count'></a>
+
+## PredictedYearBuiltRunResult\.Count Property
+
+Gets the number of stored objects carrying an entry with the stamp and model\.
+
+```csharp
+public int Count { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.CountyId'></a>
+
+## PredictedYearBuiltRunResult\.CountyId Property
+
+Gets the county part the objects are stored under\.
+
+```csharp
+public int CountyId { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.ModelId'></a>
+
+## PredictedYearBuiltRunResult\.ModelId Property
+
+Gets the identifier of the model that produced the entries, or null when it was not recorded\.
+
+```csharp
+public string? ModelId { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult.Ticks'></a>
+
+## PredictedYearBuiltRunResult\.Ticks Property
+
+Gets the stamp of the run, as [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks')\.
+
+```csharp
+public long Ticks { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 <a name='DiGi.GIS.PostgreSQL.Classes.ReferencedObject_TUniqueObject_'></a>
 
@@ -21110,6 +24317,147 @@ public DiGi.GIS.PostgreSQL.Enums.UpdateRejectionReason UpdateRejectionReason { g
 
 #### Property Value
 [UpdateRejectionReason](DiGi.GIS.PostgreSQL.Enums.md#DiGi.GIS.PostgreSQL.Enums.UpdateRejectionReason 'DiGi\.GIS\.PostgreSQL\.Enums\.UpdateRejectionReason')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult'></a>
+
+## SolarRadiationSummaryResult Class
+
+The outcome of a yearly solar radiation summary run: how many buildings it wrote and how many of their surfaces it aggregated, plus the ones it had to step over\.
+
+[ProcessedReferenceCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.ProcessedReferenceCount 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult\.ProcessedReferenceCount') is the buildings that got a row - the latest stored result of each county and reference.
+
+[SurfaceCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SurfaceCount 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult\.SurfaceCount') is the usable surfaces aggregated - a finite area greater than zero. [SurfaceWithoutSectorCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SurfaceWithoutSectorCount 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult\.SurfaceWithoutSectorCount') is the usable surfaces with no classifiable facing direction (a missing or vertical outward normal, e.g. a flat roof): they count toward the building totals but toward no direction sector. [SkippedSurfaceCount](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SkippedSurfaceCount 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult\.SkippedSurfaceCount') is the surfaces with no usable area, which contribute nothing and are counted only so their absence is visible.
+
+```csharp
+public class SolarRadiationSummaryResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → SolarRadiationSummaryResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult)'></a>
+
+## SolarRadiationSummaryResult\(SolarRadiationSummaryResult\) Constructor
+
+Initializes a new instance of the [SolarRadiationSummaryResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult') class by copying an existing one\.
+
+```csharp
+public SolarRadiationSummaryResult(DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult? solarRadiationSummaryResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult).solarRadiationSummaryResult'></a>
+
+`solarRadiationSummaryResult` [SolarRadiationSummaryResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult')
+
+The [SolarRadiationSummaryResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(long,long,long,long)'></a>
+
+## SolarRadiationSummaryResult\(long, long, long, long\) Constructor
+
+Initializes a new instance of the [SolarRadiationSummaryResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult') class\.
+
+```csharp
+public SolarRadiationSummaryResult(long processedReferenceCount=0L, long surfaceCount=0L, long surfaceWithoutSectorCount=0L, long skippedSurfaceCount=0L);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(long,long,long,long).processedReferenceCount'></a>
+
+`processedReferenceCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of buildings that got a row written\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(long,long,long,long).surfaceCount'></a>
+
+`surfaceCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of usable surfaces aggregated\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(long,long,long,long).surfaceWithoutSectorCount'></a>
+
+`surfaceWithoutSectorCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of usable surfaces with no classifiable facing direction\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(long,long,long,long).skippedSurfaceCount'></a>
+
+`skippedSurfaceCount` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The number of surfaces skipped because they carry no usable area\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## SolarRadiationSummaryResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [SolarRadiationSummaryResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult 'DiGi\.GIS\.PostgreSQL\.Classes\.SolarRadiationSummaryResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public SolarRadiationSummaryResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SolarRadiationSummaryResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.ProcessedReferenceCount'></a>
+
+## SolarRadiationSummaryResult\.ProcessedReferenceCount Property
+
+Gets the number of buildings that got a row written during the last run\.
+
+```csharp
+public long ProcessedReferenceCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SkippedSurfaceCount'></a>
+
+## SolarRadiationSummaryResult\.SkippedSurfaceCount Property
+
+Gets the number of surfaces skipped because they carry no usable area during the last run\.
+
+```csharp
+public long SkippedSurfaceCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SurfaceCount'></a>
+
+## SolarRadiationSummaryResult\.SurfaceCount Property
+
+Gets the number of usable surfaces aggregated during the last run\.
+
+```csharp
+public long SurfaceCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.SolarRadiationSummaryResult.SurfaceWithoutSectorCount'></a>
+
+## SolarRadiationSummaryResult\.SurfaceWithoutSectorCount Property
+
+Gets the number of usable surfaces with no classifiable facing direction during the last run \- they count toward the building totals but toward no direction sector\.
+
+```csharp
+public long SurfaceWithoutSectorCount { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
 
 <a name='DiGi.GIS.PostgreSQL.Classes.StatisticalDataCollectionPostgreSQLConverter'></a>
 
@@ -22297,7 +25645,7 @@ True if population succeeded; otherwise, false\.
 
 Picks the `subdivision_id` of a building from a subdivision layer held in memory \- the same pick `Building2DPostgreSQLConverter.GetSubdivisionIdAsync` makes against the database, without the round trip\.
 
-Built once per county over the subdivision rows whose boxes meet the county's, and reused for every building of that county: set [Input](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver.Input 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver\.Input') to the building, call [Solve\(\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver.Solve() 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver\.Solve\(\)'), read [Output](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver.Output 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver\.Output'). The database path re-read and deserialised every overlapping subdivision polygon per building - in Warsaw the 412 KB city outline 155 307 times - and intersected the building with each; that ran at about 26 buildings a second, a week for the estate ([DiGi\.GIS\.PostgreSQL\#79](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/79 'https://github\.com/DiGi-Organization/DiGi\.GIS\.PostgreSQL/issues/79')).
+Built once per county over the subdivision rows whose boxes meet the county's, and reused for every building of that county: set [Input](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver.Input 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver\.Input') to the building, call [Solve\(\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver.Solve() 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver\.Solve\(\)'), read [Output](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.SubdivisionIdSolver.Output 'DiGi\.GIS\.PostgreSQL\.Classes\.SubdivisionIdSolver\.Output'). The database path re-read and deserialised every overlapping subdivision polygon per building - in Warsaw the 412 KB city outline 155 307 times - and intersected the building with each; that ran at about 26 buildings a second, a week for the estate ([DiGi\.GIS\.PostgreSQL\#79](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/79 'https://github\.com/DiGi\-Organization/DiGi\.GIS\.PostgreSQL/issues/79')).
 
 The pick is the one of `Query.SubdivisionId`: among the candidates whose box meets the building's, the largest overlap wins, ties go to the smallest container, then the lowest identifier; a single candidate is taken as it stands. Containment is decided from the building's outline vertices through a [DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2DPointRelationSolver](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.polygonalface2dpointrelationsolver 'DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2DPointRelationSolver') per subdivision - every vertex inside or on the polygon means the overlap is the building's own area, which is what every container of a nested layer scores - and only a building straddling a boundary is intersected. A concavity of a subdivision boundary narrower than a building could slip between two inside vertices unseen; the pick is a rule for attributing a building to one unit, not a survey, and that is accepted.
 
@@ -26837,6 +30185,145 @@ The cancellation token\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 True if population succeeded; otherwise, false\.
 
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult'></a>
+
+## UserYearBuiltRemoveResult Class
+
+The outcome of withdrawing user\-provided year built entries from the stored year built data objects of explicit county parts\. See `YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync`\.
+
+Every requested reference lands in exactly one of the three sets. A building is decided as a whole: when an owner is required and any of its objects holds a user entry of someone else, none of its objects is touched.
+
+```csharp
+public class UserYearBuiltRemoveResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → UserYearBuiltRemoveResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(bool,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## UserYearBuiltRemoveResult\(bool, IEnumerable\<string\>, IEnumerable\<string\>, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [UserYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult') class\.
+
+```csharp
+public UserYearBuiltRemoveResult(bool dryRun, System.Collections.Generic.IEnumerable<string>? removedReferences, System.Collections.Generic.IEnumerable<string>? notOwnedReferences, System.Collections.Generic.IEnumerable<string>? notFoundReferences);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(bool,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the call only classified the references, leaving every object as it was\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(bool,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).removedReferences'></a>
+
+`removedReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references whose user entry was withdrawn, or would be on a dry run; null for none\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(bool,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).notOwnedReferences'></a>
+
+`notOwnedReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references holding a user entry of another user, left untouched; null for none\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(bool,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).notFoundReferences'></a>
+
+`notFoundReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references holding no user entry under the given parts; null for none\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult)'></a>
+
+## UserYearBuiltRemoveResult\(UserYearBuiltRemoveResult\) Constructor
+
+Initializes a new instance of the [UserYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult') class by copying an existing one\.
+
+```csharp
+public UserYearBuiltRemoveResult(DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult? userYearBuiltRemoveResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult).userYearBuiltRemoveResult'></a>
+
+`userYearBuiltRemoveResult` [UserYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult')
+
+The [UserYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## UserYearBuiltRemoveResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [UserYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public UserYearBuiltRemoveResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.UserYearBuiltRemoveResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.DryRun'></a>
+
+## UserYearBuiltRemoveResult\.DryRun Property
+
+Gets a value indicating whether the call only classified the references, leaving every object as it was\.
+
+```csharp
+public bool DryRun { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.NotFoundReferences'></a>
+
+## UserYearBuiltRemoveResult\.NotFoundReferences Property
+
+Gets the references holding no user entry under the given parts\.
+
+```csharp
+public System.Collections.Generic.HashSet<string> NotFoundReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.NotOwnedReferences'></a>
+
+## UserYearBuiltRemoveResult\.NotOwnedReferences Property
+
+Gets the references holding a user entry of another user\. None of their objects was touched\.
+
+```csharp
+public System.Collections.Generic.HashSet<string> NotOwnedReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult.RemovedReferences'></a>
+
+## UserYearBuiltRemoveResult\.RemovedReferences Property
+
+Gets the references whose user entry was withdrawn, or would be on a dry run\.
+
+```csharp
+public System.Collections.Generic.HashSet<string> RemovedReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
 <a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltData'></a>
 
 ## YearBuiltData Class
@@ -27078,6 +30565,519 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[Building2DReference](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.Building2DReference 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DReference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the eligible buildings in the order the references were given, or null when no connection could be built, the parts or the references are missing or either table has never been created\.
 
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.GetPredictedYearBuiltRunsAsync\(NpgsqlConnection, IEnumerable\<int\>, int, CancellationToken\) Method
+
+Asynchronously lists the prediction runs stored under the given county parts: one entry per part, stamp and model identifier, with the number of objects carrying it\.
+
+The stored text of each stamp is turned back into [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks') by deserializing it exactly as an entry is, so the reported value is the key the entry is stored under and can be handed to [RemovePredictedYearBuiltsAsync\(IEnumerable&lt;int&gt;, DateTime, IEnumerable&lt;string&gt;, bool, int, int, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(System\.Collections\.Generic\.IEnumerable\<int\>, System\.DateTime, System\.Collections\.Generic\.IEnumerable\<string\>, bool, int, int, int, System\.Threading\.CancellationToken\)') as it is.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult>?> GetPredictedYearBuiltRunsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<int>? countyIds, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') the query runs on\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts to list, or null for every county\. The estate\-wide listing reads every stored object\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the query\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[PredictedYearBuiltRunResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result lists the runs ordered by part, stamp and model \- empty when there are none or the table has never been created \- or is null when the connection is null\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.GetPredictedYearBuiltRunsAsync\(IEnumerable\<int\>, int, CancellationToken\) Method
+
+Asynchronously lists the prediction runs stored under the given county parts\.
+
+See [GetPredictedYearBuiltRunsAsync\(NpgsqlConnection, IEnumerable&lt;int&gt;, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.GetPredictedYearBuiltRunsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, int, System\.Threading\.CancellationToken\)'); this overload opens its own connection.
+
+```csharp
+public System.Threading.Tasks.Task<System.Collections.Generic.List<DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult>?> GetPredictedYearBuiltRunsAsync(System.Collections.Generic.IEnumerable<int>? countyIds, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts to list, or null for every county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the query\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.GetPredictedYearBuiltRunsAsync(System.Collections.Generic.IEnumerable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[PredictedYearBuiltRunResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRunResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result lists the runs, or is null when no connection could be built\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.LockAsync(Npgsql.NpgsqlConnection,int[],string[],int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.LockAsync\(NpgsqlConnection, int\[\], string\[\], int, CancellationToken\) Method
+
+Locks the stored rows of the named buildings under the named parts for the rest of the open transaction\.
+
+```csharp
+private System.Threading.Tasks.Task LockAsync(Npgsql.NpgsqlConnection npgsqlConnection, int[] countyIds, string[] references, int commandTimeout, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.LockAsync(Npgsql.NpgsqlConnection,int[],string[],int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open connection whose transaction takes the locks\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.LockAsync(Npgsql.NpgsqlConnection,int[],string[],int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county parts the rows are stored under\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.LockAsync(Npgsql.NpgsqlConnection,int[],string[],int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The references of the buildings to lock\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.LockAsync(Npgsql.NpgsqlConnection,int[],string[],int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the statement\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.LockAsync(Npgsql.NpgsqlConnection,int[],string[],int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
+A task that represents the asynchronous operation\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(NpgsqlConnection, IEnumerable\<int\>, IEnumerable\<string\>, bool, bool, int, int, int, CancellationToken\) Method
+
+Asynchronously deletes stored year built data objects of explicit county parts, in one transaction\.
+
+The scope is always a set of county parts - a reference is unique only per `county_id`, and the inherited `RemoveAsync` with no county deletes across every county. [references](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).references 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.references') narrows it to those buildings; leaving it out is accepted only together with [emptyOnly](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).emptyOnly 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.emptyOnly'), so the widest call this method makes deletes the objects of a county that hold no entry at all.
+
+An object is empty when its `YearBuilts` is missing, not an array, or an empty array. The scoped rows are selected `FOR UPDATE`; when more match than [limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).limit 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.limit') the transaction is rolled back and nothing is deleted - a delete cut short at the limit would leave the caller unable to tell which rows went. A dry run selects and counts the same rows and rolls back.
+
+It removes data and has no undo - read `AI Guidelines/Coding - GIS Administrative Data.md` before calling it.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult?> RemoveItemsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<int>? countyIds, System.Collections.Generic.IEnumerable<string>? references, bool emptyOnly, bool dryRun, int limit, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') the transaction runs on\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts to delete from\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings whose objects are deleted, or null for every building of the parts \(only with [emptyOnly](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).emptyOnly 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.emptyOnly')\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).emptyOnly'></a>
+
+`emptyOnly` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether only objects holding no entry are deleted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the rows are only counted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of rows the call may delete\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows deleted per statement\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[YearBuiltDataRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result describes what matched and what was deleted, or is null when the connection is null, no county part is named, [limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).limit 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.limit') is not positive, or [references](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).references 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.references') is null without [emptyOnly](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).emptyOnly 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.emptyOnly')\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(IEnumerable\<int\>, IEnumerable\<string\>, bool, bool, int, int, int, CancellationToken\) Method
+
+Asynchronously deletes stored year built data objects of explicit county parts, in one transaction\.
+
+See [RemoveItemsAsync\(NpgsqlConnection, IEnumerable&lt;int&gt;, IEnumerable&lt;string&gt;, bool, bool, int, int, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)'); this overload opens its own connection.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult?> RemoveItemsAsync(System.Collections.Generic.IEnumerable<int>? countyIds, System.Collections.Generic.IEnumerable<string>? references, bool emptyOnly, bool dryRun, int limit, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts to delete from\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings whose objects are deleted, or null for every building of the parts \(only with [emptyOnly](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).emptyOnly 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)\.emptyOnly')\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).emptyOnly'></a>
+
+`emptyOnly` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether only objects holding no entry are deleted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the rows are only counted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of rows the call may delete\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows deleted per statement\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[YearBuiltDataRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result describes what matched and what was deleted, or is null when no connection could be built or the arguments are refused\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(NpgsqlConnection, IEnumerable\<int\>, DateTime, IEnumerable\<string\>, bool, int, int, int, CancellationToken\) Method
+
+Asynchronously removes one prediction run \- the predicted year built entries stamped [dateTime](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).dateTime 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.DateTime, System\.Collections\.Generic\.IEnumerable\<string\>, bool, int, int, int, System\.Threading\.CancellationToken\)\.dateTime') \- from the stored year built data objects of explicit county parts, in one transaction\.
+
+Only objects carrying a predicted entry are read, `FOR UPDATE` and in pages of [batchSize](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).batchSize 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.DateTime, System\.Collections\.Generic\.IEnumerable\<string\>, bool, int, int, int, System\.Threading\.CancellationToken\)\.batchSize'); the entry is matched by [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks'), the key it is stored under, so the kind of the value plays no part. Each changed object is rewritten under the county part it was read from and keeps its `unique_id`, so it replaces its own row. Other stamps and the user entry are untouched, and an object left with no entry is kept and reported - deleting it is [RemoveItemsAsync\(IEnumerable&lt;int&gt;, IEnumerable&lt;string&gt;, bool, bool, int, int, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveItemsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,bool,bool,int,int,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveItemsAsync\(System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, bool, bool, int, int, int, System\.Threading\.CancellationToken\)')'s job.
+
+When more objects carry the stamp than [limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).limit 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.DateTime, System\.Collections\.Generic\.IEnumerable\<string\>, bool, int, int, int, System\.Threading\.CancellationToken\)\.limit'), or on a dry run, the transaction is rolled back and nothing is written.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult?> RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<int>? countyIds, System.DateTime dateTime, System.Collections.Generic.IEnumerable<string>? references, bool dryRun, int limit, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') the transaction runs on\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts to remove the run from\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).dateTime'></a>
+
+`dateTime` [System\.DateTime](https://learn.microsoft.com/en-us/dotnet/api/system.datetime 'System\.DateTime')
+
+The stamp of the run to remove\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to remove the run from, or null for every building of the parts\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the entries are only counted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of objects the call may rewrite\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows read per page\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[PredictedYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result describes what matched and what was removed, or is null when the connection is null, no county part is named, [limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).limit 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.DateTime, System\.Collections\.Generic\.IEnumerable\<string\>, bool, int, int, int, System\.Threading\.CancellationToken\)\.limit') is not positive, or the rewrite failed \(the transaction is then rolled back\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(IEnumerable\<int\>, DateTime, IEnumerable\<string\>, bool, int, int, int, CancellationToken\) Method
+
+Asynchronously removes one prediction run from the stored year built data objects of explicit county parts, in one transaction\.
+
+See [RemovePredictedYearBuiltsAsync\(NpgsqlConnection, IEnumerable&lt;int&gt;, DateTime, IEnumerable&lt;string&gt;, bool, int, int, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemovePredictedYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.DateTime, System\.Collections\.Generic\.IEnumerable\<string\>, bool, int, int, int, System\.Threading\.CancellationToken\)'); this overload opens its own connection.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult?> RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable<int>? countyIds, System.DateTime dateTime, System.Collections.Generic.IEnumerable<string>? references, bool dryRun, int limit, int batchSize=1000, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts to remove the run from\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).dateTime'></a>
+
+`dateTime` [System\.DateTime](https://learn.microsoft.com/en-us/dotnet/api/system.datetime 'System\.DateTime')
+
+The stamp of the run to remove\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to remove the run from, or null for every building of the parts\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the entries are only counted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of objects the call may rewrite\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).batchSize'></a>
+
+`batchSize` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows read per page\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemovePredictedYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.DateTime,System.Collections.Generic.IEnumerable_string_,bool,int,int,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[PredictedYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.PredictedYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result describes what matched and what was removed, or is null when no connection could be built, the arguments are refused or the rewrite failed\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.RemoveUserYearBuiltsAsync\(NpgsqlConnection, IEnumerable\<int\>, IEnumerable\<string\>, string, bool, int, CancellationToken\) Method
+
+Asynchronously withdraws the user\-provided year built entry of the named buildings of explicit county parts, in one transaction\.
+
+Every object of a building holds the same user entry ([UpdateUserYearBuiltAsync\(int, string, UserYearBuilt, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.UpdateUserYearBuiltAsync(int,string,DiGi.GIS.Classes.UserYearBuilt,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.UpdateUserYearBuiltAsync\(int, string, DiGi\.GIS\.Classes\.UserYearBuilt, int, System\.Threading\.CancellationToken\)') writes it to each), so the entry is removed from all of them. With [userName](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).userName 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveUserYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, string, bool, int, System\.Threading\.CancellationToken\)\.userName') set, a building is withdrawn only when every user entry it holds was recorded by that user (compared without regard to case); a building holding someone else's is left whole and reported - this is the signed-in visitor's own-entry path. With [userName](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).userName 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveUserYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, string, bool, int, System\.Threading\.CancellationToken\)\.userName') null any entry is withdrawn - the moderation path.
+
+An object left with no entry is kept. The rows are read `FOR UPDATE`, the same lock [UpdateUserYearBuiltAsync\(int, string, UserYearBuilt, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.UpdateUserYearBuiltAsync(int,string,DiGi.GIS.Classes.UserYearBuilt,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.UpdateUserYearBuiltAsync\(int, string, DiGi\.GIS\.Classes\.UserYearBuilt, int, System\.Threading\.CancellationToken\)') takes, so a write and a withdrawal of one building never interleave. A dry run classifies and rolls back.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult?> RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection? npgsqlConnection, System.Collections.Generic.IEnumerable<int>? countyIds, System.Collections.Generic.IEnumerable<string>? references, string? userName, bool dryRun, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).npgsqlConnection'></a>
+
+`npgsqlConnection` [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection')
+
+The open [Npgsql\.NpgsqlConnection](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlconnection 'Npgsql\.NpgsqlConnection') the transaction runs on\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts the buildings are stored under\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to withdraw the user entry of\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).userName'></a>
+
+`userName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The user whose entries may be withdrawn, or null to withdraw any entry\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the buildings are only classified\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[UserYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result classifies every requested reference, or is null when the connection, the parts or the references are missing, or the rewrite failed \(the transaction is then rolled back\)\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataPostgreSQLConverter\.RemoveUserYearBuiltsAsync\(IEnumerable\<int\>, IEnumerable\<string\>, string, bool, int, CancellationToken\) Method
+
+Asynchronously withdraws the user\-provided year built entry of the named buildings of explicit county parts, in one transaction\.
+
+See [RemoveUserYearBuiltsAsync\(NpgsqlConnection, IEnumerable&lt;int&gt;, IEnumerable&lt;string&gt;, string, bool, int, CancellationToken\)](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(Npgsql.NpgsqlConnection,System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken) 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter\.RemoveUserYearBuiltsAsync\(Npgsql\.NpgsqlConnection, System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, string, bool, int, System\.Threading\.CancellationToken\)'); this overload opens its own connection.
+
+```csharp
+public System.Threading.Tasks.Task<DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult?> RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable<int>? countyIds, System.Collections.Generic.IEnumerable<string>? references, string? userName, bool dryRun, int commandTimeout=30, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts the buildings are stored under\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to withdraw the user entry of\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).userName'></a>
+
+`userName` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The user whose entries may be withdrawn, or null to withdraw any entry\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the buildings are only classified\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each command\. A value of 0 disables the timeout\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.RemoveUserYearBuiltsAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,string,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[UserYearBuiltRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.UserYearBuiltRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result classifies every requested reference, or is null when no connection could be built, the arguments are missing or the rewrite failed\.
+
 <a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter.UpdateUserYearBuiltAsync(int,string,DiGi.GIS.Classes.UserYearBuilt,int,System.Threading.CancellationToken)'></a>
 
 ## YearBuiltDataPostgreSQLConverter\.UpdateUserYearBuiltAsync\(int, string, UserYearBuilt, int, CancellationToken\) Method
@@ -27126,3 +31126,161 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result is `true` when the write committed, `false` when it failed and rolled back, and `null` when the building is unknown or the write could not be attempted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult'></a>
+
+## YearBuiltDataRemoveResult Class
+
+The outcome of deleting stored year built data objects of explicit county parts \- see `YearBuiltDataPostgreSQLConverter.RemoveItemsAsync`\.
+
+[Matched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Matched 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult\.Matched') is what the scope selected and [Removed](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Removed 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult\.Removed') what was actually deleted. They differ only when nothing was deleted: on a dry run, and when more rows matched than [Limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Limit 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult\.Limit') allows, in which case the delete is refused as a whole rather than cut short - a partial delete would leave a caller unable to tell which rows went.
+
+```csharp
+public class YearBuiltDataRemoveResult : DiGi.Core.Classes.SerializableResult, DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.SerializableResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableresult 'DiGi\.Core\.Classes\.SerializableResult') → YearBuiltDataRemoveResult
+
+Implements [IGISPostgreSQLSerializableObject](DiGi.GIS.PostgreSQL.Interfaces.md#DiGi.GIS.PostgreSQL.Interfaces.IGISPostgreSQLSerializableObject 'DiGi\.GIS\.PostgreSQL\.Interfaces\.IGISPostgreSQLSerializableObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(bool,int,int,int,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## YearBuiltDataRemoveResult\(bool, int, int, int, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [YearBuiltDataRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult') class\.
+
+```csharp
+public YearBuiltDataRemoveResult(bool dryRun, int limit, int matched, int removed, System.Collections.Generic.IEnumerable<string>? unmatchedReferences);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(bool,int,int,int,System.Collections.Generic.IEnumerable_string_).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the call only counted, leaving every row in place\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(bool,int,int,int,System.Collections.Generic.IEnumerable_string_).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of rows the call was allowed to delete\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(bool,int,int,int,System.Collections.Generic.IEnumerable_string_).matched'></a>
+
+`matched` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows the scope selected\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(bool,int,int,int,System.Collections.Generic.IEnumerable_string_).removed'></a>
+
+`removed` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of rows deleted\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(bool,int,int,int,System.Collections.Generic.IEnumerable_string_).unmatchedReferences'></a>
+
+`unmatchedReferences` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The requested references no selected row holds, or null for none\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult)'></a>
+
+## YearBuiltDataRemoveResult\(YearBuiltDataRemoveResult\) Constructor
+
+Initializes a new instance of the [YearBuiltDataRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult') class by copying an existing one\.
+
+```csharp
+public YearBuiltDataRemoveResult(DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult? yearBuiltDataRemoveResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult).yearBuiltDataRemoveResult'></a>
+
+`yearBuiltDataRemoveResult` [YearBuiltDataRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult')
+
+The [YearBuiltDataRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult') to copy from\.
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## YearBuiltDataRemoveResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [YearBuiltDataRemoveResult](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult') class from a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')\.
+
+```csharp
+public YearBuiltDataRemoveResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.YearBuiltDataRemoveResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') containing the serialized data\.
+### Properties
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.DryRun'></a>
+
+## YearBuiltDataRemoveResult\.DryRun Property
+
+Gets a value indicating whether the call only counted, leaving every row in place\.
+
+```csharp
+public bool DryRun { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Limit'></a>
+
+## YearBuiltDataRemoveResult\.Limit Property
+
+Gets the largest number of rows the call was allowed to delete\.
+
+```csharp
+public int Limit { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Matched'></a>
+
+## YearBuiltDataRemoveResult\.Matched Property
+
+Gets the number of rows the scope selected\.
+
+```csharp
+public int Matched { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Removed'></a>
+
+## YearBuiltDataRemoveResult\.Removed Property
+
+Gets the number of rows deleted\. Zero on a dry run and when [Matched](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Matched 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult\.Matched') exceeds [Limit](DiGi.GIS.PostgreSQL.Classes.md#DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.Limit 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult\.Limit')\.
+
+```csharp
+public int Removed { get; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.PostgreSQL.Classes.YearBuiltDataRemoveResult.UnmatchedReferences'></a>
+
+## YearBuiltDataRemoveResult\.UnmatchedReferences Property
+
+Gets the requested references no selected row holds \- either no row is stored for them under the given parts, or, when only empty objects were selected, every row they hold still carries an entry\.
+
+```csharp
+public System.Collections.Generic.HashSet<string> UnmatchedReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
