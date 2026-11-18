@@ -2,6 +2,9 @@ PostgreSQL database drivers and Query Builders supporting PostGIS spatial functi
 
 * **Target Framework:** `net10.0`
 
+### Guides
+* [Heat demand](Heat-Demand) — the `building_heat_demand` table, its converter and the batch run (`DiGi.GIS.PostgreSQL.Energy`)
+
 ### Records
 * [Occupancy recalculation, October 2026](Occupancy-Recalculation-2026-10)
 
