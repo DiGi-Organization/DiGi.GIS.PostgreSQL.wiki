@@ -90,3 +90,16 @@ logged and stepped over; the run then reports itself as not successful. A reques
 
 `BuildingHeatDemandSolveTask` is the abstract run with every read and the write as a protected hook — the facts drive it in
 memory, and another transport can implement it the same way.
+
+## From the tray
+
+The GIS tray application offers the run as **Solve building heat demand** (server mode;
+[DiGi.GIS.PostgreSQL.UI](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL.UI/wiki), DiGi-Organization/DiGi.GIS.PostgreSQL.UI#49).
+Its dialog asks for the county parts (one entry per part, shown with its `id`; OK refuses an empty selection), the
+constructions (typical as built or regulation), whether buildings already calculated are skipped, the solar radius, the
+batch size, the buildings per part (empty = all; a number gives a pilot run), the parallel buildings (0 = automatic) and the
+command timeout. The engine options, the neighbour radius and the tile size keep their values. Cancelling the dialog
+leaves the previous settings as they were.
+
+Before the first run: stored building models, EPW files and the year built in `building_data`. *Solve building solar
+radiation* is optional — without a stored solar result a building is calculated unshaded and counted as such.
