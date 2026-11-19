@@ -39,10 +39,33 @@ method version adds rows beside the old ones rather than overwriting them. A non
 | `UpdateAsync(countyId, results)` | Writes 1000 rows per statement in one transaction; creates the table and partition when missing. |
 | `GetItemsByReferencesAsync(references, countyId, methodVersion, fallbackByReference)` | Reads one result per reference — the highest method version unless one is given. With `fallbackByReference`, a reference missing under `countyId` is looked for under every part (a building of a multi-part county may be filed under a sibling part). |
 | `GetReferencesAsync(countyId, methodVersion)` | The references with a stored result — what a resumed run steps over. |
-| `GetSummariesByCountyIdsAsync(countyIds)` | Per county part and method version: building count, total need, mean need per area, first and last write. |
+| `GetSummariesByCountyIdsAsync(countyIds, methodVersion, yearBuiltBounds)` | The county summary below; delegates to the main assembly. |
 
 The converter is not registered by `GISPostgreSQLConverterManager` itself (the main assembly cannot reference this one); a
 host calls `manager.AddBuildingHeatDemandPostgreSQLConverter()`, and the solve task does so when the host has not.
+
+## The county summary
+
+`Query.BuildingHeatDemandCountyResultsAsync(npgsqlConnection, countyIds, methodVersion, yearBuiltBounds)` in the **main**
+`DiGi.GIS.PostgreSQL` assembly (DiGi-Organization/DiGi.GIS.PostgreSQL#146) — plain SQL over the columns and the `object`
+JSONB, so the API host can serve it without the energy engine. One `BuildingHeatDemandCountyResult` per **county part,
+method version, building type and year-built band**:
+
+| Member | Meaning |
+|---|---|
+| `BuildingType`, `YearBuiltBandIndex`, `YearBuiltMin`, `YearBuiltMax` | the type and year the calculation used; the band's first and last year, both inclusive (null at an open end) |
+| `BuildingCount`, `ShadedCount`, `UnshadedCount` | buildings; with a stored solar result; calculated unshaded |
+| `HeatingEnergyNeed`, `HeatingEnergyNeedPerArea`, `HeatingEnergyNeedPerArea_P10/_P50/_P90` | total kWh/a; mean and quantiles of kWh/(m²·a) |
+| `DesignHeatLoad` | total W |
+| `ExcludedComponentBuildingCount`, `ExcludedComponentCount` | components and openings left out for an unknown U (NaN-U) |
+| `GlazingFallbackBuildingCount`, `GlazingFallbackCount` | glazed areas taken from the frame fraction |
+| `MissingIrradiationBuildingCount` | buildings with a surface without irradiation |
+| `FirstCreatedAt`, `LastCreatedAt` | write times |
+
+`yearBuiltBounds` are sorted and de-duplicated: bounds `1946, 1967, 1986` give the bands `< 1946`, `1946–1966`,
+`1967–1985` and `≥ 1986`; without bounds every year is band 0. A building without a year built is its own band (index
+null, listed last). A missing or JSON-null quality count counts as 0. The Energy converter's `GetSummariesByCountyIdsAsync`
+returns the same rows; the route that serves them is DiGi-Organization/DiGi.GIS.WebAPI#101.
 
 ## The `building_data` columns
 
