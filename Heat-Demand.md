@@ -1,5 +1,7 @@
 # Heat Demand
 
+> **End-to-end map:** [Heat Demand Calculation](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Heat-Demand-Calculation) traces every heat-demand value through each step to its code, data source, assumptions and provenance, and defines the identity of a result (method, method version, input variant).
+
 The monthly heat demand of every stored building, calculated in batches and kept on the **Storage** database
 (DiGi-Organization/DiGi.GIS.PostgreSQL#143, part of DiGi-Organization/DiGi.Analytical#10). The engine is
 `DiGi.Analytical.Building.Energy` (monthly method, [DiGi.Analytical wiki](https://github.com/DiGi-Organization/DiGi.Analytical/wiki));
