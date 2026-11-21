@@ -14,14 +14,18 @@ energy engine and the solar stack reach only the hosts that run it.
 
 ## The `building_heat_demand` table
 
-One row per building model and method version, list-partitioned by `county_id` (one partition per county part, created on
-the first write to it).
+One row per building model, **method, method version and input variant**, list-partitioned by `county_id` (one partition per
+county part, created on the first write to it). The method and the input variant are the identity of a result next to its
+version ([Heat Demand Calculation: Identity](https://github.com/DiGi-Organization/DiGi.GIS.Analytical/wiki/Heat-Demand-Calculation#identity-method-method-version-input-variant),
+DiGi-Organization/DiGi.GIS.PostgreSQL#152): results of another method or input variant are stored beside each other, never over.
 
 | Column | Meaning |
 |---|---|
 | `county_id` | The county part the building is filed under — a part `id`, never a county code. |
 | `building_model_id`, `reference` | The stored building model and the building's reference. |
-| `method_version` | `DiGi.Analytical.Building.Energy.Constants.Default.HeatDemandMethodVersion` at calculation time. |
+| `method` | `SMALLINT`: the integer of the result's `HeatDemandResult.HeatDemandMethod` (1 = `Monthly`). |
+| `method_version` | The revision within the method; for `Monthly`, `DiGi.Analytical.Building.Energy.Constants.Default.HeatDemandMethodVersion` at calculation time. |
+| `input_variant` | `SMALLINT`: the integer of the result's `BuildingHeatDemandResult.HeatDemandInputVariant` (1 = `Generated`). |
 | `weather_source_type`, `weather_source_id` | The weather the climate came from (an EPW id). |
 | `solar_source`, `solar_solver_version`, `solar_radius` | Whether the stored solar result was used (`Stored`) or the irradiation is unshaded (`Unshaded`), and which result. |
 | `construction_flavour`, `construction_library_version` | `TypicalAsBuilt` or `Regulation`, and the construction library version. |
@@ -31,27 +35,38 @@ the first write to it).
 | `object` | The whole `BuildingHeatDemandResult` as JSON — monthly values, coefficients, provenance. |
 | `created_at` | When the row was written. |
 
-The key `(county_id, building_model_id, method_version)` is unique; a write for an existing key replaces the row, so a new
-method version adds rows beside the old ones rather than overwriting them. A non-finite value is stored as `NULL`.
+The key `(county_id, building_model_id, method, method_version, input_variant)` is unique (index
+`idx_building_heat_demand_identity`); a write for an existing key replaces the row, so a new method, method version or input
+variant adds rows beside the old ones rather than overwriting them. A non-finite value is stored as `NULL`.
+
+**Migration.** `Create.TableAsync_BuildingHeatDemand` - called before every write - migrates a table created before the
+two columns. It adds them with the default 1 (`Monthly`, `Generated`, the only ones there were), which fills every existing
+row, then drops the default so every write names both, and replaces the old key `idx_building_heat_demand_key
+(county_id, building_model_id, method_version)` with the new one. The `ALTER`s run only while a column is missing, so once a
+table is migrated the writes take no table lock. A result stored before carries neither value in its JSON either, and reads
+back as `Monthly` and `Generated`.
 
 ### `BuildingHeatDemandPostgreSQLConverter`
 
 | Method | What it does |
 |---|---|
 | `UpdateAsync(countyId, results)` | Writes 1000 rows per statement in one transaction; creates the table and partition when missing. |
-| `GetItemsByReferencesAsync(references, countyId, methodVersion, fallbackByReference)` | Reads one result per reference — the highest method version unless one is given. With `fallbackByReference`, a reference missing under `countyId` is looked for under every part (a building of a multi-part county may be filed under a sibling part). |
-| `GetReferencesAsync(countyId, methodVersion)` | The references with a stored result — what a resumed run steps over. |
-| `GetSummariesByCountyIdsAsync(countyIds, methodVersion, yearBuiltBounds)` | The county summary below; delegates to the main assembly. |
+| `GetItemsByReferencesAsync(references, countyId, methodVersion, fallbackByReference, heatDemandMethod, heatDemandInputVariant)` | Reads one result per reference **of one method and input variant** (default `Monthly`, `Generated`) — the highest method version within them unless one is given. With `fallbackByReference`, a reference missing under `countyId` is looked for under every part (a building of a multi-part county may be filed under a sibling part). |
+| `GetReferencesAsync(countyId, methodVersion, heatDemandMethod, heatDemandInputVariant)` | The references with a stored result of that method and input variant — what a resumed run steps over. |
+| `GetAllItemsByReferencesAsync(references, countyId, fallbackByReference)` | **The comparison read**: every stored result of each reference — every method, method version and input variant — each labelled by its own `HeatDemandMethod`, `MethodVersion` and `HeatDemandInputVariant`, ordered by reference, method, version and input variant. The only read that mixes them. |
+| `GetSummariesByCountyIdsAsync(countyIds, methodVersion, yearBuiltBounds, heatDemandMethod, heatDemandInputVariant)` | The county summary below, of one method and input variant; delegates to the main assembly. |
 
 The converter is not registered by `GISPostgreSQLConverterManager` itself (the main assembly cannot reference this one); a
 host calls `manager.AddBuildingHeatDemandPostgreSQLConverter()`, and the solve task does so when the host has not.
 
 ## The county summary
 
-`Query.BuildingHeatDemandCountyResultsAsync(npgsqlConnection, countyIds, methodVersion, yearBuiltBounds)` in the **main**
+`Query.BuildingHeatDemandCountyResultsAsync(npgsqlConnection, countyIds, methodVersion, yearBuiltBounds, method, inputVariant)` in the **main**
 `DiGi.GIS.PostgreSQL` assembly (DiGi-Organization/DiGi.GIS.PostgreSQL#146) — plain SQL over the columns and the `object`
-JSONB, so the API host can serve it without the energy engine. One `BuildingHeatDemandCountyResult` per **county part,
-method version, building type and year-built band**:
+JSONB, so the API host can serve it without the energy engine. It summarises **one method and one input variant**, given as
+their integers because the main assembly references no energy assembly (`method = 1` Monthly and `inputVariant = 1`
+Generated by default); results of another never enter it. One `BuildingHeatDemandCountyResult` per **county part, method
+version, building type and year-built band**, carrying `Method`, `MethodVersion` and `InputVariant`:
 
 | Member | Meaning |
 |---|---|
@@ -71,9 +86,11 @@ returns the same rows; the route that serves them is DiGi-Organization/DiGi.GIS.
 
 ## The `building_data` columns
 
-`Modify.Update_HeatDemand(table, results)` fills four columns of a `building_data` table per county part and reference:
-`HeatingEnergyNeed`, `HeatingEnergyNeedPerArea`, `DesignHeatLoad` and `HeatDemandMethodVersion`. The solve task writes them
-after each batch, so `building_data` always shows the latest calculation; `building_heat_demand` keeps the detail.
+`Modify.Update_HeatDemand(table, results)` fills six columns of a `building_data` table per county part and reference:
+`HeatingEnergyNeed`, `HeatingEnergyNeedPerArea`, `DesignHeatLoad`, `HeatDemandMethodVersion`, and the integers of
+`HeatDemandMethod` and `HeatDemandInputVariant` (DiGi-Organization/DiGi.GIS.IO#21). The solve task writes them after each
+batch, so `building_data` holds **one primary result** per building — the run's method and input variant, named beside the
+values; `building_heat_demand` keeps every result, and comparisons read it, never `building_data`.
 
 ## The batch run: `PostgreSQLBuildingHeatDemandSolveTask`
 
@@ -87,7 +104,9 @@ For each building:
 - **Weather** — the EPW of its stored solar result, else of the nearest station.
 - **Solar** — the stored result of `SolarRadius`, else the latest of any radius, else none: the irradiation is then
   unshaded and the building is counted as unshaded.
-- **Year built** — the user's year, else the predicted one, from `building_data`; it selects the construction set.
+- **Year built** — the user's year, else the predicted one, from `building_data`; a prediction that only bounds the year
+  takes the census year built of the building's area, else 1976 (`GIS.Analytical.Query.CalculationYearBuilt`). It selects
+  the construction set.
 - **Neighbours** — walls shared with a neighbour are split off as adiabatic party walls.
 
 ### Options (`PostgreSQLBuildingHeatDemandSolveOptions`)
@@ -95,7 +114,7 @@ For each building:
 | Option | Default | Meaning |
 |---|---|---|
 | `CountyIds` | all | County part ids to process. |
-| `SkipCompleted` | `true` | Step over buildings already stored at the current method version. |
+| `SkipCompleted` | `true` | Step over buildings already stored with the run's method, method version and input variant (`Monthly`, `HeatDemandMethodVersion`, `Generated`); a result differing in any of them does not count. |
 | `ConstructionFlavour` | `TypicalAsBuilt` | The TABULA constructions of the year built, or (`Regulation`) the regulated limits of its regime; the typology data is the `TypicalAsBuilt` set's either way. |
 | `HeatDemandOptions` | engine defaults | Passed to the engine (e.g. `IncludeSkyRadiation`). |
 | `SolarRadius` | 100 m | The solar result to prefer. |
