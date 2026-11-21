@@ -53,7 +53,7 @@ back as `Monthly` and `Generated`.
 | `UpdateAsync(countyId, results)` | Writes 1000 rows per statement in one transaction; creates the table and partition when missing. |
 | `GetItemsByReferencesAsync(references, countyId, methodVersion, fallbackByReference, heatDemandMethod, heatDemandInputVariant)` | Reads one result per reference **of one method and input variant** (default `Monthly`, `Generated`) — the highest method version within them unless one is given. With `fallbackByReference`, a reference missing under `countyId` is looked for under every part (a building of a multi-part county may be filed under a sibling part). |
 | `GetReferencesAsync(countyId, methodVersion, heatDemandMethod, heatDemandInputVariant)` | The references with a stored result of that method and input variant — what a resumed run steps over. |
-| `GetAllItemsByReferencesAsync(references, countyId, fallbackByReference)` | **The comparison read**: every stored result of each reference — every method, method version and input variant — each labelled by its own `HeatDemandMethod`, `MethodVersion` and `HeatDemandInputVariant`, ordered by reference, method, version and input variant. The only read that mixes them. |
+| `GetAllItemsByReferencesAsync(references, countyId, fallbackByReference)` | **The comparison read**: every stored result of each reference — every method, method version and input variant — each labelled by the key it is stored under, ordered by reference, method, version and input variant. The only read that mixes them. It is `Query.BuildingHeatDemandObjectsAsync` of the main assembly made into results. |
 | `GetSummariesByCountyIdsAsync(countyIds, methodVersion, yearBuiltBounds, heatDemandMethod, heatDemandInputVariant)` | The county summary below, of one method and input variant; delegates to the main assembly. |
 
 The converter is not registered by `GISPostgreSQLConverterManager` itself (the main assembly cannot reference this one); a
@@ -82,7 +82,17 @@ version, building type and year-built band**, carrying `Method`, `MethodVersion`
 `yearBuiltBounds` are sorted and de-duplicated: bounds `1946, 1967, 1986` give the bands `< 1946`, `1946–1966`,
 `1967–1985` and `≥ 1986`; without bounds every year is band 0. A building without a year built is its own band (index
 null, listed last). A missing or JSON-null quality count counts as 0. The Energy converter's `GetSummariesByCountyIdsAsync`
-returns the same rows; the route that serves them is DiGi-Organization/DiGi.GIS.WebAPI#101.
+returns the same rows; the route that serves them is `GET /gis/buildingheatdemand/summariesbycountyids` (DiGi-Organization/DiGi.GIS.WebAPI#101), whose `method` and `inputvariant` select the method and input variant (DiGi-Organization/DiGi.GIS.WebAPI#104).
+
+## The comparison read
+
+`Query.BuildingHeatDemandObjectsAsync(npgsqlConnection, references, countyId, fallbackByReference)` in the **main**
+assembly (DiGi-Organization/DiGi.GIS.WebAPI#104) returns every stored result of the given references as JSON objects, so
+the API host serves it without the engine. Each object is labelled by its row's key: the `method`, `method_version` and
+`input_variant` columns are written into it (`jsonb_set`) as `HeatDemandResult.HeatDemandMethod`,
+`HeatDemandResult.MethodVersion` and `HeatDemandInputVariant`, so the label is the key even where the stored JSON predates
+them. `GET /gis/buildingheatdemand/byreferences?countyid=…&references=…[&fallbackbyreference=true]` serves it (at most 1000
+references; 400 without a county part or a reference).
 
 ## The `building_data` columns
 
