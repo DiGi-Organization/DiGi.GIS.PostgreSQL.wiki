@@ -24,7 +24,7 @@ Numbers are machine-specific — re-run on your own hardware before drawing comp
 Methods measured:
 - `DiGi.GIS.IO.Query.Footprints_GeoJsonSequenceAsync(string, BuildingDataset, string, BoundingBox2D, CancellationToken)` and
   `DiGi.GIS.IO.Query.Footprints_GeoPackageAsync(string, BuildingDataset, BoundingBox2D, string, CancellationToken)` — (a) read
-- `DiGi.GIS.PostgreSQL.Classes.OpenBuildingPostgreSQLConverter.CreateRow(Footprint, ICoordinateTransformation, IDictionary<int, IPolygonal2D>, IDictionary<int, BoundingBox2D>, IDictionary<int, PolygonalFace2D>, ISet<int>, BoundingBox2D, double, out UpdateRejectionReason?)` — (b) read + convert
+- `DiGi.GIS.PostgreSQL.Classes.OpenBuildingPostgreSQLConverter.CreateRow(Footprint, ICoordinateTransformation, IDictionary<int, IPolygonal2D>, IDictionary<int, CountyFilingGeometry>, IDictionary<int, BoundingBox2D>, IDictionary<int, PolygonalFace2D>, ISet<int>, BoundingBox2D, double, out UpdateRejectionReason?)` — (b) read + convert
 - `DiGi.GIS.PostgreSQL.Classes.OpenBuildingPostgreSQLConverter.ImportAsync(IAsyncEnumerable<Footprint>, BuildingDatasetRelease, IEnumerable<int>, IReadOnlyList<AdministrativeAreal2D>, BoundingBox2D, IProgress<long>, OpenBuildingSourcePosition, double, int, int, CancellationToken)` — (c) degree 1, (d) degree 0 = half the processors (16)
 - `DiGi.GIS.PostgreSQL.Query.SourcePathsOutOfScopeAsync(IEnumerable<string>, BuildingDataset, IEnumerable<BoundingBox2D?>, double, CancellationToken)` — the files a run leaves unread
 
@@ -64,22 +64,75 @@ File skipping (`Releases`), the 16 pilot county parts: Microsoft 2026-02-03 — 
 download is the pilot's own tiles), decided in 0.07 s; EUBUCCO v0.2 — **5 of 5** regions reach it, decided in 1.82 s.
 
 Analysis:
-- **The conversion is the import.** About 99 % of the time is `CreateRow`. Not profiled, but the code path points at
-  county filing: `Polygon2D.InRange(ISegmentable2D, double)` converts both outlines to NetTopologySuite on every call once
-  either has more than 16 points, so each footprint rebuilds the candidate counties' outlines (thousands of vertices
-  each). EUBUCCO converts 7x slower per footprint than Microsoft; the cause is not measured here.
+- **The conversion was the import** before the indexed county filing below: about 99 % of the time was `CreateRow`,
+  spent in county filing — `Polygon2D.InRange(ISegmentable2D, double)` converts both outlines to NetTopologySuite on
+  every call once either has more than 16 points, so each footprint rebuilt the candidate counties' outlines (thousands
+  of vertices each).
 - **Parallel conversion needs the server GC.** Under the workstation GC sixteen workers reach 1.35x: the conversion
   allocates so heavily that the workers queue on the one heap. Under the server GC the same build reaches 7.1–7.3x. The
   tray (`DiGi.GIS.PostgreSQL.UI.Application`) runs the server GC since #170.
-- **The speed-up stops near 7x on 16 workers** while the run's own thread reads, consumes and writes; that thread and the
+- **The speed-up stopped near 7x on 16 workers** while the run's own thread reads, consumes and writes; that thread and the
   remaining allocation pressure are the next limit.
 - **File skipping saves nothing on the pilot** (its files were already chosen for it); it pays off for a nationwide
   download read for a few counties.
 
+### Results — indexed county filing, 50,000 footprints per input, 2026-11-24
+
+The county rings are converted to NetTopologySuite and indexed once per run
+(`DiGi.GIS.PostgreSQL.Query.CountyFilingGeometriesByCountyId(IDictionary<int, IPolygonal2D>)`: a `PreparedPolygon` and an
+`IndexedFacetDistance` per county part, 397 of the 408 parts, built in about 1 s), and each footprint is filed against
+them through `DiGi.GIS.PostgreSQL.Query.InRange(CountyFilingGeometry, LinearRing, double)` instead of
+`Polygon2D.InRange(ISegmentable2D, double)`. The filing decision is unchanged: `OpenBuildingImport_FilingParity` gets
+0 mismatches over both 50,000-footprint streams (below). Release, server GC, all four passes:
+
+| Input | (a) read | (b) read + convert | (c) whole import, degree 1 | (d) whole import, degree 16 | read / convert / write |
+|---|---:|---:|---:|---:|---:|
+| Microsoft (24,092 kept) | 0.28–0.50 s (170,858 /s) | 1.01–1.03 s (48,948 /s) | 3.58–3.94 s, **3.64 s** (13,720 /s) | 2.51–2.97 s, **2.74 s** (18,276 /s) | 8 % / 20 % / 72 % |
+| EUBUCCO (42,932 kept) | 0.45–0.60 s (101,589 /s) | 1.58–1.63 s (31,550 /s) | 5.59–6.53 s, **6.07 s** (8,244 /s) | 4.40–5.49 s, **4.57 s** (10,937 /s) | 8 % / 18 % / 74 % |
+
+Speed-up of the whole import, medians:
+
+| Input | Code before #170, degree 1 | #170, degree 16 (server GC) | Indexed filing, degree 1 | Indexed filing, degree 16 |
+|---|---:|---:|---:|---:|
+| Microsoft | 54.22 s, 1.00x | 7.28 s, 7.45x | 3.64 s, **14.9x** | 2.74 s, **19.8x** |
+| EUBUCCO | 369.22 s, 1.00x | 50.87 s, 7.26x | 6.07 s, **60.8x** | 4.57 s, **80.8x** |
+
+Analysis:
+- **Converting a footprint is now 80–370x cheaper.** The convert cost (b) − (a) fell from 58.0 s to 0.73 s per
+  50,000 Microsoft footprints (857 → about 68,000 /s) and from 400.3 s to 1.09 s for EUBUCCO (125 → about 46,000 /s).
+  The 7x per-footprint gap between EUBUCCO and Microsoft shrank to 1.5x, so it came from the outline conversion.
+- **The write is now the import.** About three quarters of a degree-1 run is the binary COPY and the run's own thread;
+  the parallel conversion adds only 1.33x because conversion is now about a fifth of the run. A faster import from here
+  means a faster write, not more workers.
+- **The workstation GC was not re-measured.** The allocation that made workers queue on one heap was mostly the
+  per-footprint outline conversion, so the server GC should matter less now; the tray keeps it.
+
+### Filing parity — `OpenBuildingImport_FilingParity`
+
+**File:** `Facts/OpenBuildingImport_FilingParity.cs`
+
+Methods compared: `DiGi.GIS.PostgreSQL.Classes.OpenBuildingPostgreSQLConverter.CreateRow(…)` with
+`IDictionary<int, CountyFilingGeometry>` null (filing against the rings, as before) and with
+`Query.CountyFilingGeometriesByCountyId(IDictionary<int, IPolygonal2D>)`, footprint by footprint: the same county part,
+or the same filtered or rejected outcome and reason. Both sides convert in parallel on 32 workers (one transformation
+pair per worker); the indexed side reads the shared indexes concurrently, the way the import's workers do. Inputs and
+knobs are those of `OpenBuildingImport_StageSplit`.
+
+| Input | Footprints | Filed / out of scope / rejected | Rings (legacy) | Indexed | Mismatches |
+|---|---:|---:|---:|---:|---:|
+| Microsoft | 50,000 | 24,092 / 25,908 / 0 | 6.63 s | 0.14 s | **0** |
+| EUBUCCO | 50,000 | 42,932 / 7,068 / 0 | 42.03 s | 0.29 s | **0** |
+
+One run, timed once each (no warm-up) — the times show the order of magnitude, the mismatch count is the result. The
+streams hold no rejection; `OpenBuildingCountyId_IndexedParity` (a short fact) covers rejected, filtered, straddling,
+nested, island-inside-footprint, near-tolerance and unconvertible footprints, the indexed side again in parallel.
+
 Re-run: `user files/DiGi.GIS.PostgreSQL_OpenBuildingStageSplit.conf` (`Passes=cd` or `Passes=d` to time only the
 import), then
 `$env:DIGI_TEST_MAX_DURATION='Long'; $env:DOTNET_gcServer='1'; dotnet test DiGi.GIS.PostgreSQL.xUnit -c Release --filter "FullyQualifiedName~OpenBuildingImport_StageSplit"`;
-the report is `user files/reports/OpenBuildingImport_StageSplit.txt`.
+the report is `user files/reports/OpenBuildingImport_StageSplit.txt`. The parity fact runs the same way with
+`--filter "FullyQualifiedName~OpenBuildingImport_FilingParity"`; its report is
+`user files/reports/OpenBuildingImport_FilingParity.txt`.
 
 ## Adding a new benchmark
 
