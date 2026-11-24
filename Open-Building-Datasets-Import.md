@@ -50,6 +50,22 @@ is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenod
 5. Re-run semantics: a run truncates the partitions in its scope first, so a failed or cancelled run is re-run as is.
 6. The run report `<datasetKey>_OpenBuilding_Import_Report.txt`: release, SHA-256, scope, rows written, out of scope,
    rejections (load path and readers), register row id.
+7. Reading a run while it is open (DiGi-Organization/DiGi.GIS.PostgreSQL#169): for a tray running a build that carries
+   #169, the import logs one `Information` line every 1,000,000 footprints read **or** 5 minutes, whichever comes
+   first, in the shape
+   `ImportAsync: <datasetKey>/<version> - <ReadCount> read, <KeptCount> kept (<RowCount> written), <FilteredCount> out of scope, <RejectionCount> rejected, <path of file> (<SourceIndex> of <SourceCount>), <ElapsedSeconds> s elapsed, <ReadPerSecond> footprints/s`.
+   * `read = kept + out of scope + rejected` on every line: `kept` is what the run filed (written plus still buffered),
+     `written` is only what the buffer has already pushed through `COPY` — it flushes every 100,000 kept rows, so
+     `written` trails `kept` and never runs ahead of it.
+   * the file is the one being read now, 1-based, of the run's source files; `(starting) (0 of 0)` is what a line
+     would show before the first file starts.
+   * `footprints/s` is the average over the run so far. Two lines in a row say whether the run is alive and how fast
+     it moves — `pg_stat_activity` is no longer needed to answer "is it still running?".
+   * the closing line
+     `Open building import of … finished: <ReadCount> read, <RowCount> rows stored, <FilteredCount> out of scope, <RejectionCount> rejected, over <n> county parts`
+     repeats the same counters, so it equals the last progress line plus everything read after it.
+   * a run started before the build carrying #169 logs only its start and its closing line; nothing about what is
+     written changes either way.
 
 ## Results
 
