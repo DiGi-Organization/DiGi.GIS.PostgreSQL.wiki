@@ -1,0 +1,95 @@
+# Open Building Datasets Import
+
+> **Status: skeleton.** Sections marked *pending* are filled from the pilot run of
+> DiGi-Organization/DiGi.GIS.PostgreSQL#126. Nothing here describes a measured result yet.
+
+Six open building datasets imported into the **Main** database for comparison with BDOT10k, with the release, the download
+and the provenance of every row recorded (tracking issue DiGi-Organization/DiGi.GIS.PostgreSQL#121; code
+DiGi-Organization/DiGi.GIS.PostgreSQL#125, tray rows DiGi-Organization/DiGi.GIS.PostgreSQL.UI#38).
+
+## Purpose and scope
+
+The pilot imports each dataset **once**, for the whole county parts that contain the 18 T30 pilot areas of the joint
+validation pilot (decision D-01-7 of paper 01). The scope is a county list, not a bounding box.
+
+- 15 county-part ids; the task widens `krakowski` (29866) to its sibling part 29861, so the evidence covers **16 county parts**.
+- A county `code` is not a key (406 parts for 380 counties), so the scope is given by part `id`.
+- Every figure produced by the run describes **whole county parts**, not the T30 boxes. Outputs that use the boxes
+  (DiGi-Organization/DiGi.GIS.PostgreSQL#127, #128) state whether a figure is per box or per county.
+
+*Pending:* the county list as a table (id, county, T30 areas) once the run is confirmed.
+
+## Pinned releases
+
+| Dataset key | Release | Source file(s) | Licence | Table |
+|---|---|---|---|---|
+| `microsoft` | `2026-02-03` (catalog last modified 2026-02-25) | 26 level-9 `quadkey=<digits>/part-….csv.gz` files | `CDLA-Permissive-2.0` | `microsoft_building_2d` |
+| `overture` | `2026-10-21.0` | GeoParquet bbox extract of the pilot counties' envelopes, de-duplicated on `id` | `ODbL-1.0` | `overture_building_2d` |
+| `osm` | `poland-261106` (Geofabrik, replication timestamp `2026-11-06T21:21:21Z`) | `poland-261106.osm.pbf` | `ODbL-1.0` | `osm_building_2d` |
+| `ghs_obat` | `R2024A` | the GeoPackage only, never the CSV | `CC-BY-4.0` | `ghs_obat_building` |
+| `eubucco` | `v0.2` | `PL21`, `PL22`, `PL81`, `PL91`, `PL92` `.gpkg` (EPSG:3035) | `ODbL-1.0` | `eubucco_building_2d` |
+| `dbsm` | `R2025` | `dbsm-poland-R2025.gpkg` (EPSG:3035) | `ODbL-1.0` | `dbsm_building_2d` |
+
+Download date of every file: 2026-11-07. URL, download time, `Last-Modified`, size and SHA-256 of all 43 files are in the
+download manifest; the task computes the SHA-256 again from the source files at run time and stores it in the register
+(`building_dataset`).
+
+Corrections to the originally pinned values: the Microsoft `dataset-links.csv` 2026-08-13 does not exist (the data release
+is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenodo DOI holds v0.1 only.
+
+*Pending:* source URLs and the register row count per dataset.
+
+## Runbook
+
+*Pending — written from the actual run.* Planned content:
+
+1. Deploy the API host and the tray to the database server; verify the build stamps through `/information/version`.
+2. Pre-flight on the server: input path, free disk space, the six `Import …` rows on the **Server** tab.
+3. Run order, smallest first: `microsoft`, `overture`, `osm`, `ghs_obat`, `eubucco`, `dbsm`; one dataset at a time.
+4. Options common to every run: `CountyIds`, `DownloadDate`, licence per dataset; `SourceObservationDate` for `osm`.
+5. Re-run semantics: a run truncates the partitions in its scope first, so a failed or cancelled run is re-run as is.
+6. The run report `<datasetKey>_OpenBuilding_Import_Report.txt`: release, SHA-256, scope, rows written, out of scope,
+   rejections (load path and readers), register row id.
+
+## Results
+
+*Pending — filled from the evidence comment on DiGi-Organization/DiGi.GIS.PostgreSQL#126.*
+
+| Dataset | Rows written | Out of scope | Rejections (load path / readers) | Run time | Disk use |
+|---|---|---|---|---|---|
+| `microsoft` | | | | | |
+| `overture` | | | | | |
+| `osm` | | | | | |
+| `ghs_obat` | | | | | |
+| `eubucco` | | | | | |
+| `dbsm` | | | | | |
+
+Rows by `primary_source` per dataset (the data of figure R1) and the disk use per table and county partition are read
+through the API only (`gis/openbuilding/datasets`, `summariesbycountyids`, `sizes`). Rejections are reported as aggregates;
+a per-reason breakdown is not exposed by the task.
+
+## Limits
+
+1. **The datasets are not independent.** `geometry_source` in EUBUCCO v0.2 for the five Polish NUTS-2 regions is 64–71 %
+   `gov-poland` (Budynki3D GUGiK, derived from BDOT10k), 20–22 % `msft` and 9–14 % `osm`. Comparing EUBUCCO with BDOT10k is
+   therefore partly circular, and EUBUCCO overlaps the Microsoft and OSM imports. DBSM is derived from EUBUCCO, OSM and
+   Microsoft; Overture takes OSM first. Agreement between datasets is not evidence of correctness.
+2. **Datum.** Sources in EPSG:4326 are treated as ETRS89 with no datum shift (DiGi-Organization/DiGi.GIS#21); the offset is
+   measured in DiGi-Organization/DiGi.GIS.PostgreSQL#127.
+3. **Missing temporal metadata.** Only OSM carries an observation timestamp (the PBF replication timestamp); GHS-OBAT
+   describes epoch 2020. The other datasets carry a release date, not a date of observation.
+4. **GHS-OBAT identifiers** are Overture 2024-07-22.0 ids and do not join Overture 2026-10-21.0 (UUIDs).
+5. **County resolution.** A footprint outside every county part is rejected, so the border buffer of the Geofabrik extract
+   does not enter the tables.
+6. **Licences.** ODbL share-alike applies to derived data (`osm`, `overture`, `eubucco`, `dbsm`); Microsoft is
+   `CDLA-Permissive-2.0` and GHS-OBAT `CC-BY-4.0` (DiGi-Organization/DiGi.Maintenance#18); only aggregates are published.
+7. **Scope.** Whole county parts, not the T30 boxes (see above).
+
+*Pending:* the share of rejected border footprints, from the run.
+
+## Roll-out estimate
+
+*Pending — from the per-partition sizes of the pilot.* Planned method: bytes per county part per dataset, extrapolated to
+all 406 county parts as a minimum–maximum range (the pilot mixes large cities with rural counties), compared with the free
+space measured on the database server. The decision and the follow-up issue are recorded on
+DiGi-Organization/DiGi.GIS.PostgreSQL#126.
