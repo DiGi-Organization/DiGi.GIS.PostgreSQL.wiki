@@ -17,7 +17,40 @@ validation pilot (decision D-01-7 of paper 01). The scope is a county list, not 
 - Every figure produced by the run describes **whole county parts**, not the T30 boxes. Outputs that use the boxes
   (DiGi-Organization/DiGi.GIS.PostgreSQL#127, #128) state whether a figure is per box or per county.
 
-*Pending:* the county list as a table (id, county, T30 areas) once the run is confirmed.
+### How the scope was chosen
+
+1. **The 18 T30 areas.** Each is a 1 x 1 km box in EPSG:2180 (DiGi-Organization/DiGi.GIS.WebAPI.UI#83). Six strata with
+   three areas each: large city, suburban zone, small town, compact village, dispersed village, and an area with documented
+   demolitions or rebuilding. Three regions with early orthophotos (Warszawa, Kraków, Górny Śląsk) hold one area per
+   stratum, chosen with the orthophoto availability matrix and the earliest-date table (DiGi-Organization/DiGi.GIS#17), so
+   that paper 03 has early epochs (8 to 25 epochs per area, earliest imagery 1958 to 2004). The Warszawa region has no
+   dispersed-village area; P18 (Lubelskie) takes that place.
+2. **From areas to counties (decision D-01-7, 2026-11-06).** The import takes one scope per run and clears the partitions
+   of that scope, so the scope is the whole county parts that contain the areas, not the boxes.
+
+The areas are listed in `data/Pilotaz_T30_obszary.tsv` of the publication project (area id, stratum, box, county id).
+
+| Region | County part id | County | T30 areas |
+|---|---|---|---|
+| Warszawa | 55417 | m. st. Warszawa | P01 large city, P05 demolitions |
+| Warszawa | 48500 | piaseczyński | P02 suburban zone |
+| Warszawa | 55077 | żyrardowski | P03 small town |
+| Warszawa | 49773 | pruszkowski | P04 compact village |
+| Kraków | 42348 | Kraków | P06 large city, P11 demolitions |
+| Kraków | 29866 (+ sibling part 29861) | krakowski | P07 suburban zone |
+| Kraków | 38194 | proszowicki | P08 small town, P09 compact village |
+| Kraków | 34127 | nowosądecki | P10 dispersed village |
+| Górny Śląsk | 80146 | m. Katowice | P12 large city |
+| Górny Śląsk | 77716 | mikołowski | P13 suburban zone |
+| Górny Śląsk | 78635 | zawierciański | P14 small town |
+| Górny Śląsk | 77775 | myszkowski | P15 compact village |
+| Górny Śląsk | 77124 | kłobucki | P16 dispersed village |
+| Górny Śląsk | 79909 | m. Bytom | P17 demolitions |
+| Lubelskie | 14305 | łukowski | P18 dispersed village |
+
+The sample is chosen on purpose, not drawn at random: it covers four regions with good early imagery. It serves the
+validation of the comparison method and says nothing about national coverage. The five EUBUCCO files (`PL91`, `PL92`,
+`PL21`, `PL22`, `PL81`) are the regions of these areas.
 
 ## Pinned releases
 
