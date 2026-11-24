@@ -66,6 +66,27 @@ is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenod
      repeats the same counters, so it equals the last progress line plus everything read after it.
    * a run started before the build carrying #169 logs only its start and its closing line; nothing about what is
      written changes either way.
+8. Files left unread (DiGi-Organization/DiGi.GIS.PostgreSQL#170, option `SkipSourcesOutOfScope`, on by default): before
+   anything is truncated the task asks every source file for its own extent and leaves unread the files that cannot
+   reach the scope.
+   * the extent is what the file states without being read row by row: the tile of a Microsoft `quadkey=<digits>`
+     folder, the root of a GeoPackage R-tree (only while `gpkg_extensions` registers `gpkg_rtree_index` for that very
+     column; the informative `gpkg_contents` extent is never used), the `bbox` a GeoParquet column declares. CSV and PBF
+     state none and are always read; so is any file whose extent cannot be read or reprojected.
+   * the extent is reprojected to EPSG:2180 (sampled along its edges) and compared with the stored envelope of every
+     county part in scope (or the scope box), grown by 1000 m - a building filed under a tile may reach beyond its edge.
+   * the rows stored are the same either way. The footprints of a file left unread are counted nowhere: `out of scope`
+     and `rejected` then describe only the files read, so a border tile's rejections disappear with it.
+   * the start line says `from <read> of <all> file(s)`, a separate line lists the files left unread, and so do the
+     register row (`building_dataset.skipped_file_names`, relative to the folder the release's files share), the run
+     report and the task's `SkippedSourcePaths`. The release's `file_name` and `sha256` still describe the whole release.
+   * for an audit run that reads every file, clear the option in the dialog.
+9. Parallel conversion (DiGi-Organization/DiGi.GIS.PostgreSQL#170, option `MaxDegreeOfParallelism`, default `0` = half the
+   processors, `1` = one thread): the stream is read in batches of 2,000 footprints, each batch is reprojected, filed
+   and serialized by a worker, and the batches are consumed strictly in read order by the run's own thread, which alone
+   counts, logs, buffers and writes the `COPY` on the run's one connection and transaction. A run therefore stores,
+   counts, samples rejections and logs the same at any degree; at most twice the degree of batches are held at once. A
+   failing worker fails the run and a stop cancels the workers; either way nothing is committed.
 
 ## Results
 

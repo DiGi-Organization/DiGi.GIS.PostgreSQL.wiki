@@ -10,6 +10,9 @@ PostgreSQL database drivers and Query Builders supporting PostGIS spatial functi
 ### Records
 * [Occupancy recalculation, October 2026](Occupancy-Recalculation-2026-10)
 
+### Benchmarks
+* [Benchmark](Benchmark) — measured figures: the open building import per stage, its parallel conversion and the source files it leaves unread
+
 ### 🔗 Dependencies
 *   [DiGi.Core](https://github.com/DiGi-Organization/DiGi.Core/wiki)
 *   [DiGi.EPW](https://github.com/DiGi-Organization/DiGi.EPW/wiki)
