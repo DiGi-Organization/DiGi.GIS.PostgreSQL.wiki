@@ -5,7 +5,7 @@ PostgreSQL database drivers and Query Builders supporting PostGIS spatial functi
 ### Guides
 * [Heat demand](Heat-Demand) — the `building_heat_demand` table, its converter and the batch run (`DiGi.GIS.PostgreSQL.Energy`)
 
-* [Open building datasets import](Open-Building-Datasets-Import) — EUBUCCO, Overture, OSM, DBSM, Microsoft and GHS-OBAT in the Main database: pinned releases, runbook, limits (skeleton until the pilot run)
+* [Open building datasets import](Open-Building-Datasets-Import) — EUBUCCO, Overture, OSM, DBSM, Microsoft and GHS-OBAT in the Storage database: pinned releases, runbook, limits (skeleton until the pilot run)
 
 ### Records
 * [Occupancy recalculation, October 2026](Occupancy-Recalculation-2026-10)

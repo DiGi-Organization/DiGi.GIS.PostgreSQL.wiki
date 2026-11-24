@@ -3,9 +3,12 @@
 > **Status: skeleton.** Sections marked *pending* are filled from the pilot run of
 > DiGi-Organization/DiGi.GIS.PostgreSQL#126. Nothing here describes a measured result yet.
 
-Six open building datasets imported into the **Main** database for comparison with BDOT10k, with the release, the download
-and the provenance of every row recorded (tracking issue DiGi-Organization/DiGi.GIS.PostgreSQL#121; code
-DiGi-Organization/DiGi.GIS.PostgreSQL#125, tray rows DiGi-Organization/DiGi.GIS.PostgreSQL.UI#38).
+Six open building datasets imported into the **Storage** database (`gis_storage`, tablespace on its own volume, not the
+Main database `gis_main`) for comparison with BDOT10k, with the release, the download and the provenance of every row
+recorded (tracking issue DiGi-Organization/DiGi.GIS.PostgreSQL#121; code DiGi-Organization/DiGi.GIS.PostgreSQL#125, tray
+rows DiGi-Organization/DiGi.GIS.PostgreSQL.UI#38). The tables are large, so they live on Storage; the run reads the county
+parts it files against from Main once and hands them over, because no query joins the two databases
+(DiGi-Organization/DiGi.GIS.PostgreSQL#168).
 
 ## Purpose and scope
 
