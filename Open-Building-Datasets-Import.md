@@ -85,7 +85,9 @@ is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenod
 4. Options common to every run: `CountyIds`, `DownloadDate`, licence per dataset; `SourceObservationDate` for `osm`.
 5. Re-run semantics: a run truncates the partitions in its scope first, so a failed or cancelled run is re-run as is.
 6. The run report `<datasetKey>_OpenBuilding_Import_Report.txt`: release, SHA-256, scope, rows written, out of scope,
-   rejections (load path and readers), register row id.
+   rejections (load path and readers) broken down per reason - one indented line per `UpdateRejectionReason` in enum order
+   with zeros omitted, each followed by up to the first ten sample source ids of that reason, so a rejected footprint can be
+   looked up in the source file (DiGi-Organization/DiGi.GIS.PostgreSQL#172) - register row id.
 7. Reading a run while it is open (DiGi-Organization/DiGi.GIS.PostgreSQL#169): for a tray running a build that carries
    #169, the import logs one `Information` line every 1,000,000 footprints read **or** 5 minutes, whichever comes
    first, in the shape
@@ -100,6 +102,12 @@ is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenod
    * the closing line
      `Open building import of … finished: <ReadCount> read, <RowCount> rows stored, <FilteredCount> out of scope, <RejectionCount> rejected, over <n> county parts`
      repeats the same counters, so it equals the last progress line plus everything read after it.
+   * the rejection tally line (DiGi-Organization/DiGi.GIS.PostgreSQL#172) follows the closing line as one more
+     `Information` line
+     `Open building import of <datasetKey>/<version> rejected before the database by reason: <reason>: <count>, …`
+     - the reasons in enum order, zeros omitted, the counts summing to the `rejected` figure above; no such line when
+     nothing was rejected. The closing line, the progress line and their counters are unchanged; a run started before the
+     build carrying #172 logs neither this line nor the breakdown in its report.
    * a run started before the build carrying #169 logs only its start and its closing line; nothing about what is
      written changes either way.
 8. Files left unread (DiGi-Organization/DiGi.GIS.PostgreSQL#170, option `SkipSourcesOutOfScope`, on by default): before
@@ -128,18 +136,28 @@ is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenod
 
 *Pending — filled from the evidence comment on DiGi-Organization/DiGi.GIS.PostgreSQL#126.*
 
-| Dataset | Rows written | Out of scope | Rejections (load path / readers) | Run time | Disk use |
-|---|---|---|---|---|---|
-| `microsoft` | | | | | |
-| `overture` | | | | | |
-| `osm` | | | | | |
-| `ghs_obat` | | | | | |
-| `eubucco` | | | | | |
-| `dbsm` | | | | | |
+| Dataset | Rows written | Out of scope | Rejections (load path / readers) | Rejections by reason (load path) | Run time | Disk use |
+|---|---|---|---|---|---|---|
+| `microsoft` | | | | — (report predates #172) | | |
+| `overture` | | | | — (report predates #172) | | |
+| `osm` | | | | | | |
+| `ghs_obat` | | | | | | |
+| `eubucco` | | | | | | |
+| `dbsm` | | | | | | |
+
+The last column is the per-reason tally of the run report (DiGi-Organization/DiGi.GIS.PostgreSQL#172): one entry per
+`UpdateRejectionReason` the run raised, summing to the load-path rejections in the column beside it. The first two runs
+were made by a build that only counted them in total, so their tally stays pending until a re-run; every later run fills
+it from its own report.
 
 Rows by `primary_source` per dataset (the data of figure R1) and the disk use per table and county partition are read
-through the API only (`gis/openbuilding/datasets`, `summariesbycountyids`, `sizes`). Rejections are reported as aggregates;
-a per-reason breakdown is not exposed by the task.
+through the API only (`gis/openbuilding/datasets`, `summariesbycountyids`, `sizes`); those API figures stay aggregates.
+Since DiGi-Organization/DiGi.GIS.PostgreSQL#172 the task itself accounts the load-path rejections per reason: the tally
+travels on the import result (`RejectionCounts`), the run report lists it with up to the first ten sample source ids per
+reason, and the import logs one closing `Information` line with it. Those sample ids are drawn from the capped sample -
+the first 1000 rejections in read order - so a reason raised only after the cap shows its count with no ids beneath it;
+the tally itself is complete. Rejections refused by the readers raise no `UpdateRejectionReason` and stay the single
+`Refused by the readers` aggregate.
 
 ## Limits
 
