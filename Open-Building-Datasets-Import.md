@@ -1,7 +1,9 @@
 # Open Building Datasets Import
 
-> **Status: skeleton.** Sections marked *pending* are filled from the pilot run of
-> DiGi-Organization/DiGi.GIS.PostgreSQL#126. Nothing here describes a measured result yet.
+> **Status: pilot run done.** All six datasets were imported on the database server on 2026-11-24 and 2026-11-25
+> (DiGi-Organization/DiGi.GIS.PostgreSQL#126); the results below are measured. Sections marked *pending* wait for a
+> later step: the rejection reasons (a re-run on a build carrying DiGi-Organization/DiGi.GIS.PostgreSQL#172) and the
+> roll-out decision.
 
 Six open building datasets imported into the **Storage** database (`gis_storage`, tablespace on its own volume, not the
 Main database `gis_main`) for comparison with BDOT10k, with the release, the download and the provenance of every row
@@ -73,18 +75,43 @@ download manifest; the task computes the SHA-256 again from the source files at 
 Corrections to the originally pinned values: the Microsoft `dataset-links.csv` 2026-08-13 does not exist (the data release
 is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenodo DOI holds v0.1 only.
 
-*Pending:* source URLs and the register row count per dataset.
+What the register (`building_dataset`) holds after the pilot, read through `GET gis/openbuilding/datasets`:
+
+| Register id | Dataset key | Version | Rows | Source URL (register) | Observation date (register) | SHA-256 |
+|---|---|---|---|---|---|---|
+| 1 | `microsoft` | `2026-02-03` | 1,188,729 | empty | empty | 26 lines, one per file |
+| 2 | `overture` | `2026-10-21.0` | 1,545,878 | empty | `2026-10-21` | 1 |
+| 3 | `osm` | `poland-261106` | 1,284,307 | `https://download.geofabrik.de/europe/poland-latest.osm.pbf` | `2026-11-06T21:21:21Z` | 1 |
+| 4 | `ghs_obat` | `R2024A` | 1,557,860 | the GeoPackage zip on `jeodpp.jrc.ec.europa.eu` (see the manifest) | empty | 1 |
+| 5 | `eubucco` | `v0.2` | 1,507,836 | `https://s3.eubucco.com/eubucco/v0.2/buildings/gpkg/` | empty | 5 lines, one per file |
+| 6 | `dbsm` | `R2025` | 1,538,007 | `https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DBSM/DBSM_Europe_R2025/per-country/dbsm-poland-R2025.gpkg` | empty | 1 |
+
+The first two runs were started without a source URL, so their register rows have none; the URLs are pinned here and in
+the download manifest instead. Microsoft: `https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Poland/`;
+Overture: `s3://overturemaps-us-west-2/release/2026-10-21.0/theme=buildings/type=building/*`, cut by a DuckDB bounding-box
+extract. The Microsoft register lines carry the file name only, and the same part names recur in several quadkey folders,
+so a line is told apart by its hash, not by its name. Every release has exactly one register row; a re-run replaces it.
 
 ## Runbook
 
-*Pending — written from the actual run.* Planned content:
+Written from the pilot run of 2026-11-24 and 2026-11-25. The settings of every run (files, version, licence, URL,
+observation date) are in `OpenBuilding_Import_Settings.md` beside the run reports on the server.
 
 1. Deploy the API host and the tray to the database server; verify the build stamps through `/information/version`.
-2. Pre-flight on the server: input path, free disk space, the six `Import …` rows on the **Server** tab.
-3. Run order, smallest first: `microsoft`, `overture`, `osm`, `ghs_obat`, `eubucco`, `dbsm`; one dataset at a time.
-4. Options common to every run: `CountyIds`, `DownloadDate`, licence per dataset; `SourceObservationDate` for `osm`.
+   Do not redeploy while a run is open: the run is one transaction, and an interrupted run rolls back completely.
+2. Pre-flight on the server: input path, free disk space (the Storage volume held more than 5 TB), the six `Import …`
+   rows on the **Server** tab. The tray sees the input as drive `F:` (`F:\Data\GIS\Input\<dataset>\<release>\`).
+3. Run order, smallest first: `microsoft`, `overture`, `osm`, `ghs_obat`, `eubucco`, `dbsm`; one dataset at a time. This was
+   the order of the pilot.
+4. Options common to every run: `CountyIds` (the 15 ids above, widened to 16 parts), `DownloadDate` 2026-11-07, licence
+   per dataset; `SourceObservationDate` for `osm` (and `overture`, from the release date). Release files that come as a
+   tree or as several files are added with **Add folder** (`microsoft`: 26 files; `eubucco`: 5 files); `ghs_obat` takes
+   the GeoPackage only, never the CSV beside it, because the two hold the same rows.
 5. Re-run semantics: a run truncates the partitions in its scope first, so a failed or cancelled run is re-run as is.
-6. The run report `<datasetKey>_OpenBuilding_Import_Report.txt`: release, SHA-256, scope, rows written, out of scope,
+   The register row appears only when the transaction starts, after the SHA-256 of the source files has been computed
+   (6 to 11 minutes for 0.4 to 11 GB in the pilot); until the commit nothing about the run is visible through the API,
+   and `gis/openbuilding/sizes` of that dataset answers 503 while the `TRUNCATE` holds its lock.
+6. The run report `OpenBuilding_Import_Report_<datasetKey>.txt`, written beside the tray's logs: release, SHA-256, scope, rows written, out of scope,
    rejections (load path and readers) broken down per reason - one indented line per `UpdateRejectionReason` in enum order
    with zeros omitted, each followed by up to the first ten sample source ids of that reason, so a rejected footprint can be
    looked up in the source file (DiGi-Organization/DiGi.GIS.PostgreSQL#172) - register row id.
@@ -134,21 +161,40 @@ is `2026-02-03`); EUBUCCO v0.2 is taken from `s3.eubucco.com`, because the Zenod
 
 ## Results
 
-*Pending — filled from the evidence comment on DiGi-Organization/DiGi.GIS.PostgreSQL#126.*
+Measured on the database server on 2026-11-24 and 2026-11-25 for the 16 county parts. Rows, out of scope, rejections and
+run time are from the run reports; disk use is the sum of `gis/openbuilding/sizes` (tables with their indexes).
+The run time is the report's *Started* to *Finished*, so it includes the SHA-256 of the source files and the setup
+before the transaction (6 to 11 minutes).
 
 | Dataset | Rows written | Out of scope | Rejections (load path / readers) | Rejections by reason (load path) | Run time | Disk use |
 |---|---|---|---|---|---|---|
-| `microsoft` | | | | — (report predates #172) | | |
-| `overture` | | | | — (report predates #172) | | |
-| `osm` | | | | | | |
-| `ghs_obat` | | | | | | |
-| `eubucco` | | | | | | |
-| `dbsm` | | | | | | |
+| `microsoft` | 1,188,729 | 4,085,371 | 441 / 0 | — (report predates #172) | 8 h 0 min (one conversion thread, build before #170) | 1.79 GB, 16 parts |
+| `overture` | 1,545,878 | 2,692,722 | 53,360 / 0 | — (report predates #172) | 18 min | 2.98 GB, 16 parts |
+| `osm` | 1,284,307 | 16,434,737 | 102,821 / 340 | — (report predates #172) | 58 min | 2.45 GB, 16 parts |
+| `ghs_obat` | 1,557,860 | 21,092,126 | 28 / 0 | — (report predates #172) | 18 min | 1.42 GB, one table |
+| `eubucco` | 1,507,836 | 7,192,977 | 419 / 0 | — (report predates #172) | 26 min | 2.93 GB, 16 parts |
+| `dbsm` | 1,538,007 | 21,042,868 | 36 / 0 | — (report predates #172) | 58 min | 3.23 GB, 16 parts |
+| **All six** | **8,622,617** | | | | | **14.80 GB** |
 
-The last column is the per-reason tally of the run report (DiGi-Organization/DiGi.GIS.PostgreSQL#172): one entry per
-`UpdateRejectionReason` the run raised, summing to the load-path rejections in the column beside it. The first two runs
-were made by a build that only counted them in total, so their tally stays pending until a re-run; every later run fills
-it from its own report.
+Footprints read, the share kept, and the rate of the import phase (from the transaction start to the finish; the
+`microsoft` figure is the whole run, on a build without the parallel conversion):
+
+| Dataset | Footprints read | Kept | Import phase | Footprints per second |
+|---|---|---|---|---|
+| `microsoft` | 5,274,541 | 22.5 % | 7 h 54 min | about 185 |
+| `overture` | 4,291,960 | 36.0 % | 7 min 41 s | about 9,300 |
+| `osm` | 17,821,865 | 7.2 % | 51 min | about 5,800 |
+| `ghs_obat` | 22,650,014 | 6.9 % | 11 min 32 s | about 32,700 |
+| `eubucco` | 8,701,232 | 17.3 % | 18 min 34 s | about 7,800 |
+| `dbsm` | 22,580,911 | 6.8 % | 47 min | about 8,000 |
+
+Rejection rates, rejections over footprints read: `microsoft` 0.008 %, `overture` 1.24 %, `osm` 0.58 % (and 340 refused by
+the reader), `ghs_obat` 0.0001 %, `eubucco` 0.005 %, `dbsm` 0.0002 %.
+
+The last column of the results table is the per-reason tally of the run report (DiGi-Organization/DiGi.GIS.PostgreSQL#172):
+one entry per `UpdateRejectionReason` the run raised, summing to the load-path rejections in the column beside it. All
+six pilot runs were made by builds that counted the rejections only in total, so every tally is pending: it needs a
+re-run on a build carrying #172, which for `overture` and `osm`, the two with the highest rates, takes 18 and 58 minutes.
 
 Rows by `primary_source` per dataset (the data of figure R1) and the disk use per table and county partition are read
 through the API only (`gis/openbuilding/datasets`, `summariesbycountyids`, `sizes`); those API figures stay aggregates.
@@ -176,11 +222,32 @@ the tally itself is complete. Rejections refused by the readers raise no `Update
    `CDLA-Permissive-2.0` and GHS-OBAT `CC-BY-4.0` (DiGi-Organization/DiGi.Maintenance#18); only aggregates are published.
 7. **Scope.** Whole county parts, not the T30 boxes (see above).
 
-*Pending:* the share of rejected border footprints, from the run.
+8. **Rejections are unexplained for two datasets.** `overture` (1.24 %) and `osm` (0.58 %) reject far more footprints than
+   the others (0.0001 % to 0.008 %); the load path gives no reason in the reports of the pilot (*Results*). Whether the
+   share is border footprints that fall in no county part, or geometry that fails the reprojection, is not known yet.
+9. **The Overture file was cut by a bounding box**, not by county: 63 % of its footprints are out of scope. The
+   out-of-scope figure of `overture` therefore says nothing about quality.
 
 ## Roll-out estimate
 
-*Pending — from the per-partition sizes of the pilot.* Planned method: bytes per county part per dataset, extrapolated to
-all 406 county parts as a minimum–maximum range (the pilot mixes large cities with rural counties), compared with the free
-space measured on the database server. The decision and the follow-up issue are recorded on
-DiGi-Organization/DiGi.GIS.PostgreSQL#126.
+*The decision and the follow-up issue are recorded on DiGi-Organization/DiGi.GIS.PostgreSQL#126; this is the measured
+basis.*
+
+The pilot tables hold 8.62 million rows in 14.80 GB with their indexes. The size of a row hardly depends on the county,
+it depends on the attributes a dataset carries, so the estimate multiplies the bytes per row of each dataset by the
+number of rows a nationwide run would store:
+
+| Dataset | Bytes per row | Rows read from the nationwide file | Estimate for all 406 county parts |
+|---|---|---|---|
+| `microsoft` | 1,506 | 5,274,541 (the whole `RegionName=Poland` release) | about 7.9 GB |
+| `osm` | 1,908 | 17,821,865 (the Geofabrik Poland extract) | about 34 GB |
+| `ghs_obat` | 910 | 22,650,014 (the whole Polish GeoPackage) | about 20.6 GB |
+| `dbsm` | 2,101 | 22,580,911 (the whole Polish GeoPackage) | about 47.5 GB |
+| `overture` | 1,926 | not read nationwide (the file is a pilot extract) | pending a national row count |
+| `eubucco` | 1,942 | not read nationwide (five of the sixteen NUTS-2 regions) | pending a national row count |
+
+The four datasets with a nationwide file come to about 110 GB, 2 % of the more than 5 TB the Storage volume held at the
+pre-flight. The figure is an upper bound on the rows (it counts rows rejected or outside every county part, such as the
+Geofabrik border buffer) and a lower bound on the size where a nationwide set holds more attribute-rich rows than the
+pilot. Not measured: the run time when a run keeps every row instead of 7 to 36 %, because the writing then dominates the
+reading.
