@@ -2,7 +2,7 @@
 
 > **Status: pilot run done.** All six datasets were imported on the database server on 2026-11-24 and 2026-11-25
 > (DiGi-Organization/DiGi.GIS.PostgreSQL#126); the results below are measured. Sections marked *pending* wait for a
-> later step: the rejection reasons (a re-run on a build carrying DiGi-Organization/DiGi.GIS.PostgreSQL#172) and the
+> later step: the rejection reasons of five datasets (a re-run on a build carrying DiGi-Organization/DiGi.GIS.PostgreSQL#172; `overture` is done) and the
 > roll-out decision.
 
 Six open building datasets imported into the **Storage** database (`gis_storage`, tablespace on its own volume, not the
@@ -169,7 +169,7 @@ before the transaction (6 to 11 minutes).
 | Dataset | Rows written | Out of scope | Rejections (load path / readers) | Rejections by reason (load path) | Run time | Disk use |
 |---|---|---|---|---|---|---|
 | `microsoft` | 1,188,729 | 4,085,371 | 441 / 0 | — (report predates #172) | 8 h 0 min (one conversion thread, build before #170) | 1.79 GB, 16 parts |
-| `overture` | 1,545,878 | 2,692,722 | 53,360 / 0 | — (report predates #172) | 18 min | 2.98 GB, 16 parts |
+| `overture` | 1,545,878 | 2,692,722 | 53,360 / 0 | County Unresolved 53,360 (re-run of 2026-11-25) | 18 min (re-run 17 min) | 2.98 GB, 16 parts |
 | `osm` | 1,284,307 | 16,434,737 | 102,821 / 340 | — (report predates #172) | 58 min | 2.45 GB, 16 parts |
 | `ghs_obat` | 1,557,860 | 21,092,126 | 28 / 0 | — (report predates #172) | 18 min | 1.42 GB, one table |
 | `eubucco` | 1,507,836 | 7,192,977 | 419 / 0 | — (report predates #172) | 26 min | 2.93 GB, 16 parts |
@@ -193,8 +193,11 @@ the reader), `ghs_obat` 0.0001 %, `eubucco` 0.005 %, `dbsm` 0.0002 %.
 
 The last column of the results table is the per-reason tally of the run report (DiGi-Organization/DiGi.GIS.PostgreSQL#172):
 one entry per `UpdateRejectionReason` the run raised, summing to the load-path rejections in the column beside it. All
-six pilot runs were made by builds that counted the rejections only in total, so every tally is pending: it needs a
-re-run on a build carrying #172, which for `overture` and `osm`, the two with the highest rates, takes 18 and 58 minutes.
+six pilot runs were made by builds that counted the rejections only in total. `overture` was re-run on 2026-11-25 with
+a build carrying #172 (09:06 to 09:22, 16 min 49 s): it wrote 1,545,878 rows, left 2,692,722 out of scope and rejected
+53,360, the same three totals as the first run, so the conversion is repeatable at the default degree of parallelism; and
+**all 53,360 rejections are `County Unresolved`**, none is a geometry rejection. The tallies of the other five datasets are
+pending a re-run, which for `osm`, the other dataset with a high rate, takes about 58 minutes.
 
 Rows by `primary_source` per dataset (the data of figure R1) and the disk use per table and county partition are read
 through the API only (`gis/openbuilding/datasets`, `summariesbycountyids`, `sizes`); those API figures stay aggregates.
@@ -222,9 +225,14 @@ the tally itself is complete. Rejections refused by the readers raise no `Update
    `CDLA-Permissive-2.0` and GHS-OBAT `CC-BY-4.0` (DiGi-Organization/DiGi.Maintenance#18); only aggregates are published.
 7. **Scope.** Whole county parts, not the T30 boxes (see above).
 
-8. **Rejections are unexplained for two datasets.** `overture` (1.24 %) and `osm` (0.58 %) reject far more footprints than
-   the others (0.0001 % to 0.008 %); the load path gives no reason in the reports of the pilot (*Results*). Whether the
-   share is border footprints that fall in no county part, or geometry that fails the reprojection, is not known yet.
+8. **Rejections are footprints that fall in no county part, not bad geometry** (measured for `overture`). `overture` (1.24 %)
+   and `osm` (0.58 %) reject far more footprints than the others (0.0001 % to 0.008 %). The `overture` re-run shows all
+   53,360 as `County Unresolved`: the footprint was reprojected and then lies in no county part. The ten sample ids of
+   that run are one cluster at about 20.85 E, 49.34 N, near the Slovak border. The pattern fits the extent of the files:
+   the Overture file is a bounding-box extract that reaches across the border, and the Geofabrik extract carries a border
+   buffer, while the national `ghs_obat`, `eubucco` and `dbsm` files and the `RegionName=Poland` Microsoft release have
+   almost no foreign footprints. That the rejected footprints are foreign (or lie on a generalised county boundary) is
+   likely but **not verified** beyond the ten samples; the per-reason tally of `osm` is pending.
 9. **The Overture file was cut by a bounding box**, not by county: 63 % of its footprints are out of scope. The
    out-of-scope figure of `overture` therefore says nothing about quality.
 
