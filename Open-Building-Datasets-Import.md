@@ -252,7 +252,7 @@ number of rows a nationwide run would store:
 | `ghs_obat` | 910 | 22,650,014 (the whole Polish GeoPackage) | about 20.6 GB |
 | `dbsm` | 2,101 | 22,580,911 (the whole Polish GeoPackage) | about 47.5 GB |
 | `overture` | 1,926 | not read nationwide (the file is a pilot extract) | pending a national row count |
-| `eubucco` | 1,942 | not read nationwide (five of the sixteen NUTS-2 regions) | pending a national row count |
+| `eubucco` | 1,942 | not read nationwide (five NUTS-2 regions; the files of the others are not downloaded) | pending a national row count |
 
 The four datasets with a nationwide file come to about 110 GB, 2 % of the more than 5 TB the Storage volume held at the
 pre-flight. The figure is an upper bound on the rows (it counts rows rejected or outside every county part, such as the
