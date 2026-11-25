@@ -1,7 +1,9 @@
 # Open Building Datasets Import
 
 > **Status: pilot run done.** All six datasets were imported on the database server on 2026-11-24 and 2026-11-25
-> (DiGi-Organization/DiGi.GIS.PostgreSQL#126); the results below are measured. Sections marked *pending* wait for a
+> (DiGi-Organization/DiGi.GIS.PostgreSQL#126); the results below are measured. Matching to BDOT10k ran on 2026-11-25
+> for the five footprint datasets (DiGi-Organization/DiGi.GIS.PostgreSQL#174), see the matching section below.
+> Sections marked *pending* wait for a
 > later step: the rejection reasons of five datasets (a re-run on a build carrying DiGi-Organization/DiGi.GIS.PostgreSQL#172; `overture` is done) and the
 > roll-out decision.
 
@@ -207,6 +209,52 @@ reason, and the import logs one closing `Information` line with it. Those sample
 the first 1000 rejections in read order - so a reason raised only after the cap shows its count with no ids beneath it;
 the tally itself is complete. Rejections refused by the readers raise no `UpdateRejectionReason` and stay the single
 `Refused by the readers` aggregate.
+
+## Matching to BDOT10k
+
+The footprints of the five footprint datasets are matched to BDOT10k `building_2d` and stored as links in
+`building_dataset_match` on Storage (rule and code DiGi-Organization/DiGi.GIS.PostgreSQL#127, tray row
+DiGi-Organization/DiGi.GIS.PostgreSQL.UI#57, E4 reads DiGi-Organization/DiGi.GIS.WebAPI#108, production run
+DiGi-Organization/DiGi.GIS.PostgreSQL#174).
+
+**The rule** (agreed with the paper 01 co-author on 2026-11-25, defaults unchanged): a dataset footprint *d* and a
+BDOT10k footprint *b* are joined by an edge when their overlap covers at least `MinOverlapShare` of the smaller of the
+two (with a positive overlap). The connected components of the edges are the matches: one *d* and one *b* is one-to-one
+when the intersection over union reaches `IoUThreshold` and one-to-one weak below it; one-to-several, several-to-one and
+several-to-several are the other classes; a lone *b* is an omission, a lone *d* a commission. Footprints below
+`MinArea` are left out on both sides, and footprints are read `BoundaryMargin` beyond the county group so a building on
+a county edge finds its partner across it. The parameters of the production run: **IoU threshold 0.5, minimum overlap
+share 0.3, minimum area 0 m2, maximum centroid distance 0 m (off), boundary margin 100 m** - the sensitivity axes of
+paper 01 section 4.9.
+
+**Production run** (2026-11-25, the 16 county parts, one dataset at a time, smallest first, links stored; deploy stamps,
+pre-flight counts and the per-T30-area E4 evidence are on #174):
+
+| Dataset | Run time | Link rows | Failed groups | Margin components | Omission | Commission | 1:1 | 1:1 weak | 1:n | n:1 | n:m | Median IoU | Mean dx | Mean dy |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `microsoft` | 8 m 43 s | 1,533,700 | 0 | 0 | 0.1383 | 0.3526 | 375,603 | 230,580 | 111,962 | 18,097 | 5,673 | 0.6821 | 0.0884 | 0.1446 |
+| `osm` | 6 m 10 s | 1,341,614 | 0 | 0 | 0.0226 | 0.1565 | 943,150 | 26,998 | 24,446 | 32,580 | 1,694 | 0.9913 | 0.0045 | 0.0074 |
+| `eubucco` | 6 m 18 s | 1,547,176 | 0 | 0 | 0.0230 | 0.2928 | 1,000,756 | 19,728 | 10,486 | 14,324 | 1,527 | 0.9886 | 0.0068 | -0.0017 |
+| `dbsm` | 6 m 17 s | 1,577,053 | 0 | 0 | 0.0226 | 0.3060 | 1,000,379 | 19,671 | 10,544 | 14,981 | 1,538 | 0.9973 | 0.0072 | -0.0008 |
+| `overture` | 8 m 37 s | 1,599,799 | 0 | 0 | 0.0193 | 0.2965 | 944,287 | 28,474 | 24,519 | 33,234 | 1,744 | 0.9913 | 0.0049 | 0.0077 |
+| **All five** | **35 m 55 s** | **7,599,342** | **0** | **0** | | | | | | | | | | |
+
+Notes on the figures:
+
+- `FailedGroupCount` 0 and `MarginReachCount` 0 on every group of every run: the 100 m boundary margin was never
+  reached, so no escalation was needed and no summary changed after the fact.
+- The largest group was krakowski (29866 plus its sibling part 29861) in every run; the per-group dataset counts sum to
+  the register `RowCount` of each dataset exactly (cross-checked against `gis/openbuilding/datasets`).
+- The geometry measures (IoU, dx, dy) are over the one-to-one rows only, the weak ones left out. The offsets dx/dy
+  include the ETRS89 versus WGS84 residual (DiGi-Organization/DiGi.GIS#21, about 0.9 m, not corrected at import) -
+  see **Limits 2** below.
+- Read the agreement per `primary_source`, never in total: EUBUCCO's `register` source is BDOT10k-derived and its
+  agreement is high by construction - see **Limits 1**. ODbL-derived geometry stays ODbL and only aggregates are
+  published - see **Limits 6**.
+- Every link row carries the rule parameters and `ComputedAt`: a BDOT10k re-import on Main does not invalidate the
+  links on Storage, and `ComputedAt` on a summary row dates the snapshot that produced it.
+- Per T30 area (box scope, E4 `gis/openbuilding/matchsummary`) and the sensitivity runs of paper 01 section 4.9
+  (Store links off, so the stored snapshot stays the cited one) are posted on #174.
 
 ## Limits
 
