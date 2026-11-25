@@ -217,18 +217,75 @@ The footprints of the five footprint datasets are matched to BDOT10k `building_2
 DiGi-Organization/DiGi.GIS.PostgreSQL.UI#57, E4 reads DiGi-Organization/DiGi.GIS.WebAPI#108, production run
 DiGi-Organization/DiGi.GIS.PostgreSQL#174).
 
-**The rule** (agreed with the paper 01 co-author on 2026-11-25, defaults unchanged): a dataset footprint *d* and a
-BDOT10k footprint *b* are joined by an edge when their overlap covers at least `MinOverlapShare` of the smaller of the
-two (with a positive overlap). The connected components of the edges are the matches: one *d* and one *b* is one-to-one
-when the intersection over union reaches `IoUThreshold` and one-to-one weak below it; one-to-several, several-to-one and
-several-to-several are the other classes; a lone *b* is an omission, a lone *d* a commission. Footprints below
-`MinArea` are left out on both sides, and footprints are read `BoundaryMargin` beyond the county group so a building on
-a county edge finds its partner across it. The parameters of the production run: **IoU threshold 0.5, minimum overlap
-share 0.3, minimum area 0 m2, maximum centroid distance 0 m (off), boundary margin 100 m** - the sensitivity axes of
-paper 01 section 4.9.
+### The rule
 
-**Production run** (2026-11-25, the 16 county parts, one dataset at a time, smallest first, links stored; deploy stamps,
-pre-flight counts and the per-T30-area E4 evidence are on #174):
+Agreed with the paper 01 co-author on 2026-11-25 and implemented as written (`Query.OpenBuildingMatches`,
+DiGi.GIS.PostgreSQL `6a5d9f8`; the full agreed text is `## Matching rule` in #127). Every threshold is a parameter
+(`OpenBuildingMatchParameters`), so changing a value needs no code; the structural choices marked *(G…)* would.
+The steps, in order:
+
+1. **Candidates.** A dataset footprint *d* and a BDOT10k footprint *b* are candidates when their envelopes intersect
+   (an STR tree over the BDOT10k envelopes).
+2. **Edges (G1).** A candidate pair is joined when `area(d ∩ b) > 0` and
+   `area(d ∩ b) / min(area(d), area(b)) ≥ MinOverlapShare` (default **0.3**; sensitivity 0.1 and 0.5 - 0.5 is the
+   per-object overlap of the ISPRS urban object detection benchmark, Rottensteiner et al., 2014; lower thresholds
+   absorb small misalignments better, Huber et al., 2026).
+3. **Centroid distance (G3).** A measure only by default. With `MaxCentroidDistance > 0` (default **0** = off) a
+   non-overlapping pair whose centroids are that close is also joined - a sensitivity variant for shifted traces,
+   run at **10 m** (rural OSM outlines are shifted by up to 9 m, Vargas-Muñoz et al., 2019).
+4. **Classes** - the connected components of the edges:
+   - 1 *d* + 1 *b*: **one-to-one** when IoU ≥ `IoUThreshold` (default **0.5**); below it **one-to-one weak** *(G2)* -
+     counted as matched for completeness, excluded from the geometry measures;
+   - 1 *d* + n *b*: **one-to-many** (the dataset merges buildings the register keeps apart); n *d* + 1 *b*:
+     **many-to-one** (the dataset splits a building the register keeps whole); n *d* + m *b*: **many-to-many**;
+   - a lone *b*: **omission**; a lone *d*: **commission**.
+   The classes are stored as explicit integers in `building_dataset_match.match_class` (1:1 = 1, 1:1 weak = 2,
+   1:n = 3, n:1 = 4, n:m = 5, omission = 6, commission = 7, excluded = 8) and are never renumbered.
+5. **Minimum area (G4).** Footprints below `MinArea` (default **0** m²; sensitivity 10, 25 and **50** m² - 50 m² is
+   where the benchmark finds detection reliable) are left out on both sides and stored as **excluded**, so the
+   snapshot still accounts for them.
+6. **Unusable geometry.** An invalid ring is repaired (NTS `GeometryFixer`) and counted as repaired; a footprint with
+   no usable polygon is counted as rejected and is never an omission or a commission.
+7. **County boundaries and ownership.** The run works per county group (every sibling part of a code) and reads both
+   sides `BoundaryMargin` (default **100 m**) beyond the group's envelope. A component belongs to the county part of
+   its smallest BDOT10k key (county id, then reference, ordinal), or of its smallest dataset key when it has no
+   BDOT10k member; only the owning group stores it, so nothing is counted twice. Components touching the edge of the
+   read window are counted per group (`MarginReachCount`) - a non-zero count says the margin should grow.
+8. **Measures per pair** (every edge row): IoU, area ratio `area(d)/area(b)`, centroid distance, dx/dy (centroid of
+   *d* − centroid of *b*). The aggregates use the **one-to-one** rows only: mean / median / p10 IoU, median area ratio,
+   median centroid distance, mean and median dx/dy - the systematic offset where the ETRS89 vs WGS84 residual of
+   DiGi-Organization/DiGi.GIS#21 is reported. Also reported: RMS of dx, dy and of the centroid distance (RMSXY);
+   object-level **completeness** (1 − omission rate), **correctness** (1 − commission rate) and **quality**
+   C·R / (C + R − C·R) (ISPRS); **area-based** completeness and correctness from the covered area every link row
+   stores; and omission and commission per **size class** (< 10, 10–50, ≥ 50 m²), reported rather than excluded.
+9. **Box scope (G6).** A component is in a box when its representative point - the centroid of its owning footprint -
+   lies in the box (boundary included), so a component is counted whole or not at all and two adjacent boxes never
+   share one.
+10. **Per primary source (G7).** Per-source rows carry the dataset-side figures only. An omission is a BDOT10k
+    footprint no dataset footprint reached, so it has no source: omission count and rate are on the dataset's total
+    row only; BDOT-side figures are null (unknown, never zero) on per-source rows.
+11. **Snapshot (G5).** One stored snapshot per (dataset, county part), replaced per county group by a `DELETE`
+    filtered by dataset (never `TRUNCATE` - every dataset shares a county's partition). A sensitivity run uses
+    `Persist = false`: it returns its summaries and writes nothing. Re-importing a dataset deletes its links in the
+    import's own transaction.
+
+### The parameters
+
+| Parameter | Default | Sensitivity (paper 01 §4.9) | What it does |
+|---|---|---|---|
+| `IoUThreshold` | 0.5 | 0.4, 0.6 | splits one-to-one from one-to-one weak (step 4) |
+| `MinOverlapShare` | 0.3 | 0.1, 0.5 | the overlap share of the smaller footprint an edge needs (step 2) |
+| `MinArea` | 0 m² | 10, 25 (and 50) | footprints below it are excluded on both sides (step 5) |
+| `MaxCentroidDistance` | 0 m (off) | 10 m variant | joins non-overlapping pairs by centroid distance (step 3) |
+| `BoundaryMargin` | 100 m | escalated only if `MarginReachCount > 0` | how far beyond the county group footprints are read (step 7) |
+
+The production run used exactly these defaults; the sensitivity runs of #174 vary one parameter at a time with
+**Store links** unchecked, so the stored snapshot stays the one the paper cites.
+
+### The production run
+
+2026-11-25, the 16 county parts, one dataset at a time, smallest first, links stored; deploy stamps, pre-flight counts
+and the per-T30-area E4 evidence are on #174:
 
 | Dataset | Run time | Link rows | Failed groups | Margin components | Omission | Commission | 1:1 | 1:1 weak | 1:n | n:1 | n:m | Median IoU | Mean dx | Mean dy |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -239,7 +296,7 @@ pre-flight counts and the per-T30-area E4 evidence are on #174):
 | `overture` | 8 m 37 s | 1,599,799 | 0 | 0 | 0.0193 | 0.2965 | 944,287 | 28,474 | 24,519 | 33,234 | 1,744 | 0.9913 | 0.0049 | 0.0077 |
 | **All five** | **35 m 55 s** | **7,599,342** | **0** | **0** | | | | | | | | | | |
 
-Notes on the figures:
+### Notes on the figures
 
 - `FailedGroupCount` 0 and `MarginReachCount` 0 on every group of every run: the 100 m boundary margin was never
   reached, so no escalation was needed and no summary changed after the fact.
