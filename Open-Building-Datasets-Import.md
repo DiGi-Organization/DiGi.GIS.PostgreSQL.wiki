@@ -81,16 +81,16 @@ What the register (`building_dataset`) holds after the pilot, read through `GET 
 
 | Register id | Dataset key | Version | Rows | Source URL (register) | Observation date (register) | SHA-256 |
 |---|---|---|---|---|---|---|
-| 1 | `microsoft` | `2026-02-03` | 1,188,729 | empty | empty | 26 lines, one per file |
+| 1 | `microsoft` | `2026-02-03` | 1,188,729 | `https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Poland/` (since the re-import of 2026-11-26) | empty | 26 lines, one per file |
 | 2 | `overture` | `2026-10-21.0` | 1,545,878 | empty | `2026-10-21` | 1 |
 | 3 | `osm` | `poland-261106` | 1,284,307 | `https://download.geofabrik.de/europe/poland-latest.osm.pbf` | `2026-11-06T21:21:21Z` | 1 |
 | 4 | `ghs_obat` | `R2024A` | 1,557,860 | the GeoPackage zip on `jeodpp.jrc.ec.europa.eu` (see the manifest) | empty | 1 |
 | 5 | `eubucco` | `v0.2` | 1,507,836 | `https://s3.eubucco.com/eubucco/v0.2/buildings/gpkg/` | empty | 5 lines, one per file |
 | 6 | `dbsm` | `R2025` | 1,538,007 | `https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/DBSM/DBSM_Europe_R2025/per-country/dbsm-poland-R2025.gpkg` | empty | 1 |
 
-The first two runs were started without a source URL, so their register rows have none; the URLs are pinned here and in
-the download manifest instead. Microsoft: `https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Poland/`;
-Overture: `s3://overturemaps-us-west-2/release/2026-10-21.0/theme=buildings/type=building/*`, cut by a DuckDB bounding-box
+The first two runs were started without a source URL. The `microsoft` row got its URL when the release was re-imported
+on 2026-11-26 (DiGi-Organization/DiGi.GIS.PostgreSQL#171; rows, hashes and counts unchanged); the `overture` row still has
+none, and its URL is pinned here and in the download manifest instead. Overture: `s3://overturemaps-us-west-2/release/2026-10-21.0/theme=buildings/type=building/*`, cut by a DuckDB bounding-box
 extract. The Microsoft register lines carry the file name only, and the same part names recur in several quadkey folders,
 so a line is told apart by its hash, not by its name. Every release has exactly one register row; a re-run replaces it.
 
@@ -108,7 +108,9 @@ observation date) are in `OpenBuilding_Import_Settings.md` beside the run report
 4. Options common to every run: `CountyIds` (the 15 ids above, widened to 16 parts), `DownloadDate` 2026-11-07, licence
    per dataset; `SourceObservationDate` for `osm` (and `overture`, from the release date). Release files that come as a
    tree or as several files are added with **Add folder** (`microsoft`: 26 files; `eubucco`: 5 files); `ghs_obat` takes
-   the GeoPackage only, never the CSV beside it, because the two hold the same rows.
+   the GeoPackage only, never the CSV beside it, because the two hold the same rows. The options window can save all of
+   this with **Export settings...** and fill it again with **Import settings...** (DiGi-Organization/DiGi.GIS.PostgreSQL.UI#58,
+   a JSON file per dataset, SHA-256 left out); after an import, check the county parts and the file count before OK.
 5. Re-run semantics: a run truncates the partitions in its scope first, so a failed or cancelled run is re-run as is.
    The register row appears only when the transaction starts, after the SHA-256 of the source files has been computed
    (6 to 11 minutes for 0.4 to 11 GB in the pilot); until the commit nothing about the run is visible through the API,
@@ -160,6 +162,8 @@ observation date) are in `OpenBuilding_Import_Settings.md` beside the run report
    counts, logs, buffers and writes the `COPY` on the run's one connection and transaction. A run therefore stores,
    counts, samples rejections and logs the same at any degree; at most twice the degree of batches are held at once. A
    failing worker fails the run and a stop cancels the workers; either way nothing is committed.
+   **Use the default `0`** (8 workers on the database server, 16 logical processors). It was never slower than `1` on
+   the server, and the memory stays well within the host (see **Production re-import of `microsoft`** below).
 
 ## Results
 
@@ -170,7 +174,7 @@ before the transaction (6 to 11 minutes).
 
 | Dataset | Rows written | Out of scope | Rejections (load path / readers) | Rejections by reason (load path) | Run time | Disk use |
 |---|---|---|---|---|---|---|
-| `microsoft` | 1,188,729 | 4,085,371 | 441 / 0 | — (report predates #172) | 8 h 0 min (one conversion thread, build before #170) | 1.79 GB, 16 parts |
+| `microsoft` | 1,188,729 | 4,085,371 | 441 / 0 | County Unresolved 441 (re-import of 2026-11-26) | 8 h 0 min (one conversion thread, build before #170) | 1.79 GB, 16 parts |
 | `overture` | 1,545,878 | 2,692,722 | 53,360 / 0 | County Unresolved 53,360 (re-run of 2026-11-25) | 18 min (re-run 17 min) | 2.98 GB, 16 parts |
 | `osm` | 1,284,307 | 16,434,737 | 102,821 / 340 | — (report predates #172) | 58 min | 2.45 GB, 16 parts |
 | `ghs_obat` | 1,557,860 | 21,092,126 | 28 / 0 | — (report predates #172) | 18 min | 1.42 GB, one table |
@@ -183,7 +187,7 @@ Footprints read, the share kept, and the rate of the import phase (from the tran
 
 | Dataset | Footprints read | Kept | Import phase | Footprints per second |
 |---|---|---|---|---|
-| `microsoft` | 5,274,541 | 22.5 % | 7 h 54 min | about 185 |
+| `microsoft` | 5,274,541 | 22.5 % | 7 h 54 min (re-import of 2026-11-26: 6 min 32 s to 20 min 16 s, see below) | about 185 (re-import: 4,300 to 13,500) |
 | `overture` | 4,291,960 | 36.0 % | 7 min 41 s | about 9,300 |
 | `osm` | 17,821,865 | 7.2 % | 51 min | about 5,800 |
 | `ghs_obat` | 22,650,014 | 6.9 % | 11 min 32 s | about 32,700 |
@@ -198,8 +202,9 @@ one entry per `UpdateRejectionReason` the run raised, summing to the load-path r
 six pilot runs were made by builds that counted the rejections only in total. `overture` was re-run on 2026-11-25 with
 a build carrying #172 (09:06 to 09:22, 16 min 49 s): it wrote 1,545,878 rows, left 2,692,722 out of scope and rejected
 53,360, the same three totals as the first run, so the conversion is repeatable at the default degree of parallelism; and
-**all 53,360 rejections are `County Unresolved`**, none is a geometry rejection. The tallies of the other five datasets are
-pending a re-run, which for `osm`, the other dataset with a high rate, takes about 58 minutes.
+**all 53,360 rejections are `County Unresolved`**, none is a geometry rejection. The `microsoft` re-import of 2026-11-26
+gives the same: all 441 are `County Unresolved`. The tallies of the other four datasets are pending a re-run, which for
+`osm`, the other dataset with a high rate, takes about 58 minutes.
 
 Rows by `primary_source` per dataset (the data of figure R1) and the disk use per table and county partition are read
 through the API only (`gis/openbuilding/datasets`, `summariesbycountyids`, `sizes`); those API figures stay aggregates.
@@ -209,6 +214,34 @@ reason, and the import logs one closing `Information` line with it. Those sample
 the first 1000 rejections in read order - so a reason raised only after the cap shows its count with no ids beneath it;
 the tally itself is complete. Rejections refused by the readers raise no `UpdateRejectionReason` and stay the single
 `Refused by the readers` aggregate.
+
+### Production re-import of `microsoft`
+
+2026-11-26, DiGi-Organization/DiGi.GIS.PostgreSQL#171: the same release, files and 16 county parts as the pilot, on the
+database server (AMD Ryzen 7 5825U, 16 logical processors, 32 GB), with a build carrying the parallel conversion and the
+indexed county filing of DiGi-Organization/DiGi.GIS.PostgreSQL#170 and `SkipSourcesOutOfScope` on. The time is the log's
+start line to its closing line, so unlike the table above it leaves out the dialog and the SHA-256; on that interval the
+pilot run took 28,444 s.
+
+| Run | Degree | GC | Time | Footprints per second | Peak working set | Working set after | Lowest free memory |
+|---|---|---|---|---|---|---|---|
+| pilot (2026-11-24) | 1 | server, build before #170 | 7 h 54 min | about 185 | | | |
+| 1 | `0` (8) | server | 17 min 19 s | about 5,080 | 8.8 GB | 7.2 GB | 16.4 GB |
+| 2 | `1` | server | 20 min 16 s | about 4,340 | 6.5 GB | 6.2 GB | 18.9 GB |
+| 3b | `0` (8) | server | 6 min 32 s | about 13,470 | 8.3 GB | 7.5 GB | 17.6 GB |
+| 4 | `0` (8) | workstation | 17 min 4 s | about 5,150 | 9.3 GB | 7.5 GB | 16.3 GB |
+
+- Every run stored the same 1,188,729 rows per county part as the pilot, left 4,085,371 out of scope and rejected 441,
+  with the same 26 SHA-256 lines; the re-match afterwards reproduced the stored match summaries (see **The production
+  run** under matching).
+- **The time varies between runs with the same settings**: runs 1 and 3b differ 2.65x. The slow runs keep about 3 of 16
+  processors busy and the disks nearly idle; run 3b kept about 70 % busy. The cause is not established. One run per
+  setting therefore does not decide degree `0` against `1` or the server GC against the workstation GC; the tray keeps
+  the server GC.
+- Idle, the tray holds 130 to 210 MB. After an import it keeps 6 to 7.5 GB until it is restarted; at least 16 GB stayed
+  free throughout.
+- A run 3 with one county part left unselected is not in the table. Its scope error is why the options window now saves
+  and loads its settings (runbook item 4).
 
 ## Matching to BDOT10k
 
@@ -310,6 +343,9 @@ and the per-T30-area E4 evidence are on #174:
   published - see **Limits 6**.
 - Every link row carries the rule parameters and `ComputedAt`: a BDOT10k re-import on Main does not invalidate the
   links on Storage, and `ComputedAt` on a summary row dates the snapshot that produced it.
+- `microsoft` was re-matched on 2026-11-26 after its re-import (DiGi-Organization/DiGi.GIS.PostgreSQL#171), with the
+  same parameters: 1,533,700 link rows in 5 min 32 s, and the summaries of the 16 county parts and the 18 T30 areas equal
+  the ones above (3,114 values, differences at most 1.6e-15). Only `ComputedAt` changed, to 2026-11-26 16:34 to 16:38 UTC.
 - Per T30 area (box scope, E4 `gis/openbuilding/matchsummary`) and the sensitivity runs of paper 01 section 4.9
   (Store links off, so the stored snapshot stays the cited one) are posted on #174.
 
