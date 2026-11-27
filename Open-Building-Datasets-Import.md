@@ -308,12 +308,12 @@ The steps, in order:
 |---|---|---|---|
 | `IoUThreshold` | 0.5 | 0.4, 0.6 | splits one-to-one from one-to-one weak (step 4) |
 | `MinOverlapShare` | 0.3 | 0.1, 0.5 | the overlap share of the smaller footprint an edge needs (step 2) |
-| `MinArea` | 0 m² | 10, 25 (and 50) | footprints below it are excluded on both sides (step 5) |
+| `MinArea` | 0 m² | 10, 25, 50 | footprints below it are excluded on both sides (step 5) |
 | `MaxCentroidDistance` | 0 m (off) | 10 m variant | joins non-overlapping pairs by centroid distance (step 3) |
 | `BoundaryMargin` | 100 m | escalated only if `MarginReachCount > 0` | how far beyond the county group footprints are read (step 7) |
 
-The production run used exactly these defaults; the sensitivity runs of #174 vary one parameter at a time with
-**Store links** unchecked, so the stored snapshot stays the one the paper cites.
+The production run used exactly these defaults; the eight sensitivity runs (see **Sensitivity runs** below) vary one
+parameter at a time with **Store links** unchecked, so the stored snapshot stays the one the paper cites.
 
 ### The production run
 
@@ -328,6 +328,40 @@ and the per-T30-area E4 evidence are on #174:
 | `dbsm` | 6 m 17 s | 1,577,053 | 0 | 0 | 0.0226 | 0.3060 | 1,000,379 | 19,671 | 10,544 | 14,981 | 1,538 | 0.9973 | 0.0072 | -0.0008 |
 | `overture` | 8 m 37 s | 1,599,799 | 0 | 0 | 0.0193 | 0.2965 | 944,287 | 28,474 | 24,519 | 33,234 | 1,744 | 0.9913 | 0.0049 | 0.0077 |
 | **All five** | **35 m 55 s** | **7,599,342** | **0** | **0** | | | | | | | | | | |
+
+### Sensitivity runs
+
+Eight variants of paper 01 section 4.9, one parameter at a time, each over all five datasets and the 16 county parts,
+with **Store links** unchecked (`Persist = false`), so the stored snapshot above stays the one the paper cites. Six ran
+on 2026-11-25 and 2026-11-26 under #174; `MinArea` 50 m² (2026-11-26, 21:30 to 21:50) and `MaxCentroidDistance` 10 m
+(2026-11-27, 07:47 to 08:10) ran after it closed, from settings files loaded through the window's **Import settings**
+(DiGi-Organization/DiGi.GIS.PostgreSQL.UI#60). `FailedGroupCount` and `MarginReachCount` were 0 in every group of
+every run. Totals per variant and the per-dataset figures of the last two are on #174.
+
+Omission rate / commission rate against BDOT10k (the `IoUThreshold` variants leave both unchanged):
+
+| Variant | `microsoft` | `osm` | `eubucco` | `dbsm` | `overture` |
+|---|---|---|---|---|---|
+| stored (defaults) | 0.1383 / 0.3526 | 0.0226 / 0.1565 | 0.0230 / 0.2928 | 0.0226 / 0.3060 | 0.0193 / 0.2965 |
+| `MinOverlapShare` 0.1 | 0.1083 / 0.3263 | 0.0204 / 0.1545 | 0.0208 / 0.2909 | 0.0202 / 0.3039 | 0.0169 / 0.2942 |
+| `MinOverlapShare` 0.5 | 0.2000 / 0.4030 | 0.0255 / 0.1590 | 0.0257 / 0.2950 | 0.0255 / 0.3084 | 0.0227 / 0.2991 |
+| `MinArea` 10 m² | 0.1389 / 0.3366 | 0.0227 / 0.1448 | 0.0231 / 0.2752 | 0.0226 / 0.2883 | 0.0194 / 0.2891 |
+| `MinArea` 25 m² | 0.1440 / 0.2371 | 0.0262 / 0.1016 | 0.0237 / 0.1800 | 0.0234 / 0.1880 | 0.0232 / 0.1926 |
+| `MinArea` 50 m² | 0.1424 / 0.1475 | 0.0326 / 0.0618 | 0.0273 / 0.0917 | 0.0277 / 0.0944 | 0.0303 / 0.0972 |
+| `MaxCentroidDistance` 10 m | 0.1299 / 0.3244 | 0.0211 / 0.1394 | 0.0199 / 0.2751 | 0.0203 / 0.2783 | 0.0176 / 0.2698 |
+
+- **`IoUThreshold` 0.4 / 0.6** only moves pairs between one-to-one and one-to-one weak; the sum stays and every other
+  class is unchanged (`microsoft` one-to-one 456,672 / 375,603 / 283,102 at 0.4 / 0.5 / 0.6).
+- **`MinOverlapShare` 0.1 / 0.5** changes the edges and so everything. For `microsoft` omission moves by -3.0 / +6.2
+  points and commission by -2.6 / +5.0; for the other four datasets both move by less than 0.6 points.
+  Many-to-many grows 2.8 to 4.2 times at 0.1 and falls to 26 to 43 % of the stored count at 0.5.
+- **`MinArea`** (both sides): commission falls by 0.7 to 1.8 points at 10 m², by 5.5 to 11.8 at 25 m² (5.5 for `osm`,
+  10.4 to 11.8 for the others) and by 9.5 to 21.2 at 50 m², while omission rises by at most 0.1, 0.6 and 1.1 points -
+  much of what the datasets hold beyond BDOT10k is under 50 m².
+- **`MaxCentroidDistance` 10 m** lowers omission by 0.2 to 0.8 points and commission by 1.7 to 2.8, but the extra edge
+  joins neighbouring buildings into large components: many-to-many grows 30 to 41 times (3.3 times for `microsoft`,
+  for example `dbsm` 1,538 → 63,693) and 5 to 17 % of the one-to-one pairs are lost. The rule keeps the centroid
+  distance as a measure only.
 
 ### Notes on the figures
 
@@ -346,8 +380,8 @@ and the per-T30-area E4 evidence are on #174:
 - `microsoft` was re-matched on 2026-11-26 after its re-import (DiGi-Organization/DiGi.GIS.PostgreSQL#171), with the
   same parameters: 1,533,700 link rows in 5 min 32 s, and the summaries of the 16 county parts and the 18 T30 areas equal
   the ones above (3,114 values, differences at most 1.6e-15). Only `ComputedAt` changed, to 2026-11-26 16:34 to 16:38 UTC.
-- Per T30 area (box scope, E4 `gis/openbuilding/matchsummary`) and the sensitivity runs of paper 01 section 4.9
-  (Store links off, so the stored snapshot stays the cited one) are posted on #174.
+- The figures per T30 area (box scope, E4 `gis/openbuilding/matchsummary`) are posted on #174; the sensitivity runs
+  are summarised above under **Sensitivity runs**.
 
 ## Limits
 
